@@ -2,7 +2,7 @@
 <h1>TTL &amp; Eviction Policies</h1>
 <section data-section="hook-eli5" id="node-ef286990-a311-4249-947a-7af1a4238abc-hook-eli5"><h2>🎯 The Hook &amp; ELI5</h2>
 <p>A vehicle reference card can become too old to reuse, like milk reaching its date, or disappear early because a crowded shelf needs its space. TTL and eviction make those different decisions. A long lifetime does not create capacity, and a fresh-looking insertion time cannot make an old provider result current. Choose age limits and removal policies against both the freshness promise and the miss load the provider can bear.</p>
-<p>Use bounded Aggregation vehicle-facts copies, with two toy slots and absolute expiration. The original Redis 8.0-compatible and Memcached 1.6 examples remain provider-scoped. Policy names and sample durations are teaching choices. Financial input eligibility and source versions remain separate from whether a cache item is still resident.</p>
+<p>Use bounded Aggregation vehicle-facts copies, with two toy slots and absolute expiration. Policy names and sample durations are teaching choices. Financial input eligibility and source versions remain separate from whether a cache item is still resident.</p>
 <p>Our examples compare Redis 8.0-compatible core expiry/eviction concepts, the Memcached 1.6 basic text lifetime encoding and general policy families. Provider/runtime versions and settings matter; not every policy in a conceptual matrix is implemented by every cache product. Example durations and capacities are teaching choices, not benchmark recommendations.</p>
 </section>
 <section data-section="big-picture" id="node-ef286990-a311-4249-947a-7af1a4238abc-big-picture"><h2>🗺️ High-Level Big Picture</h2>

@@ -2,7 +2,7 @@
 <h1>API Versioning</h1>
 <section data-section="hook-eli5" id="node-0352ff64-d857-454c-9bbe-55c27a9dab92-hook-eli5"><h2>🎯 The Hook & ELI5</h2>
 <p>A partner reads every Quote amount as cents. Sending dollars tomorrow while keeping the field numeric is like replacing the numbers on a familiar price card without changing its currency label. The JSON still parses; the deal is wrong. API versioning gives incompatible agreements a clear coexistence boundary while clients migrate.</p><p>An API version identifies a supported contract or compatibility boundary. Compatibility includes source/tooling, wire format and business semantics: a response can still parse while its changed units, ordering or defaults break a consumer. Google AIP-180 is a concrete primary compatibility policy, not a universal requirement that every API must copy its naming scheme.</p>
-<p>We will evolve Transaction and Quote contracts used by the Web App and slower-moving dealership partners. Additive fields, money units and unknown enum values have different compatibility consequences. The business contract version is independent of HTTP, OpenAPI document dialect and SDK release. AIP-180 is one primary compatibility policy, not a universal naming mandate.</p>
+<p>We will evolve Transaction and Quote contracts used by the Web App and slower-moving dealership partners. Additive fields, money units and unknown enum values have different compatibility consequences. The business contract version is independent of HTTP, OpenAPI document dialect and SDK release.</p>
 </section>
 <section data-section="big-picture" id="node-0352ff64-d857-454c-9bbe-55c27a9dab92-big-picture"><h2>🗺️ High-Level Big Picture</h2>
 <p>Trace a proposed Quote change through old-client assumptions before naming a new version; a label only helps when both agreements keep their promised meaning.</p><figure class="kb-diagram"><pre class="mermaid">flowchart TD
@@ -28,7 +28,7 @@
 <details><summary>2. Prefer compatible growth when the meaning holds</summary><p>Add optional capabilities with defaults that preserve old behavior, and keep established meanings stable. Document unknown response fields and unknown enum handling for intended clients; an additive enum can still break a consumer with an exhaustive switch. Removing or making an input newly required is not additive for existing callers.</p>
 <p>Deprecation is a warning and migration signal, not immediate removal. Test both old-client/new-server and new-client/old-server combinations where they are supported. Do not promise a compatible change if a generated client or business interpretation contradicts that claim.</p></details>
 <details><summary>3. Choose explicit selection and cache behavior</summary><p>Path, header or media-type selection can all be deliberate policies. Choose one coherent consumer-visible scheme and reject unsupported selections clearly. These examples illustrate alternatives rather than requests to combine them:</p>
-<pre><code class="language-http">GET /v2/Transactions/tx-42 HTTP/1.1
+<pre><code class="language-http">GET /v2/transactions/tx-42 HTTP/1.1
 Host: api.example.test
 
 GET /transactions/tx-42 HTTP/1.1

@@ -1,0 +1,377 @@
+{
+  "topicId": "7db3e3c3-10aa-4709-bf33-63848952d81f",
+  "title": "Hexagonal Architecture",
+  "path": "topics/system-design/backend-architecture/code-and-domain-organization/hexagonal-architecture.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "site.alistair.cockburn.us hexagonal architecture ports adapters",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "\"hexagonal architecture\" \"interview\" testing adapters",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "hexagonal architecture ports adapters application inside outside site:alistair.cockburn.us",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Preserved uncertain external effects, real-provider contract tests, SDK translation and proportional ports rather than treating mock success as proof. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Alistair Cockburn: Hexagonal Architecture",
+      "url": "https://alistair.cockburn.us/hexagonal-architecture",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Alistair Cockburn: Component + Strategy / Ports and Adapters revisited",
+      "url": "https://alistaircockburn.com/Component%20plus%20strategy.pdf",
+      "limitation": "Implementation recheck on 2026-11-17 timed out; this supplementary PDF is not relied on for accepted technical claims.",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": null,
+      "supportRationale": "Supplementary reference only; unavailable during this recheck and not mapped as technical support for any accepted scenario."
+    },
+    {
+      "id": "S3",
+      "title": "AWS: Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "Microsoft: Choosing a testing strategy",
+      "url": "https://learn.microsoft.com/en-us/ef/core/testing/choosing-a-testing-strategy",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Test doubles can differ from real databases; real-adapter checks are needed for provider semantics and transaction behavior."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-rest-csv-same-application-port",
+      "theme": "REST and nightly CSV imports disagree on Offer validation. Which port should they share?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests REST and nightly CSV imports disagree on Offer validation. Which port should they share within Hexagonal Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-rest-csv-same-application-port keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Different plugs should power the same appliance behavior."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Expose an application operation such as SaveOffer with application-owned inputs and outcomes."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain consistent behavior and isolated testing but maintain two translation paths."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "calling the REST endpoint from the importer adds network and authentication failure without necessarily improving the boundary."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-outbound-timeout-port-semantics",
+      "theme": "A deposit-provider adapter times out after a possible effect. What should the outbound port return?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S3"
+      ],
+      "technicalSources": [
+        "S1",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A deposit-provider adapter times out after a possible effect. What should the outbound port return within Hexagonal Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-outbound-timeout-port-semantics keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A courier can lose the reply after delivering the parcel."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Model confirmed success, definitive rejection and unknown outcome separately in the application-owned port."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain honest failure semantics and safer recovery at the cost of more application states and durable reconciliation."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "an adapter cannot guarantee exactly-once effects from an external system that offers neither deduplication nor outcome lookup."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-in-memory-adapter-contract-gap",
+      "theme": "The in-memory adapter passes, but real storage violates uniqueness and rollback. How do you test the port?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S4"
+      ],
+      "technicalSources": [
+        "S1",
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests The in-memory adapter passes, but real storage violates uniqueness and rollback. How do you test the port within Hexagonal Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-in-memory-adapter-contract-gap keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A toy socket that always works cannot certify the building's wiring."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Write a shared behavioral contract for the port's required semantics, then run it against the real adapter with the production database engine/configuration."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain realistic adapter guarantees while paying for integration setup and slower tests."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "asserting that Save was called once says nothing about two concurrent requests."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-provider-sdk-model-leak",
+      "theme": "A vendor SDK upgrade breaks the core. Where should its models and exceptions stop?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A vendor SDK upgrade breaks the core. Where should its models and exceptions stop within Hexagonal Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-provider-sdk-model-leak keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Replacing a phone charger should not require redesigning the phone."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Make the port accept and return application-owned concepts such as TransferDocumentRequest, IntegrationJobReference and explicit outcomes."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You localize provider churn and simplify application tests, but maintain a mapping layer and may expose fewer provider-specific capabilities."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "copying every SDK field into an identically shaped internal object preserves semantic coupling."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-port-per-class-ceremony",
+      "theme": "An interface per class produces dozens of meaningless ports. What deserves a real port?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests An interface per class produces dozens of meaningless ports. What deserves a real port within Hexagonal Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-port-per-class-ceremony keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A building does not need a new entrance for every cupboard."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Define ports at meaningful application conversations or external capability boundaries, not mechanically at every class."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You reduce ceremony and improve navigation while accepting ordinary internal coupling that may later need refactoring."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "one enormous generic port can be as harmful as dozens of trivial ones because it exposes unrelated capabilities."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-compatible-module-direct-port-call",
+      "theme": "Two in-process modules already share a compatible application contract. Is another adapter necessary?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Two in-process modules already share a compatible application contract. Is another adapter necessary within Hexagonal Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-compatible-module-direct-port-call keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two matching plugs do not need a converter just to look architectural."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Allow direct collaboration through the explicit compatible contract when dependency direction and ownership are correct."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You keep local code simple and avoid meaningless wrappers, but depend on a stable agreed interface."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "direct access to another module's tables is not equivalent to direct use of its public port."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://alistair.cockburn.us/hexagonal-architecture",
+    "https://alistaircockburn.com/Component%20plus%20strategy.pdf",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "https://learn.microsoft.com/en-us/ef/core/testing/choosing-a-testing-strategy"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/7db3e3c3-10aa-4709-bf33-63848952d81f/v3.0.0.json",
+    "findings": [
+      "Aligned REST/import validation with SaveOffer and the vendor-SDK example with document transfer, including request/result types, error meanings and conversion checks. Retained driver/driven roles and real-adapter guarantees.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

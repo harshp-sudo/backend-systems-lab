@@ -1,0 +1,402 @@
+{
+  "topicId": "84458963-012b-4a80-828a-2da27d8b509d",
+  "title": "Service Mesh",
+  "path": "topics/system-design/backend-architecture/infrastructure-and-multi-tenancy/service-mesh.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "\"Service Mesh\" interview production mTLS retries sidecar",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.istio.io latest docs concepts traffic management retries security mutual TLS",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "service mesh proxy timeouts retries mTLS authorization site:istio.io/latest/docs",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Preserved retry ownership, mTLS migration, resource authorization, mode costs, routing assumptions and unknown external effects. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Istio: Traffic management",
+      "url": "https://istio.io/latest/docs/concepts/traffic-management/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Istio: Security",
+      "url": "https://istio.io/latest/docs/concepts/security/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "Istio: Sidecar or ambient?",
+      "url": "https://istio.io/latest/docs/overview/dataplane-modes/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "AWS: Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Layered retries amplify attempts; deadlines, safe repetition and bounded backoff protect recovery."
+    },
+    {
+      "id": "S5",
+      "title": "AWS: Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Caller operation identity and owning-side deduplication distinguish retries of one intent from a new effect."
+    },
+    {
+      "id": "S6",
+      "title": "OWASP: Broken Object Level Authorization",
+      "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Authenticated identity does not authorize arbitrary referenced objects; resource access checks must cover each operation."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-mesh-app-retry-multiplication",
+      "theme": "Application and proxy retries multiply downstream load. Which layer should own the policy?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S4"
+      ],
+      "technicalSources": [
+        "S1",
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Application and proxy retries multiply downstream load. Which layer should own the policy within Service Mesh."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-mesh-app-retry-multiplication keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two assistants independently repeating the same phone call can overwhelm the recipient."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Inventory the effective retry policies at the application, SDK, gateway and mesh."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain predictable load and recovery behavior but may return failures sooner instead of spending extra attempts."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "enabling automatic retries globally does not make mutating requests safe."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-strict-mtls-legacy-migration",
+      "theme": "Strict mutual TLS breaks legacy callers. How do you migrate without leaving a permanent insecure hole?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2"
+      ],
+      "technicalSources": [
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Strict mutual TLS breaks legacy callers. How do you migrate without leaving a permanent insecure hole within Service Mesh."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-strict-mtls-legacy-migration keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Changing a building to badge-only entry can lock out legitimate visitors who have not received badges."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Inventory legitimate callers and supported data-plane paths, then migrate workload identity and certificate trust before enforcing strict mode on the affected traffic."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You preserve availability while reaching enforced identity protection, but carry temporary policy complexity and risk."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "permissive mode does not mean every connection is encrypted, and encryption does not prove permission."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-mtls-not-object-permission",
+      "theme": "All traffic uses mTLS, yet one service reads another tenant's Transactions. What protection is missing?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2",
+        "S6"
+      ],
+      "technicalSources": [
+        "S2",
+        "S6"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests All traffic uses mTLS, yet one service reads another tenant's Transactions. What protection is missing within Service Mesh."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-mtls-not-object-permission keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A verified employee badge does not authorize opening every customer's folder."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Use mesh authorization for explicit service-to-service policy at the supported protocol level, and enforce tenant/object/action permissions in the owning application using trusted identity/context."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You combine consistent transport identity with domain-aware access control, but manage policy at more than one boundary."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a valid certificate proves an identity under the trust model, not permission for every action."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2, S6 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-sidecar-ambient-measured-choice",
+      "theme": "Proxy memory and tail latency exceed budget. Is ambient mode automatically the answer?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3"
+      ],
+      "technicalSources": [
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Proxy memory and tail latency exceed budget. Is ambient mode automatically the answer within Service Mesh."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-sidecar-ambient-measured-choice keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Changing the delivery arrangement can reduce per-room equipment without making transport free."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Measure the current data path under representative traffic, including connection patterns, policy, telemetry and failure."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "A different data plane may reduce some per-workload overhead but introduce shared components, feature constraints and migration work."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "comparing a bare L4 path with a fully featured L7 sidecar is not an equivalent benchmark."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-canary-traffic-unexpected-share",
+      "theme": "A 5% canary receives unexpected traffic. Which routing assumptions will you inspect?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A 5% canary receives unexpected traffic. Which routing assumptions will you inspect within Service Mesh."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-canary-traffic-unexpected-share keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A sign saying five percent does not prove every entrance follows the same sign."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Inspect the effective route configuration, host matching, subset labels, gateway/sidecar path and policy precedence from the actual clients."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain evidence about the real traffic path but need end-to-end visibility across configuration and clients."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a 5% weight is not a promise that every group of twenty requests contains exactly one canary call."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-mesh-business-fallback-limit",
+      "theme": "The mesh times out a payment call. Can it return a successful business fallback?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests The mesh times out a payment call. Can it return a successful business fallback within Service Mesh."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-mesh-business-fallback-limit keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A courier may report delivery failure but cannot decide that a purchase was paid."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Let the mesh provide configured transport controls and telemetry, while the application owns business outcomes."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You preserve correctness and honest user state at the cost of visible pending outcomes and reconciliation."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "resilience features cannot infer domain intent or compensate an external effect automatically."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2, S5 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://istio.io/latest/docs/concepts/traffic-management/",
+    "https://istio.io/latest/docs/concepts/security/",
+    "https://istio.io/latest/docs/overview/dataplane-modes/",
+    "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/84458963-012b-4a80-828a-2da27d8b509d/v3.0.0.json",
+    "findings": [
+      "Aligned resource references and timeout recovery with organization-scoped Transactions and Offer completion; retained mesh-mode measurement, workload identity, canary sampling and unsafe-retry limits.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

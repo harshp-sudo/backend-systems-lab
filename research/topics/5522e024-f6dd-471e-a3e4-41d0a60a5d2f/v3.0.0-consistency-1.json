@@ -1,0 +1,386 @@
+{
+  "topicId": "5522e024-f6dd-471e-a3e4-41d0a60a5d2f",
+  "title": "Service Discovery",
+  "path": "topics/system-design/backend-architecture/infrastructure-and-multi-tenancy/service-discovery.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "site.kubernetes.io service discovery dns service endpoints distributed service discovery",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "\"Service Discovery\" interview stale DNS health checks scenario",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.kubernetes.io docs dns pods services readiness terminating endpoints",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.consul.io docs discovery health checks DNS caching stale reads service discovery",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "service discovery terminating endpoints cached DNS site:kubernetes.io",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Kept readiness/drain timing, DNS negative caching, bounded stale use and name scope separate from writer authority. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Kubernetes: Service",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Kubernetes: Pod and endpoint termination flow",
+      "url": "https://kubernetes.io/docs/tutorials/services/pods-and-endpoint-termination-flow/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "HashiCorp: Configure Consul DNS behavior",
+      "url": "https://developer.hashicorp.com/consul/docs/discover/dns/configure",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "Hazelcast: Fencing tokens and uncertain lock ownership",
+      "url": "https://docs.hazelcast.com/hazelcast/5.7/data-structures/fencedlock",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Monotonic fencing tokens must be checked by the effect owner; timeout/lease expiry does not stop a paused former owner."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-terminating-endpoints-drain",
+      "theme": "Deployments still send requests to terminating instances. What does service discovery need besides registration?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Deployments still send requests to terminating instances. What does service discovery need besides registration within Service Discovery."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-terminating-endpoints-drain keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Removing a shop from the directory does not stop a customer already walking through its door."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Inspect the actual endpoint conditions, readiness changes, load-balancer propagation and open connection behavior."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Graceful draining reduces rollout errors but takes time and temporarily retains old capacity."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "passing a liveness check does not mean an instance should receive new traffic."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-negative-dns-cache-new-service",
+      "theme": "A new service is registered, yet clients keep receiving name-not-found. Where will you look?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3"
+      ],
+      "technicalSources": [
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A new service is registered, yet clients keep receiving name-not-found. Where will you look within Service Discovery."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-negative-dns-cache-new-service keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A visitor keeps using yesterday's note saying the shop does not exist."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Trace the complete resolution path: client/runtime cache, local resolver, forwarding DNS cache and registry answer."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You avoid unnecessary restarts and make rollout discovery predictable, but manage a trade-off between freshness and DNS load."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "setting every TTL to zero does not force all client libraries to behave identically and can overload resolvers."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-stale-registry-during-outage",
+      "theme": "The discovery control plane is unavailable. May clients keep using cached endpoints?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3",
+        "S4"
+      ],
+      "technicalSources": [
+        "S3",
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests The discovery control plane is unavailable. May clients keep using cached endpoints within Service Discovery."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-stale-registry-during-outage keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: An old address book may be more useful than none, but some shops may have closed."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Separate discovery availability from endpoint authority."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You keep some traffic working during a control-plane incident but may contact stale or unhealthy targets."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "successful TCP connection is not proof that the server is the current leader."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3, S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-headless-service-client-balancing",
+      "theme": "A headless service returns several addresses. Who chooses one and handles failure?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A headless service returns several addresses. Who chooses one and handles failure within Service Discovery."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-headless-service-client-balancing keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A directory gives you several shop addresses instead of one receptionist."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Treat the returned addresses as candidates rather than a complete load-balancing policy."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain direct instance visibility and protocol-specific control but take on balancing, caching and failure behavior."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "DNS round-robin is not per-request fair balancing, especially with connection pools."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-namespace-name-resolution",
+      "theme": "The same short service name reaches different backends in two environments. How will you debug it?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests The same short service name reaches different backends in two environments. How will you debug it within Service Discovery."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-namespace-name-resolution keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two towns can each have a Main Street."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Inspect the client's namespace, resolver search domains, cluster/domain configuration and the actual fully qualified answer."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain predictable routing and clearer diagnostics, but maintain explicit environment configuration."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "hard-coding instance IPs bypasses discovery and breaks when instances change."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-vm-without-discovery-sdk",
+      "theme": "A VM client needs changing service endpoints without a discovery SDK. Which integration fits?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3"
+      ],
+      "technicalSources": [
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A VM client needs changing service endpoints without a discovery SDK. Which integration fits within Service Discovery."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-vm-without-discovery-sdk keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A visitor can use an ordinary phone directory without learning the registry's private filing system."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Use a supported discovery-facing DNS interface or a local/server-side proxy that resolves membership for the legacy client."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You avoid invasive legacy code changes and centralize discovery mechanics, but rely on DNS caching behavior or an additional proxy hop/failure domain."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a very long-lived connection can keep using a removed instance after a DNS refresh."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "https://kubernetes.io/docs/tutorials/services/pods-and-endpoint-termination-flow/",
+    "https://developer.hashicorp.com/consul/docs/discover/dns/configure",
+    "https://docs.hazelcast.com/hazelcast/5.7/data-structures/fencedlock"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/5522e024-f6dd-471e-a3e4-41d0a60a5d2f/v3.0.0.json",
+    "findings": [
+      "Used Quote consistently for the scoped DNS-name example and retained the readiness, negative caching, control-plane, headless-client and legacy-VM decisions.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "topicId": "0b36c2d3-9c94-47df-adce-d80bf6c3f720",
+  "title": "Event-Driven Architecture",
+  "path": "topics/system-design/backend-architecture/communication-and-routing/event-driven-architecture.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "\"event driven architecture\" interview duplicate messages ordering constraints",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.learn.microsoft.com event driven architecture style event ordering idempotent",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "event driven architecture transactional outbox duplicate delivery site:docs.aws.amazon.com",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Retained outbox local atomicity, effect-owner deduplication, versioned projections, lag promises and command-versus-event semantics. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Microsoft: Event-driven architecture style",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Martin Fowler: What do you mean by Event-Driven?",
+      "url": "https://martinfowler.com/articles/201701-event-driven.html",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "AWS: Transactional outbox pattern",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "AWS: Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Caller operation identity and owning-side deduplication distinguish retries of one intent from a new effect."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-database-commit-event-gap",
+      "theme": "The database commits but event publishing fails. How will consumers learn about the change?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3"
+      ],
+      "technicalSources": [
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests The database commits but event publishing fails. How will consumers learn about the change within Event-Driven Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-database-commit-event-gap keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Writing an Offer in a notebook and then mailing a separate letter leaves a gap if the messenger crashes."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Write the business change and an outbox entry in the same supported local transaction."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You avoid losing publication intent after a successful local commit, but operate a relay, extra storage and duplicate handling."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "outbox delivery is not automatically exactly-once business execution."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-duplicate-delivery-external-effect",
+      "theme": "A consumer receives the same event twice and sends two refunds. Where must deduplication be atomic?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "technicalSources": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A consumer receives the same event twice and sends two refunds. Where must deduplication be atomic within Event-Driven Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-duplicate-delivery-external-effect keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two copies of one instruction should not mean two payments."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Carry a stable business-operation identity through the event and the provider request."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain safe repeated handling but pay for durable deduplication, retention and reconciliation."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "broker exactly-once features are scoped to specific processing/storage boundaries and do not automatically cover an arbitrary external API."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S3, S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-entity-events-out-of-order",
+      "theme": "DocumentTransferred arrives before DocumentPrepared. How should a projection avoid going backwards?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests DocumentTransferred arrives before DocumentPrepared. How should a projection avoid going backwards within Event-Driven Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-entity-events-out-of-order keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Letters can arrive in a different order from when they were written."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Define ordering needs per entity and include a monotonic entity version or another authoritative sequence in the event contract."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You avoid global serialization and prevent stale overwrites, but carry version metadata and handle gaps."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "discarding all older events is unsafe when every delta matters."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-consumer-lag-user-feedback",
+      "theme": "A successful write is absent from the read model for ten seconds. What should the UI promise?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A successful write is absent from the read model for ten seconds. What should the UI promise within Event-Driven Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-consumer-lag-user-feedback keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A noticeboard updates later than the official ledger."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Return the accepted operation/Offer identity and authoritative outcome from the write path, then show a truthful pending-projection state instead of reporting absence as failure."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You keep a scalable asynchronous read model while making its delay explicit, but add UI states and possibly an authoritative fallback path."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "telling users to refresh cannot establish a freshness guarantee."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-notification-versus-state-transfer",
+      "theme": "ID-only events cause thousands of callbacks to the producer. Should you put more state in the event?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2"
+      ],
+      "technicalSources": [
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests ID-only events cause thousands of callbacks to the producer. Should you put more state in the event within Event-Driven Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-notification-versus-state-transfer keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A postcard saying something changed makes every recipient call the sender for details."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Decide whether this is a notification or event-carried state transfer."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Richer events reduce callback load and improve consumer autonomy, but duplicate data and increase compatibility, storage and privacy obligations."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "publishing the entire database row exports private schema and may retain deleted personal data in replayable logs."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-event-disguises-command",
+      "theme": "An OfferAccepted event requires Document Transfer to act and reply. Is this really decoupled choreography?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests An OfferAccepted event requires Document Transfer to act and reply. Is this really decoupled choreography within Event-Driven Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-event-disguises-command keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Calling an instruction a news bulletin does not make it optional."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: If one participant is being asked to perform a required action, model an explicit command/workflow contract with an accountable owner, reply/outcome and timeout behavior."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain honest ownership and observable recovery but make coordination explicit rather than claiming total decoupling."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "sending a command through a broker does not turn it into an event."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+    "https://martinfowler.com/articles/201701-event-driven.html",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/0b36c2d3-9c94-47df-adce-d80bf6c3f720/v3.0.0.json",
+    "findings": [
+      "Repaired ordering accidentally renamed to Offering; retained publication, duplicate-refund, per-job ordering, projection-lag, event-carried state and explicit command decisions.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

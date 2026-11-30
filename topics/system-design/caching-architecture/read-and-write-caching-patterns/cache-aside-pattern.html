@@ -26,10 +26,10 @@
 <p>Now trace usable keys, provider budgets, typed outcomes, write order and race repair, keeping key scope, authority and failure outcomes explicit.</p><details><summary>1. Define the read result and the reusable key</summary><p>Create a canonical key for organization, object, parameters and representation version as needed. Treat a usable cache hit as a policy decision, not merely a non-null value. Define a separate representation of confirmed absence if negative caching is allowed.</p>
 <p>Set cache and origin time budgets and control aggregate origin admission. A cache outage should not silently turn every application instance into an unlimited database client. Decide whether optional cache population failure still permits returning a successfully read authoritative value.</p></details>
 <details><summary>2. See ownership in a complete small model</summary><p>This executable Python example models a single-threaded authoritative dictionary and immutable tuple views. It demonstrates application ownership and one stale-fill interleaving; it intentionally supplies no production concurrency or TTL guarantee.</p>
-<pre><code class="language-python">origin = {"p-7": ("Notebook", 1)}
+<pre><code class="language-python">origin = {"vehicle-7": ("Sedan", 1)}
 cache = {}
 
-def read_product(key):
+def read_vehicle_facts(key):
     if key in cache:
         return cache[key]
     value = origin.get(key)
@@ -37,15 +37,15 @@ def read_product(key):
         cache[key] = value
     return value
 
-def update_product(key, value):
+def update_vehicle_facts(key, value):
     origin[key] = value
     cache.pop(key, None)
 
-assert read_product("p-7") == ("Notebook", 1)
-old_reader_snapshot = origin["p-7"]
-update_product("p-7", ("Notebook revised", 2))
-cache["p-7"] = old_reader_snapshot
-assert read_product("p-7") == ("Notebook", 1)
+assert read_vehicle_facts("vehicle-7") == ("Sedan", 1)
+old_reader_snapshot = origin["vehicle-7"]
+update_vehicle_facts("vehicle-7", ("Sedan revised", 2))
+cache["vehicle-7"] = old_reader_snapshot
+assert read_vehicle_facts("vehicle-7") == ("Sedan", 1)
 print("late reader can repopulate an obsolete view")</code></pre>
 <p>The last fill represents a reader that fetched before the write but completed afterwards. A correct simulation of the bug is not a recommended implementation. Use the following ordering/freshness decisions to decide whether such a stale result is permitted and how it is prevented or repaired.</p></details>
 <details><summary>3. Trace commit, delete and the late reader</summary><p>Deleting before committing permits a miss to reload the still-old origin. Committing then deleting avoids that particular window, but an already running old load can still fill afterwards. Trace the actors rather than declaring one ordering universally consistent.</p>

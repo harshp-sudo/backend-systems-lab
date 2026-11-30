@@ -52,7 +52,7 @@
 <div class="kb-callout--insight"><p><strong>Summarize this in your own words</strong></p><p>Explain the opening analogy, trace the worked example, and name one condition that would change your architectural decision. Try answering before opening the cards.</p></div><details class="kb-question" data-recall-id="protocol-definition"><summary>Would replacing SOAP calls with REST calls necessarily remove SOA?</summary><p>No. The organizing concern is accessible capabilities and agreed interactions across ownership boundaries. Protocols are implementation choices. Examine contracts, semantics, policies, ownership, and observable effects rather than classifying an architecture by its message encoding.</p></details><details class="kb-question" data-recall-id="accepted-versus-done"><summary>Why must a reservation contract distinguish accepted from confirmed?</summary><p>Acceptance can mean the provider has received or queued the request. Confirmation is a stronger business effect. Without distinct states and a way to correlate/query completion, consumers may promise a vehicle the provider has not actually held.</p></details><details class="kb-question" data-recall-id="compensation"><summary>Why is canceling a vehicle hold not just a transaction rollback?</summary><p>It is another remote business operation, potentially subject to expiry, policy, failures, or charges. The workflow must track its state and recover if cancellation fails. No coordinator can silently erase every effect already observed by independent owners.</p></details><details class="kb-question" data-recall-id="soa-versus-microservices"><summary>How would you compare SOA and microservices without reducing them to SOAP versus REST?</summary><p>Compare capability boundaries, ownership, independent deployment, data ownership, contract scope, integration governance, and operational practice. Terminology overlaps and implementations vary. Explain the intended independence and actual coupling rather than treating protocol or service size as the deciding test.</p></details><!-- kb-interview-scenarios:start -->
 <section data-interview-scenarios aria-labelledby="node-11d759b2-bda9-45ba-a34d-0a0326cabd56-interview-scenarios">
 <h3 id="node-11d759b2-bda9-45ba-a34d-0a0326cabd56-interview-scenarios">Tricky &amp; Most-Asked Interview Scenarios</h3>
-<p>Practice making a decision under a concrete production constraint. Open each answer, explain your reasoning aloud, then rate your confidence. The budgets and organizations below are author-created assumptions.</p>
+<p>Follow partner contracts from incompatible document statuses to a delayed approval, then decide which semantics belong to business owners and which translations belong at the integration boundary.</p>
 <details class="kb-question" data-recall-kind="interview" data-recall-id="interview-legacy-contract-mediation" data-scenario-basis="adapted-production">
 <summary>Transaction, Customer and Document partners expose incompatible models. Where should translation and business authority live?</summary>
 <div data-scenario-part="scenario">
@@ -138,12 +138,12 @@
 <summary>An enterprise workflow waits days for human approval. Can one transaction remain open?</summary>
 <div data-scenario-part="scenario">
 <p><strong>The Scenario &amp; Constraint</strong></p>
-<p>A purchase folder may sit on a manager&#x27;s desk for days. Procurement reserves funds, waits for approval and then requests shipping across independently owned services. Locks cannot be held while a person decides. What workflow and recovery model will you choose and why?</p>
+<p>An Offer exception may sit on a manager&#x27;s desk for days. A sales workflow saves a pending request, waits for approval and then requests document transfer across independently owned services. Locks cannot be held while a person decides. What workflow and recovery model will you choose and why?</p>
 </div>
 <div data-scenario-part="decision">
 <p><strong>The Direct Answer &amp; Architectural Decision</strong></p>
 <p>Use a durable orchestrated workflow with explicit states such as awaiting-approval, approved, dispatch-requested and cancelled. Commit each participant&#x27;s local change separately, correlate messages with one workflow identity, and make repeated commands safe. Persist progress before acknowledging each transition so a restarted coordinator can resume.</p>
-<p>Define reservation expiry, approval deadlines and compensation as business operations. A rejected request might release reserved funds; it cannot erase an email or a document already delivered to a partner. Add manual-resolution states for irreversible or repeatedly failing steps and test delayed, duplicated and out-of-order replies.</p>
+<p>Define reservation expiry, approval deadlines and compensation as business operations. A rejected request might cancel a pending document job; it cannot erase an email or a document already delivered to a partner. Add manual-resolution states for irreversible or repeatedly failing steps and test delayed, duplicated and out-of-order replies.</p>
 <figure class="kb-diagram"><pre class="mermaid">flowchart TD
     accTitle: An enterprise workflow waits days for human approval. Can one transaction remain open?
     accDescr: Decision and recovery responsibilities for this production scenario.
@@ -165,7 +165,7 @@
 <summary>Tax and eligibility rules have accumulated in bus transformations. Who should own them?</summary>
 <div data-scenario-part="scenario">
 <p><strong>The Scenario &amp; Constraint</strong></p>
-<p>A translator starts making decisions that belong to the departments it connects. Tax rules, customer eligibility and shipping discounts now live in bus scripts edited by the integration team. Business owners cannot test or release their policies independently. What will you move and why?</p>
+<p>A translator starts making decisions that belong to the departments it connects. Tax rules, lender eligibility and incentive policies now live in bus scripts edited by the integration team. Business owners cannot test or release their policies independently. What will you move and why?</p>
 </div>
 <div data-scenario-part="decision">
 <p><strong>The Direct Answer &amp; Architectural Decision</strong></p>
@@ -192,7 +192,7 @@
 <summary>One enterprise-wide Customer schema makes every team coordinate changes. Should you standardize harder?</summary>
 <div data-scenario-part="scenario">
 <p><strong>The Scenario &amp; Constraint</strong></p>
-<p>A single giant dictionary becomes harder to use as each department adds its own meanings. Billing, Marketing and Support all exchange one canonical Customer object with hundreds of fields. Adding a billing-specific status forces unrelated consumers to upgrade. What modeling boundary will you choose and why?</p>
+<p>A single giant dictionary becomes harder to use as each department adds its own meanings. Transaction, Quote and a hypothetical customer-notification integration all exchange one canonical Customer object with hundreds of fields. Adding a Quote-specific eligibility-input status forces unrelated consumers to upgrade. What modeling boundary will you choose and why?</p>
 </div>
 <div data-scenario-part="decision">
 <p><strong>The Direct Answer &amp; Architectural Decision</strong></p>

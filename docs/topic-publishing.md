@@ -13,11 +13,9 @@ receive lesson-standard entries. A standard entry declares the target contract; 
 not certify source/editorial, graphic, browser or print acceptance. Feature 006 records
 its catalog migration in `specs/006-migrate-anchored-lessons/rollout.json`; that is a
 feature-specific checklist, not a prerequisite ledger for future ordinary topics.
-For the current conversion, follow the existing feature's bounded three-lane plan.
-Retain correct lesson content and research; authors stage disjoint complete conversions
-while one integrator owns live mappings, reviews and verification. Run the stable platform
-gate once, then coalesce content checks per ready wave. General publication APIs or new
-verification infrastructure are not prerequisites for this rollout's existing review path.
+Historical feature-006 rollout records describe that migration only. Current lesson
+revisions use the compact workflow below and current input-bound review/evidence; copied
+acceptance statuses do not replace missing local verification artifacts.
 Before freezing candidates, keep one final newline, run `git diff --check`, and confirm
 each model's scene kind fits its family's declared graph/grid/timeline/chart support.
 Include new lesson/model files with `git diff --no-index --check /dev/null <file>`;
@@ -59,6 +57,40 @@ separate spec/plan/data-model/contracts documents; create no request file unless
    justification, applied manifest snippet and links to complete lesson/hub partials,
    plus verification results and any explicit limitations. Repository file links may
    carry complete HTML instead of repeating the same file contents in chat.
+
+## Editorial consistency rubric
+
+Use the same six-act information order while explaining each topic in its own words.
+Begin every teaching section, including the interview subsection, with one friendly,
+topic-specific sentence about why the next detail matters. Tie each act to the preceding
+decision instead of repeating generic “practice a production constraint” introductions.
+
+| Act | Reader should receive |
+| --- | --- |
+| Hook & ELI5 | A familiar anchor-domain problem, intuitive analogy before jargon, and its limit. Keep the opening mental model within 90 words; retain necessary depth afterward. |
+| Big Picture | Explained Mermaid, clear authority/flow, and a concept-specific visual with exact actions, observable results and reset instructions. |
+| Mechanics | One example followed in sequence; brief connecting prose plus complete optional details/code walkthroughs. The closed-details story must still make sense. |
+| Trade-offs | Keep the column order approach → gain → cost → choose when (for example, Approach; What you gain; What you pay; Choose when). Retain clear existing wording, including the completed pilot. Compare objective alternatives and the constraint that changes the decision. |
+| Pitfalls | Symptom → Root Cause → Fix/Prevention, including production consequences and the fix's limits. |
+| Mastery | Topic-specific orientation, Feynman practice, all foundational cards, and 5–7 distinct constrained scenarios with all three complete answer parts. |
+
+For example, replace “Practice making a decision under a concrete production constraint”
+with “Use an uncertain Offer-save outcome to decide where retries, deduplication and
+reconciliation belong before they create a second business effect.” A DDD introduction
+should instead orient the reader to model meaning and consistency boundaries.
+
+Use one idea per paragraph, natural transitions and useful analogies. Keep the anchor's
+service responsibilities and words consistent across headings, examples, diagrams and
+answers. Do not rename a heading while leaving another domain inside the answer. Any
+extra owner/workflow must be explicitly hypothetical. Preserve technical terminology
+such as ordering, distinguish an estimate from an accepted fact, and keep concrete
+assumptions beside the affected values. Retain all sound explanations and answer depth.
+
+Write current research reviews as concise criterion-specific findings with scenario and
+source references, rather than copying complete answer prose into rationales. Preserve
+older research files and actual search/check dates; revisions get a new versioned path
+and only their own active mapping changes. These editorial checks require reading the
+lesson and its reasoning; a structural pass or `state: reviewed` is not editorial proof.
 
 ## Supported partial contract
 

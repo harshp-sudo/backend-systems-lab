@@ -1,0 +1,378 @@
+{
+  "topicId": "a5b7beee-bdbd-4987-9a41-8e16471b0a32",
+  "title": "API Gateway Pattern",
+  "path": "topics/system-design/backend-architecture/communication-and-routing/api-gateway-pattern.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "\"API Gateway\" interview production scenario system design trade offs",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.learn.microsoft.com azure architecture api gateway pattern aggregation gateway failure throttling",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "API gateway backend for frontend aggregation domain ownership site:learn.microsoft.com/azure/architecture",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Preserved required-versus-optional dependencies, fleet quota semantics, backend access checks and safe shared-entry rollout. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Microsoft: API gateways",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Microsoft: Gateway aggregation",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "OWASP: Broken Object Level Authorization",
+      "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Authenticated identity does not authorize arbitrary referenced objects; resource access checks must cover each operation."
+    },
+    {
+      "id": "S4",
+      "title": "Redis: INCR and rate-limiter examples",
+      "url": "https://redis.io/docs/latest/commands/incr/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Atomic shared counters and expiry race considerations illustrate why a distributed quota needs an explicit coordinated mechanism; this is not a universal gateway default."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-mobile-screen-fanout-budget",
+      "theme": "A mobile screen needs six backend calls within 400ms. What should the gateway aggregate?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2"
+      ],
+      "technicalSources": [
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A mobile screen needs six backend calls within 400ms. What should the gateway aggregate within API Gateway Pattern."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-mobile-screen-fanout-budget keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A receptionist can gather several answers while a visitor makes one trip."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Provide a screen-appropriate aggregate operation when it removes costly client round trips without hiding domain decisions."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You reduce mobile chattiness and simplify clients, but add server-side work, failure composition and a scaling hotspot."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "aggregation does not make a slow essential dependency fast."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-optional-dependency-partial-response",
+      "theme": "Transaction data succeeds but recommendations times out. Should the gateway fail the whole response?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2"
+      ],
+      "technicalSources": [
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Transaction data succeeds but recommendations times out. Should the gateway fail the whole response within API Gateway Pattern."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-optional-dependency-partial-response keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A missing brochure should not prevent handing over a paid ticket."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Classify required and optional components in the API contract."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You improve useful availability but require clients to understand partial results and cache freshness."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "treating fraud authorization as optional because it is slow changes correctness."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-shared-quota-multiple-replicas",
+      "theme": "Each gateway replica enforces a local limit, but a client exceeds the global quota. How will you coordinate?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S4"
+      ],
+      "technicalSources": [
+        "S1",
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Each gateway replica enforces a local limit, but a client exceeds the global quota. How will you coordinate within API Gateway Pattern."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-shared-quota-multiple-replicas keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Five entrances each counting visitors independently cannot enforce one building-wide limit."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Define the quota key, time window, burst policy and acceptable enforcement error before choosing storage."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Shared enforcement improves fairness but adds coordination, latency and a failure dependency."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "scaling replicas silently multiplies an uncoordinated local allowance."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-authentication-versus-object-authorization",
+      "theme": "The gateway validates a token. Can backend services trust every requested Transaction ID?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S3"
+      ],
+      "technicalSources": [
+        "S1",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests The gateway validates a token. Can backend services trust every requested Transaction ID within API Gateway Pattern."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-authentication-versus-object-authorization keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A valid building pass does not grant access to every locker."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Keep edge authentication and coarse request filtering, then enforce object/action authorization at the service that owns the Transaction."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain consistent resource protection across entry paths but perform checks in more than one layer and manage trusted identity propagation."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "putting every object permission in gateway routing configuration couples the edge to changing domain state."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-gateway-domain-orchestration-growth",
+      "theme": "Tax, document-transfer and Offer workflows now live in gateway configuration. What should move out?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Tax, document-transfer and Offer workflows now live in gateway configuration. What should move out within API Gateway Pattern."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-gateway-domain-orchestration-growth keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A receptionist should route requests rather than become every department's manager."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Keep the gateway focused on shared edge responsibilities such as routing, authentication, quotas and simple aggregation."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain testable policy ownership and a smaller edge blast radius, but add or clarify service interactions and compatibility work."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "moving all policies into one generic orchestration service can recreate the same central coupling."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-edge-release-shared-blast-radius",
+      "theme": "A gateway rollout breaks every backend route. How will you reduce the shared entry-point risk?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A gateway rollout breaks every backend route. How will you reduce the shared entry-point risk within API Gateway Pattern."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-edge-release-shared-blast-radius keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A faulty front door can block access to otherwise healthy rooms."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Roll back or disable the faulty policy through a tested recovery path, then verify representative routes and identities end to end."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You reduce configuration blast radius and improve recovery at the cost of rollout complexity and possibly multiple gateways."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "multiple replicas loaded with the same bad configuration are all wrong together."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway",
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation",
+    "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+    "https://redis.io/docs/latest/commands/incr/"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/a5b7beee-bdbd-4987-9a41-8e16471b0a32/v3.0.0.json",
+    "findings": [
+      "Aligned the gateway-policy scenario heading with its tax/document/Offer body and clarified the optional recommendation fallback. Kept resource authorization, quota coordination and shared-entry failure distinct.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

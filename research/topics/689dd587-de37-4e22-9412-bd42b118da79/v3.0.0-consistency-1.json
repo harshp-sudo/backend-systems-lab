@@ -1,0 +1,404 @@
+{
+  "topicId": "689dd587-de37-4e22-9412-bd42b118da79",
+  "title": "Multi-Tenant Architecture",
+  "path": "topics/system-design/backend-architecture/infrastructure-and-multi-tenancy/multi-tenant-architecture.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "\"Multi-Tenant Architecture\" interview production tenant isolation noisy neighbor",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.learn.microsoft.com azure architecture multitenant noisy neighbor isolation tenancy models",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.learn.microsoft.com multitenant noisy neighbor antipattern tenant migration database",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "multi tenant architecture tenancy models pooled dedicated isolation site:learn.microsoft.com/azure/architecture",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Retained trusted context, pooled-session hygiene, selective restore limits, single-writer cutover and resource-specific isolation. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Microsoft: Tenancy models",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Microsoft: Multitenant storage/data approaches",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "Microsoft: Multitenancy and Azure SQL Database",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/service/sql-database",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "Microsoft: Noisy Neighbor antipattern",
+      "url": "https://learn.microsoft.com/en-gb/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S5",
+      "title": "OWASP: Broken Object Level Authorization",
+      "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Authenticated identity does not authorize arbitrary referenced objects; resource access checks must cover each operation."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-noisy-neighbor-fair-capacity",
+      "theme": "One tenant's bulk job ruins everyone else's latency. How will you enforce fair resource use?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S4"
+      ],
+      "technicalSources": [
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests One tenant's bulk job ruins everyone else's latency. How will you enforce fair resource use within Multi-Tenant Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-noisy-neighbor-fair-capacity keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: One apartment should not consume the building's entire water supply."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Measure resource use by trusted tenant identity, then apply per-tenant admission, concurrency and queue limits alongside fleet-wide protection."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You protect shared service quality and make tier limits enforceable, but add scheduling/observability complexity and may delay legitimate bursts."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "requests per second is a poor fairness metric when one request performs a huge scan."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-enterprise-isolation-model",
+      "theme": "One enterprise demands dedicated data and performance isolation. Must every tenant get a full stack?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests One enterprise demands dedicated data and performance isolation. Must every tenant get a full stack within Multi-Tenant Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-enterprise-isolation-model keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A building can offer private suites without rebuilding every room as a separate house."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Map the actual isolation requirement across compute, data, network, keys and operations before promising a dedicated solution."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You match expensive isolation to customers that need it, but operate multiple placement models and migration paths."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "calling a database dedicated does not establish regulatory compliance or eliminate a shared noisy compute neighbor."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-tenant-filter-cache-key-leak",
+      "theme": "A query or cache key omits tenant identity. How will you prevent cross-tenant data leaks?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "technicalSources": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A query or cache key omits tenant identity. How will you prevent cross-tenant data leaks within Multi-Tenant Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-tenant-filter-cache-key-leak keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A locker number is not unique across buildings."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Contain the incident by disabling the unsafe path and invalidating affected cache entries, then enforce tenant-aware access from a trusted authenticated context."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You reduce leakage risk through layered enforcement, but maintain context propagation and tests across every access path."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "fixing the SQL filter while leaving an unscoped response cache preserves the leak."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2, S3, S5 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-per-tenant-restore-residency",
+      "theme": "One tenant needs yesterday's restore in a specific region. Can a pooled database meet that promise?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2",
+        "S3"
+      ],
+      "technicalSources": [
+        "S2",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests One tenant needs yesterday's restore in a specific region. Can a pooled database meet that promise within Multi-Tenant Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-per-tenant-restore-residency keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Restoring one family's papers is harder when all families share one filing cabinet."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Translate the request into explicit restore scope, recovery point/time and residency boundaries, then check the actual storage product's supported backup and restore behavior."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain a verifiable customer-specific recovery path but pay for orchestration, consistency checks and possibly dedicated resources."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "backups in the right region do not prove all replicas, logs and processing meet a residency requirement."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-live-tenant-migration-single-writer",
+      "theme": "A large tenant must move to a dedicated store with minimal downtime. How do you avoid two writers?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2",
+        "S3"
+      ],
+      "technicalSources": [
+        "S2",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A large tenant must move to a dedicated store with minimal downtime. How do you avoid two writers within Multi-Tenant Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-live-tenant-migration-single-writer keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Moving one shop's ledger while it is still taking orders can leave two conflicting books."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Keep one authoritative writer during the copy."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You minimize interruption and keep a clear authority, but operate change capture, validation and a controlled cutover state machine."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "uncontrolled dual writes can acknowledge different outcomes and make rollback ambiguous."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-tenant-customization-schema-sprawl",
+      "theme": "Every tenant asks for custom fields and workflows. How will you avoid an unmaintainable schema fork?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Every tenant asks for custom fields and workflows. How will you avoid an unmaintainable schema fork within Multi-Tenant Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-tenant-customization-schema-sprawl keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A hotel cannot rebuild its wiring for every guest preference."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Separate configuration, extensible data and truly different domain behavior."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You preserve a manageable upgrade path and common security policy, but constrain tenant flexibility and must design extensibility carefully."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "storing everything in an unvalidated JSON blob merely hides schema and query complexity."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models",
+    "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data",
+    "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/service/sql-database",
+    "https://learn.microsoft.com/en-gb/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor",
+    "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/689dd587-de37-4e22-9412-bd42b118da79/v3.0.0.json",
+    "findings": [
+      "Aligned the illustrative SQL projection and parameter with Transaction status/identity and scoped cache keys. Retained fair resource use, hybrid placement, selective restore, fenced cutover and bounded customization.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

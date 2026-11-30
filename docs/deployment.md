@@ -108,7 +108,11 @@ publishing branch/folder. Keep `.nojekyll` at that root to bypass Jekyll; the le
 `_overview.html` hub files. The repository's `docs/` directory contains maintainer guides,
 not the dashboard's publishing root. [GitHub's publishing-source and `.nojekyll`
 guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
-describes the host options. This handoff does not add or enable an automatic deployment.
+describes the host options. This repository currently uses GitHub Pages branch publishing
+from `deployment` at `/`. Pushing that branch triggers the Pages build; no repository-owned
+Actions workflow is configured. Keep local reference files, credentials and verification
+caches ignored and untracked. The explicit-root archive above remains available for
+other static hosts.
 
 ## Check the deployed URL
 
@@ -162,7 +166,8 @@ Check the base path, MIME type, stale host cache and allowed CDN access before c
 lesson content. Do not force autoplay or disable reduced-motion support.
 
 For later content changes, follow [topic publishing](topic-publishing.md); for current
-acceptance and local evidence locations, use [the delivery report](../specs/006-migrate-anchored-lessons/delivery.md).
+lesson acceptance and local evidence locations, use [the consistency handoff](topic-requests/constitutional-lesson-consistency-handoff.md).
+The [earlier delivery report](../specs/006-migrate-anchored-lessons/delivery.md) remains historical context.
 
 A fresh checkout can package and serve the runtime without historical caches. Replaying
 the feature-006 historical release command also requires its original local

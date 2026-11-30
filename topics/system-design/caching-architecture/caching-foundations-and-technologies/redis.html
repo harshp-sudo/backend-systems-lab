@@ -2,8 +2,8 @@
 <h1>Redis</h1>
 <section data-section="hook-eli5" id="node-c47ba2d8-cfc4-456f-ad35-ac623df43ab4-hook-eli5"><h2>🎯 The Hook &amp; ELI5</h2>
 <p>Redis can be the shared fast-access cabinet used by many Aggregation workers, with labeled boxes and useful operations on their contents. It is a data server, not just a synonym for a cache. For reusable vehicle or reference views, the authoritative owner still matters: a fast atomic command on one key neither commits the Pricing database nor makes an irreplaceable business record safe to evict.</p>
-<p>The anchor uses Redis for reusable Aggregation inputs. The command examples retain a Redis 8.0-compatible core subset and explicit standalone/replication/Cluster caveats. The visual uses a synthetic integer key to isolate atomic INCR and expiry; it is an operation-boundary example, not a rate-limit or durable payment-dedup design.</p>
-<p>The command examples use a Redis 8.0-compatible core command subset and redis-cli; they do not require newer conditional SET additions. Deployment details such as standalone, replication and Redis Cluster have different boundaries. Commands are illustrative and documentation-checked; no Redis server or client package was installed/executed for this static lesson.</p>
+<p>The anchor uses Redis for reusable Aggregation inputs. The visual uses a synthetic integer key to isolate atomic INCR and expiry; it is an operation-boundary example, not a rate-limit or durable payment-dedup design.</p>
+<p>The command examples use a Redis 8.0-compatible core command subset and redis-cli; they do not require newer conditional SET additions. Deployment details such as standalone, replication and Redis Cluster have different boundaries. The selected topology and configuration determine the deployed failure and durability boundaries.</p>
 </section>
 <section data-section="big-picture" id="node-c47ba2d8-cfc4-456f-ad35-ac623df43ab4-big-picture"><h2>🗺️ High-Level Big Picture</h2>
 <p>Increment one expiring key, let it disappear and recreate it to separate command atomicity, key lifetime and the durability of the chosen Redis deployment.</p><figure class="kb-diagram"><pre class="mermaid">flowchart TD
@@ -25,7 +25,7 @@
 <p>Now trace canonical keys, typed operations, expiry, eviction, persistence and cluster ownership, keeping key scope, authority and failure outcomes explicit.</p><details><summary>1. Model keys and values around the reusable view</summary><p>Choose a canonical key such as demo:organization:42:vehicle:7:v1 containing the organization, identity and representation version. Include locale/visibility where the view varies. Decide whether the value is a whole immutable view or a smaller typed structure with explicit update rules.</p>
 <p>Redis supports several data types, but a cache hit is useful only if the consuming application agrees on schema, freshness and permission. Reusing one key for incompatible types/schema versions can fail at runtime or return misleading data. Version and invalidate deliberately rather than relying on a convenient string name.</p></details>
 <details><summary>2. Set value and lifetime in one command</summary><p>These independent redis-cli calls assume a controlled local Redis endpoint on the usual default port. The key is an illustrative public vehicle-facts view; examples do not configure a production deployment.</p>
-<pre><code class="language-bash">redis-cli SET demo:organization:42:vehicle:7:v1 '{"name":"Notebook","version":3}' EX 60
+<pre><code class="language-bash">redis-cli SET demo:organization:42:vehicle:7:v1 '{"name":"Sedan","version":3}' EX 60
 redis-cli GET demo:organization:42:vehicle:7:v1
 redis-cli TTL demo:organization:42:vehicle:7:v1
 redis-cli DEL demo:organization:42:vehicle:7:v1</code></pre>

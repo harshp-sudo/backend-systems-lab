@@ -1,0 +1,372 @@
+{
+  "topicId": "1901acc7-9225-428a-9397-072cff3d36d0",
+  "title": "Monolithic Architecture",
+  "path": "topics/system-design/backend-architecture/core-system-topologies/monolithic-architecture.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "monolithic architecture production architecture tradeoffs official AWS Microsoft",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "monolithic architecture scale horizontally database shared deployment site:learn.microsoft.com",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "Monolithic Architecture interview scaling deployment tradeoffs official interview guidance",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "monolith shared deployment scaling module boundaries site:learn.microsoft.com architecture",
+      "date": "2026-11-28",
+      "result": "Microsoft primary guidance confirms one deployable can contain modules and scale as whole copies; internal discipline and database limits remain explicit."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Microsoft: Common web application architectures",
+      "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Google Cloud engineering: Making your monolith more reliable",
+      "url": "https://cloud.google.com/blog/products/management-tools/sre-for-single-tiered-software-applications",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "AWS: Strangler fig pattern",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-small-team-launch-boundary",
+      "theme": "Four engineers have two weeks to launch. Should you begin with independently deployed services?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Four engineers have two weeks to launch. Should you begin with independently deployed services within Monolithic Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-small-team-launch-boundary keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Think of one workshop with labeled benches instead of renting a building for each tool."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Start with a single deployable application and clear internal responsibility boundaries."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain fast local development, simpler transactions and one operational path; you accept shared resource and release boundaries."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "saying a monolith cannot scale confuses deployment topology with capacity."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-same-rps-expensive-writes",
+      "theme": "Request count is flat, yet latency doubled after a write-heavy release. Do you add more application replicas?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Request count is flat, yet latency doubled after a write-heavy release. Do you add more application replicas within Monolithic Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-same-rps-expensive-writes keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A restaurant serving the same number of customers can still slow down if every order becomes elaborate."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Compare work per request before scaling the application."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You target the constrained resource and avoid buying idle application CPU, but diagnosis takes measurement and a rollback may delay functionality."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "unchanged request count does not imply unchanged workload."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-reporting-exhausts-checkout",
+      "theme": "A reporting feature consumes all worker threads and interactive quoting fails. How do you contain it inside a monolith?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2"
+      ],
+      "technicalSources": [
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A reporting feature consumes all worker threads and interactive quoting fails. How do you contain it inside a monolith within Monolithic Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-reporting-exhausts-checkout keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: One noisy room can consume a shared building's electricity."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Disable or throttle the expensive feature immediately, then assign it bounded concurrency, time limits and a bounded queue separate from latency-sensitive requests."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You restore priority isolation quickly without a system rewrite, but users wait for exports and share some remaining failure domains."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "putting work on an unbounded in-memory queue merely moves the overload."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-shared-artifact-safe-releases",
+      "theme": "Five teams ship one artifact. How do you release and roll back without disabling every team's work?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Five teams ship one artifact. How do you release and roll back without disabling every team's work within Monolithic Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-shared-artifact-safe-releases keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A shared train can still have a timetable and guarded boarding."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Keep a reproducible artifact, require capability ownership and targeted plus integration checks, and deploy incrementally with observable health gates."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You reduce blast radius and coordinate releases without immediate service extraction, but own flag lifecycle, compatibility tests and a shared deployment train."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a feature flag cannot safely undo a destructive schema change or an external payment effect."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-replicas-do-not-fix-database",
+      "theme": "You doubled monolith replicas but throughput stayed flat. Why is the database getting worse?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests You doubled monolith replicas but throughput stayed flat. Why is the database getting worse within Monolithic Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-replicas-do-not-fix-database keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: More cashiers do not help when there is only one slow stock ledger."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Stop increasing callers until you identify the data-tier limit."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You improve useful database capacity and protect recovery, but introduce cache freshness or operational partitioning costs if those measures are selected."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "turning code into microservices while retaining the same contended tables does not remove the bottleneck."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-extract-one-capability-gradually",
+      "theme": "Only document conversion needs independent scaling. How do you extract it without rewriting the whole monolith?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3"
+      ],
+      "technicalSources": [
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Only document conversion needs independent scaling. How do you extract it without rewriting the whole monolith within Monolithic Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-extract-one-capability-gradually keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: You can open a specialist workshop while the original shop keeps serving customers."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Use an incremental strangler boundary around document conversion."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain independent scaling and incremental risk control at the cost of routing, compatibility and a temporary two-path system."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a network wrapper around a function that still writes private shared tables is not full ownership isolation."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+    "https://cloud.google.com/blog/products/management-tools/sre-for-single-tiered-software-applications",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/1901acc7-9225-428a-9397-072cff3d36d0/v3.0.0.json",
+    "findings": [
+      "Kept one deployment separate from replica count; contrasted launch constraints, changed work mix, report isolation, release safety, database saturation and incremental document extraction.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

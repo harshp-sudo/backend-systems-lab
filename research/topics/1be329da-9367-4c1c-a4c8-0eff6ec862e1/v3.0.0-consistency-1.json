@@ -1,0 +1,363 @@
+{
+  "topicId": "1be329da-9367-4c1c-a4c8-0eff6ec862e1",
+  "title": "Backend for Frontend (BFF)",
+  "path": "topics/system-design/backend-architecture/communication-and-routing/backend-for-frontend.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "\"Backend for Frontend\" interview questions scenario",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "\"Backend for Frontend\" interview \"scenario\" mobile web",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.samnewman.io patterns architectural bff backends for frontends",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "API gateway backend for frontend aggregation domain ownership site:learn.microsoft.com/azure/architecture",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Retained experience-based boundaries, authoritative domain rules, supported client versions and the option to add no BFF. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Sam Newman: Backends For Frontends",
+      "url": "https://samnewman.io/patterns/architectural/bff/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Microsoft: Backends for Frontends",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-mobile-web-conflicting-payloads",
+      "theme": "Mobile needs a tiny payload while desktop needs a rich dashboard. Should both keep one general API?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Mobile needs a tiny payload while desktop needs a rich dashboard. Should both keep one general API within Backend for Frontend (BFF)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-mobile-web-conflicting-payloads keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A takeaway counter and a banquet hall need different serving arrangements from the same kitchen."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Introduce experience-specific backends when the difference is sustained enough to justify ownership: a mobile BFF can aggregate and shape a small response while the web BFF serves its richer composition."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain client-focused contracts and more independent UI delivery, but maintain additional deployables, composition and compatibility checks."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "copying all backend logic into each BFF creates divergent business rules."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-ios-android-ownership-boundary",
+      "theme": "iOS and Android need nearly identical data but have separate teams. One mobile BFF or two?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests iOS and Android need nearly identical data but have separate teams. One mobile BFF or two within Backend for Frontend (BFF)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-ios-android-ownership-boundary keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two counters serving the same meal may share a kitchen, unless independent menus keep colliding."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Start by evaluating experience and ownership coupling rather than counting device types."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "A shared BFF reduces duplicate operations and composition but requires coordinated governance."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "two repositories backed by one mandatory shared-release library may retain lockstep coupling."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-shared-library-release-coupling",
+      "theme": "Two BFFs duplicate aggregation code. Should you force both onto one shared library?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Two BFFs duplicate aggregation code. Should you force both onto one shared library within Backend for Frontend (BFF)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-shared-library-release-coupling keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Sharing a recipe helps until every restaurant must change its menu whenever the recipe changes."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Separate stable technical helpers from experience-specific composition and authoritative business rules."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You preserve frontend autonomy but may maintain some duplicated presentation code."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a shared service for every helper adds network coupling without creating useful ownership."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-business-rule-drift-between-bffs",
+      "theme": "Web and mobile calculate different incentives. Which backend is authoritative?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Web and mobile calculate different incentives. Which backend is authoritative within Backend for Frontend (BFF)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-business-rule-drift-between-bffs keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two waiters should not invent different prices for the same order."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Move discount eligibility and calculation to Pricing Service through its calculation contract, with explicit inputs and an authoritative result."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain consistent policy and auditability, but depend on a shared domain capability and must budget its latency/availability."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "returning a raw discount percentage and letting each BFF reconstruct the final amount may retain divergence."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-old-mobile-client-compatibility",
+      "theme": "A mobile app version must keep working for six months. How will the BFF evolve safely?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A mobile app version must keep working for six months. How will the BFF evolve safely within Backend for Frontend (BFF)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-old-mobile-client-compatibility keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A printed menu cannot update as quickly as the kitchen software."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Treat the BFF as a compatibility boundary: evolve its public contract additively where safe and translate changing domain-service contracts behind it."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You decouple domain releases from installed-client timing, but maintain adapters, old contract tests and support windows."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "schema compatibility does not preserve behavior if a default or unit changes."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-single-frontend-extra-hop",
+      "theme": "One simple frontend already has a suitable API. Does adding a BFF solve a real problem?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests One simple frontend already has a suitable API. Does adding a BFF solve a real problem within Backend for Frontend (BFF)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-single-frontend-extra-hop keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A small shop may not need a receptionist between the customer and the only counter."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Keep the simpler path until there is a concrete experience or ownership problem for a BFF to solve."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You avoid an extra network hop and operational owner, while accepting that the client may coordinate the current small set of calls."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a new security requirement may justify a server-side boundary even with one UI."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://samnewman.io/patterns/architectural/bff/",
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/1be329da-9367-4c1c-a4c8-0eff6ec862e1/v3.0.0.json",
+    "findings": [
+      "Named Pricing Service as the calculation owner; BFFs keep experience composition while Transaction retains accepted state. Client-version support and independent ownership trade-offs remain intact.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

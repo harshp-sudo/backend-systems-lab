@@ -2,7 +2,7 @@
 <h1>In-Memory Caching</h1>
 <section data-section="hook-eli5" id="node-201c66d6-03d3-43dc-97e5-feae00f82029-hook-eli5"><h2>🎯 The Hook &amp; ELI5</h2>
 <p>Keep a few vehicle reference cards beside the Aggregation worker and repeated reads can avoid another trip. Like each salesperson's own desk, each process has its own cards. A restart clears that desk, routing to another worker can be a cold start, and too many retained cards consume real memory. Local caching trades remote work for explicit scope, lifetime and capacity duties inside the process.</p>
-<p>Use one permitted immutable vehicle-facts representation in two Aggregation Service processes. The retained Python 3.12 example is a deliberately single-threaded bounded-entry teaching cache, not a production concurrent implementation. Request-local memoization and process-local reuse have different authorization and retention scopes; neither creates coherence across the fleet.</p>
+<p>Use one permitted immutable vehicle-facts representation in two Aggregation Service processes. The Python 3.12 walkthrough uses a bounded process cache to make ownership visible. Request-local memoization and process-local reuse have different authorization and retention scopes; neither creates coherence across the fleet.</p>
 <p>We use immutable string values and a Python 3.12 teaching model to explain capacity, expiry and recency. It is deliberately single-threaded and bounds entry count rather than bytes. It is not a production concurrent cache, a distributed coherence mechanism or persistent storage.</p>
 </section>
 <section data-section="big-picture" id="node-201c66d6-03d3-43dc-97e5-feae00f82029-big-picture"><h2>🗺️ High-Level Big Picture</h2>

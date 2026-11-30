@@ -1,0 +1,394 @@
+{
+  "topicId": "a1cef6f2-5f76-4376-980d-64af99310ec8",
+  "title": "Distributed System Fundamentals",
+  "path": "topics/system-design/backend-architecture/core-system-topologies/distributed-system-fundamentals.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "distributed systems system design interview production retries idempotency timeouts Amazon Builders Library",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "Distributed System Fundamentals interview consistency partition idempotency site:amazon.jobs",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "Distributed System Fundamentals partition replication consistency site:allthingsdistributed.com Dynamo",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "distributed systems partial failure timeouts retries idempotency site:aws.amazon.com/builders-library",
+      "date": "2026-11-28",
+      "result": "Primary AWS guidance found; retained timeout/idempotency decisions match bounded retries and uncertain effects. No interview recurrence claim checked."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "AWS: Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "AWS: Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "Original Dynamo paper",
+      "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "Hazelcast: Fencing tokens and uncertain lock ownership",
+      "url": "https://docs.hazelcast.com/hazelcast/5.7/data-structures/fencedlock",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Monotonic fencing tokens must be checked by the effect owner; timeout/lease expiry does not stop a paused former owner."
+    },
+    {
+      "id": "S5",
+      "title": "Microsoft: Cosmos DB consistency levels (session example)",
+      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Session/read-your-writes consistency is distinct from a global latest-value guarantee; application proposals require supported version/freshness mechanisms."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-payment-timeout-unknown-outcome",
+      "theme": "A payment times out after a possible charge. How do you retry without charging twice?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2"
+      ],
+      "technicalSources": [
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A payment times out after a possible charge. How do you retry without charging twice within Distributed System Fundamentals."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-payment-timeout-unknown-outcome keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Think of losing a receipt after paying: no receipt does not mean no payment."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Treat the timeout as unknown, not rejected."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain recoverable outcomes and duplicate protection at the cost of durable operation state, reconciliation and delayed confirmation."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "generating a new key on each attempt creates new purchases."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-retry-storm-overload",
+      "theme": "Three dependency layers retry during overload. How do you stop the recovery traffic becoming an outage?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Three dependency layers retry during overload. How do you stop the recovery traffic becoming an outage within Distributed System Fundamentals."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-retry-storm-overload keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Imagine everyone repeatedly redialing a busy shop."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Measure downstream attempt volume separately from user traffic, shed excess load and temporarily reduce retries."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You preserve recovery capacity and predictable latency, while some requests fail earlier instead of receiving extra chances."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "increasing every timeout holds scarce connections longer and can worsen saturation."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-partition-cart-versus-stock",
+      "theme": "A region is partitioned. Can draft edits stay available while the final stock unit remains safe?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3"
+      ],
+      "technicalSources": [
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A region is partitioned. Can draft edits stay available while the final stock unit remains safe within Distributed System Fundamentals."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-partition-cart-versus-stock keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two disconnected shops may write wish lists, but they cannot both promise the same last item without an allocation rule."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Separate draft intent from authoritative allocation."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Draft availability improves while strict purchase availability is deliberately reduced."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "eventual reconciliation cannot undo the fact that two customers were promised the same unique vehicle."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-read-after-profile-update",
+      "theme": "A successful customer-record update is followed by an old value. Which read guarantee will you add?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3",
+        "S5"
+      ],
+      "technicalSources": [
+        "S3",
+        "S5"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A successful customer-record update is followed by an old value. Which read guarantee will you add within Distributed System Fundamentals."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-read-after-profile-update keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: You change a name at one desk, then ask another desk whose notebook has not caught up."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Provide read-your-writes behavior for the editing session instead of making every read globally synchronous."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You improve the editing experience with less coordination than a universal latest-value guarantee, but carry session/version metadata and may increase authority load or latency."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a fixed sleep only guesses replication delay."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3, S5 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-offline-conflict-business-meaning",
+      "theme": "Two offline devices edit the same record. Will last-write-wins preserve what the user intended?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3"
+      ],
+      "technicalSources": [
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Two offline devices edit the same record. Will last-write-wins preserve what the user intended within Distributed System Fundamentals."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-offline-conflict-business-meaning keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two children alter copies of the same optional-product list while apart."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Model the operations and their business meaning before choosing a merge."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Semantic merging preserves more intent than overwriting whole snapshots, but increases metadata, testing and domain-specific rules."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "unioning every list makes removals disappear."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-slow-replica-failure-suspicion",
+      "theme": "A replica misses heartbeats but may still be alive. When is failover safe?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "technicalSources": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A replica misses heartbeats but may still be alive. When is failover safe within Distributed System Fundamentals."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-slow-replica-failure-suspicion keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A friend who does not answer may be busy, not gone."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Treat timeout-based failure detection as suspicion."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Conservative promotion protects consistency but can lengthen unavailability."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "aggressive heartbeats improve detection speed but do not prove death."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S3, S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+    "https://docs.hazelcast.com/hazelcast/5.7/data-structures/fencedlock",
+    "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/a1cef6f2-5f76-4376-980d-64af99310ec8/v3.0.0.json",
+    "findings": [
+      "Kept uncertain deposit outcomes, retry amplification, partitioned draft versus allocation, session reads, semantic merge and fenced failover distinct. Extra allocation/deposit owners remain explicitly hypothetical.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

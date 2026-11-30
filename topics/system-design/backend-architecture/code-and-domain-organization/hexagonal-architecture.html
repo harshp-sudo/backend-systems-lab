@@ -52,7 +52,7 @@
 <div class="kb-callout--insight"><p><strong>Summarize this in your own words</strong></p><p>Explain the opening analogy, trace the worked example, and name one condition that would change your architectural decision. Try answering before opening the cards.</p></div><details class="kb-question" data-recall-id="driving-driven"><summary>How do an HTTP adapter and a SQL adapter differ in their relationship to the application?</summary><p>The HTTP adapter drives an application capability through an input port. The application invokes the storage capability through an output port implemented by the SQL adapter. Both are outside adapters, but their role in the interaction differs.</p></details><details class="kb-question" data-recall-id="six-ports"><summary>Why is the shape not a requirement for six interfaces?</summary><p>The hexagon emphasizes that an application can have multiple purposeful connection points without a privileged top/bottom technology stack. The number of ports follows meaningful interactions, not the number of sides in the drawing.</p></details><details class="kb-question" data-recall-id="port-semantics"><summary>What must a vehicle-allocation port promise beyond a save method?</summary><p>It should express the hypothetical vehicle-hold behavior the application relies on, including overlap/concurrency rules, missing records, conflicts, and relevant failure semantics. An adapter with a matching method signature but weaker guarantees does not satisfy the same contract.</p></details><details class="kb-question" data-recall-id="test-boundaries"><summary>What can direct input-port tests prove, and what still needs real infrastructure checks?</summary><p>They can verify policy and use-case coordination independently of a web server or database. Real adapters still need validation for mapping, transactions, concurrency, delivery semantics, and provider errors. Retain a representative user-journey check across the assembled application.</p></details><!-- kb-interview-scenarios:start -->
 <section data-interview-scenarios aria-labelledby="node-7db3e3c3-10aa-4709-bf33-63848952d81f-interview-scenarios">
 <h3 id="node-7db3e3c3-10aa-4709-bf33-63848952d81f-interview-scenarios">Tricky &amp; Most-Asked Interview Scenarios</h3>
-<p>Practice making a decision under a concrete production constraint. Open each answer, explain your reasoning aloud, then rate your confidence. The budgets and organizations below are author-created assumptions.</p>
+<p>Use the Quote and Save Offer ports to decide which adapters may change, which semantics must stay fixed and which guarantees need real infrastructure tests.</p>
 <details class="kb-question" data-recall-kind="interview" data-recall-id="interview-rest-csv-same-application-port" data-scenario-basis="adapted-production">
 <summary>REST and nightly CSV imports disagree on Offer validation. Which port should they share?</summary>
 <div data-scenario-part="scenario">
@@ -61,18 +61,18 @@
 </div>
 <div data-scenario-part="decision">
 <p><strong>The Direct Answer &amp; Architectural Decision</strong></p>
-<p>Expose an application operation such as PlaceOrder with application-owned inputs and outcomes. Make REST and CSV separate driving adapters that translate transport data into that operation. Put the authoritative validation and invariant inside the application/domain rather than trusting either adapter&#x27;s preliminary checks.</p>
+<p>Expose an application operation such as SaveOffer with application-owned inputs and outcomes. Make REST and CSV separate driving adapters that translate transport data into that operation. Put the authoritative validation and invariant inside the application/domain rather than trusting either adapter&#x27;s preliminary checks.</p>
 <p>Keep HTTP status codes, CSV row errors and file parsing at the edges. Test the operation without either transport, then test each adapter&#x27;s mapping of valid and invalid input. Give batch rows stable operation identities if retries can repeat a purchase. An adapter should translate entry mechanics, not supply an alternate business implementation.</p>
 <figure class="kb-diagram"><pre class="mermaid">flowchart TD
     accTitle: REST and nightly CSV imports disagree on Offer validation. Which port should they share?
     accDescr: Decision and recovery responsibilities for this production scenario.
     N0["Translate REST or CSV input"]
     N1["Call shared application port"]
-    N2["Enforce order policy once"]
+    N2["Enforce Offer policy once"]
     N3["Map channel-specific outcome"]
     N0 --> N1
     N1 --> N2
-    N2 --> N3</pre><figcaption>Decision path: Translate REST or CSV input → Call shared application port → Enforce order policy once → Map channel-specific outcome.</figcaption></figure>
+    N2 --> N3</pre><figcaption>Decision path: Translate REST or CSV input → Call shared application port → Enforce Offer policy once → Map channel-specific outcome.</figcaption></figure>
 </div>
 <div data-scenario-part="trade-offs">
 <p><strong>Key Trade-Offs &amp; Follow-Up Traps</strong></p>
@@ -138,22 +138,22 @@
 <summary>A vendor SDK upgrade breaks the core. Where should its models and exceptions stop?</summary>
 <div data-scenario-part="scenario">
 <p><strong>The Scenario &amp; Constraint</strong></p>
-<p>Replacing a phone charger should not require rewiring every vehicle. An outbound shipping adapter exposes SDK address objects and vendor exceptions through an application port. A provider upgrade now breaks use cases and tests. What will you change and why?</p>
+<p>Replacing a phone charger should not require redesigning the phone. An outbound document-transfer adapter exposes SDK document objects and vendor exceptions through an application port. A provider upgrade now breaks use cases and tests. What will you change and why?</p>
 </div>
 <div data-scenario-part="decision">
 <p><strong>The Direct Answer &amp; Architectural Decision</strong></p>
-<p>Make the port accept and return application-owned concepts such as ShipmentRequest, ShipmentReference and explicit outcomes. Translate vendor models, authentication and error details inside the shipping adapter. Preserve useful semantics such as invalid address, temporarily unavailable and unknown outcome without leaking SDK types.</p>
-<p>Create focused mapping tests and adapter contract tests for the upgraded provider. Wire the implementation at the composition root so the core need not import or instantiate the SDK. Review serialization and units as well as type names; an address or weight conversion can be syntactically valid and still wrong.</p>
+<p>Make the port accept and return application-owned concepts such as TransferDocumentRequest, IntegrationJobReference and explicit outcomes. Translate vendor models, authentication and error details inside the document-transfer adapter. Preserve useful semantics such as invalid document, temporarily unavailable and unknown outcome without leaking SDK types.</p>
+<p>Create focused mapping tests and adapter contract tests for the upgraded provider. Wire the implementation at the composition root so the core need not import or instantiate the SDK. Review serialization and units as well as type names; a document-format or status conversion can be syntactically valid and still wrong.</p>
 <figure class="kb-diagram"><pre class="mermaid">flowchart TD
     accTitle: A vendor SDK upgrade breaks the core. Where should its models and exceptions stop?
     accDescr: Decision and recovery responsibilities for this production scenario.
-    N0["Define application shipping contract"]
+    N0["Define application document-transfer contract"]
     N1["Map provider inputs and outputs"]
     N2["Translate errors meaningfully"]
     N3["Wire replaceable adapter externally"]
     N0 --> N1
     N1 --> N2
-    N2 --> N3</pre><figcaption>Decision path: Define application shipping contract → Map provider inputs and outputs → Translate errors meaningfully → Wire replaceable adapter externally.</figcaption></figure>
+    N2 --> N3</pre><figcaption>Decision path: Define application document-transfer contract → Map provider inputs and outputs → Translate errors meaningfully → Wire replaceable adapter externally.</figcaption></figure>
 </div>
 <div data-scenario-part="trade-offs">
 <p><strong>Key Trade-Offs &amp; Follow-Up Traps</strong></p>
@@ -192,7 +192,7 @@
 <summary>Two in-process modules already share a compatible application contract. Is another adapter necessary?</summary>
 <div data-scenario-part="scenario">
 <p><strong>The Scenario &amp; Constraint</strong></p>
-<p>Two matching plugs do not need a converter just to look architectural. A reporting module can call an application-owned query interface implemented by Orders in the same process. A reviewer demands an extra pass-through adapter on principle. No translation or policy difference exists. What will you recommend?</p>
+<p>Two matching plugs do not need a converter just to look architectural. A reporting module can call an application-owned query interface implemented by Transaction in the same process. A reviewer demands an extra pass-through adapter on principle. No translation or policy difference exists. What will you recommend?</p>
 </div>
 <div data-scenario-part="decision">
 <p><strong>The Direct Answer &amp; Architectural Decision</strong></p>
@@ -220,7 +220,7 @@
 <ul><li><a href="https://alistair.cockburn.us/hexagonal-architecture">Alistair Cockburn: Hexagonal Architecture</a></li><li><a href="https://alistaircockburn.com/Component%20plus%20strategy.pdf">Alistair Cockburn: Component + Strategy / Ports and Adapters revisited</a></li><li><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS: Making retries safe with idempotent APIs</a></li><li><a href="https://learn.microsoft.com/en-us/ef/core/testing/choosing-a-testing-strategy">Microsoft: Choosing a testing strategy</a></li></ul>
 </aside>
 </section>
-<!-- kb-interview-scenarios:end --><div class="kb-callout--impact"><h3>Real-world impact</h3><p>A vehicle-booking service benefits when the browser, batch driver, database, and notification provider can vary around a stable Offer capability. The architecture is successful when the inside remains understandable, the ports tell the truth about behavior, and real adapters are held to those promises.</p></div>
+<!-- kb-interview-scenarios:end --><div class="kb-callout--impact"><h3>Real-world impact</h3><p>A vehicle-sales service benefits when the browser, batch driver, database, and notification provider can vary around a stable Offer capability. The architecture is successful when the inside remains understandable, the ports tell the truth about behavior, and real adapters are held to those promises.</p></div>
 </section>
 <footer class="kb-references"><h2>Sources and further reading</h2><p>Original explanations and worked examples above; consult these primary references for the underlying ideas and implementation-specific details.</p><ul><li><a href="https://alistair.cockburn.us/hexagonal-architecture">Alistair Cockburn: Hexagonal Architecture</a></li><li><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">Robert C. Martin: The Clean Architecture</a></li></ul><p>Connect this lesson to: <a href="#/system-design/backend-architecture/code-and-domain-organization/clean-architecture">Clean Architecture</a>, <a href="#/system-design/backend-architecture/code-and-domain-organization/layered-architecture">Layered Architecture</a>, <a href="#/system-design/backend-architecture/core-system-topologies/modular-monolith">Modular Monolith</a>.</p></footer>
 </article>

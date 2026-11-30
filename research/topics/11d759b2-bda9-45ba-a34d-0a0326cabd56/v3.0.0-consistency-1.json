@@ -1,0 +1,387 @@
+{
+  "topicId": "11d759b2-bda9-45ba-a34d-0a0326cabd56",
+  "title": "Service-Oriented Architecture (SOA)",
+  "path": "topics/system-design/backend-architecture/core-system-topologies/service-oriented-architecture.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "service oriented architecture SOA enterprise service bus orchestration tradeoffs site:aws.amazon.com",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "Service Oriented Architecture SOA interview enterprise service bus versioning site:aws.amazon.com",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "Service Oriented Architecture SOA enterprise integration contracts versioning site:docs.oasis-open.org soa",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "service oriented architecture services contracts boundaries microservices independently deployable site:opengroup.org SOA",
+      "date": "2026-11-28",
+      "result": "Search did not surface the intended OASIS reference directly; opened the existing primary OASIS SOA Reference Model and checked service descriptions, contracts/policies and effects."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "OASIS: SOA Reference Model 1.0",
+      "url": "https://docs.oasis-open.org/soa-rm/v1.0/soa-rm.html",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "AWS: What is SOA?",
+      "url": "https://aws.amazon.com/what-is/service-oriented-architecture/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "AWS: What is an enterprise service bus?",
+      "url": "https://aws.amazon.com/what-is/enterprise-service-bus/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "AWS: Saga orchestration pattern",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-legacy-contract-mediation",
+      "theme": "Transaction, Customer and Document partners expose incompatible models. Where should translation and business authority live?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Transaction, Customer and Document partners expose incompatible models. Where should translation and business authority live within Service-Oriented Architecture (SOA)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-legacy-contract-mediation keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Three departments speak different dialects for the same document-transfer job."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Define the business capability and its explicit service contract, then put protocol and model adapters around the legacy systems."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You reduce pairwise protocol coupling and can replace systems incrementally, but operate translators and a potentially central dependency."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "a syntactically valid canonical field may mean different things to different systems."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-integration-bus-outage",
+      "theme": "The integration bus becomes the bottleneck and fails several business capabilities. What changes first?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S3"
+      ],
+      "technicalSources": [
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests The integration bus becomes the bottleneck and fails several business capabilities. What changes first within Service-Oriented Architecture (SOA)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-integration-bus-outage keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A central post office is convenient until every parcel shares one blocked conveyor."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Measure queue age, transformation cost and route-specific throughput."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You reduce shared blast radius and protect critical traffic, but lose some centralized operational simplicity and add route-level ownership."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "adding bus replicas does not parallelize an intentionally ordered queue or a locked database."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-service-contract-versioning",
+      "theme": "Forty consumers cannot upgrade together. How do you change a shared service contract safely?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Forty consumers cannot upgrade together. How do you change a shared service contract safely within Service-Oriented Architecture (SOA)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-service-contract-versioning keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Changing a shared form breaks offices that still use yesterday's instructions."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Introduce the change additively where semantics allow, preserving old required fields and behavior during a measured transition."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You preserve team autonomy and reduce coordinated downtime, but maintain multiple behaviors and compatibility tests temporarily."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "making a new field optional syntactically can still break semantics if an old client receives the wrong price."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-long-running-approval-workflow",
+      "theme": "An enterprise workflow waits days for human approval. Can one transaction remain open?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S4"
+      ],
+      "technicalSources": [
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests An enterprise workflow waits days for human approval. Can one transaction remain open within Service-Oriented Architecture (SOA)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-long-running-approval-workflow keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: An Offer exception may sit on a manager's desk for days."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Use a durable orchestrated workflow with explicit states such as awaiting-approval, approved, dispatch-requested and cancelled."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain restartable long-running work without holding a distributed transaction open, but expose intermediate states and own timeout/compensation operations."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "compensation is not database rollback."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-business-policy-inside-middleware",
+      "theme": "Tax and eligibility rules have accumulated in bus transformations. Who should own them?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S3"
+      ],
+      "technicalSources": [
+        "S1",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Tax and eligibility rules have accumulated in bus transformations. Who should own them within Service-Oriented Architecture (SOA)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-business-policy-inside-middleware keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A translator starts making decisions that belong to the departments it connects."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Separate mechanical mediation from authoritative domain decisions."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You restore accountable ownership and focused tests, but introduce explicit service calls and need to manage their latency/failure."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "relocating every script into one generic Rules service merely renames the central dependency."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-canonical-model-change-coupling",
+      "theme": "One enterprise-wide Customer schema makes every team coordinate changes. Should you standardize harder?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests One enterprise-wide Customer schema makes every team coordinate changes. Should you standardize harder within Service-Oriented Architecture (SOA)."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-canonical-model-change-coupling keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A single giant dictionary becomes harder to use as each department adds its own meanings."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Define smaller service contracts around specific business interactions and translate between local models at the boundary."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You reduce accidental coordination and preserve local evolution, at the cost of translation and some intentional duplication."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "eliminating all common identifiers makes reconciliation harder, while sharing every internal field makes autonomy illusory."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://docs.oasis-open.org/soa-rm/v1.0/soa-rm.html",
+    "https://aws.amazon.com/what-is/service-oriented-architecture/",
+    "https://aws.amazon.com/what-is/enterprise-service-bus/",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/11d759b2-bda9-45ba-a34d-0a0326cabd56/v3.0.0.json",
+    "findings": [
+      "Aligned long-running approval, middleware policy and canonical Customer examples with Offer/document workflows; retained bus isolation, contract evolution and semantic-authority decisions.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

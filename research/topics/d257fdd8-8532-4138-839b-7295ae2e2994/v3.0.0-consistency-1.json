@@ -1,0 +1,384 @@
+{
+  "topicId": "d257fdd8-8532-4138-839b-7295ae2e2994",
+  "title": "Clean Architecture",
+  "path": "topics/system-design/backend-architecture/code-and-domain-organization/clean-architecture.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "site.blog.cleancoder.com clean architecture database interface framework",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "\"clean architecture\" \"interview\" database transactions",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "Clean Architecture dependency rule source code dependencies inward site:blog.cleancoder.com",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Kept source-dependency versus runtime-control direction, inner transaction contract semantics and proportional abstraction costs. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Robert C. Martin: The Clean Architecture",
+      "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Microsoft: Common web application architectures",
+      "url": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "Microsoft: EF Core transactions (implementation-specific example)",
+      "url": "https://learn.microsoft.com/en-us/ef/core/saving/transactions",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "AWS: Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Caller operation identity and owning-side deduplication distinguish retries of one intent from a new effect."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-framework-context-in-domain-tests",
+      "theme": "Domain tests need a live HTTP request. How will you remove the framework dependency?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests Domain tests need a live HTTP request. How will you remove the framework dependency within Clean Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-framework-context-in-domain-tests keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A recipe should be testable without opening the restaurant."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Pass application-owned values such as actor identity and requested operation into the use case, rather than letting inner policy read a framework context."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain framework-independent policy and reusable entry points, but maintain explicit input and adapter mapping."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "replacing HttpRequest with a giant RequestContext that exposes everything retains the same coupling."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-orm-types-in-inner-port",
+      "theme": "An inner repository interface returns ORM queries and provider errors. Is dependency inversion working?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests An inner repository interface returns ORM queries and provider errors. Is dependency inversion working within Clean Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-orm-types-in-inner-port keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A plug is not universal if it still exposes one machine's wiring."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Redesign the inner contract around the use case's required behavior, returning application-owned results or explicitly shaped read projections."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You localize provider coupling and simplify policy tests, but write translation and purpose-specific query methods."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "returning a provider object as object or dynamic only hides the dependency from the compiler."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-atomic-use-case-without-orm-import",
+      "theme": "A use case needs two atomic writes but cannot import the ORM. How do you express the transaction?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S3"
+      ],
+      "technicalSources": [
+        "S1",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A use case needs two atomic writes but cannot import the ORM. How do you express the transaction within Clean Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-atomic-use-case-without-orm-import keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A manager can demand one completed sale without choosing the ledger's locking syntax."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Express the required atomic operation through an application-owned unit-of-work boundary or a coarse repository operation whose contract states all-or-nothing behavior."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You preserve policy independence and an explicit commit guarantee, but design and test a transaction abstraction carefully."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "an interface named Transaction cannot make independent remote stores atomic."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S3 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-outward-execution-inward-source-dependency",
+      "theme": "The use case calls a database adapter at runtime. Does that violate the inward dependency rule?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1"
+      ],
+      "technicalSources": [
+        "S1"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests The use case calls a database adapter at runtime. Does that violate the inward dependency rule within Clean Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-outward-execution-inward-source-dependency keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A wall switch can operate a replaceable lamp without the switch being designed around that lamp model."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Distinguish control flow from source dependency."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You allow replaceable mechanisms without forbidding useful I/O, at the cost of explicit composition and abstraction boundaries."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "moving an interface into infrastructure while the core imports it still points the source dependency outward."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-crud-abstraction-ceremony",
+      "theme": "A one-screen CRUD feature now requires ten projects and an interface per class. Should you keep adding boundaries?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A one-screen CRUD feature now requires ten projects and an interface per class. Should you keep adding boundaries within Clean Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-crud-abstraction-ceremony keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: A small cupboard does not need the logistics system of a warehouse."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Keep the stable boundary that protects actual policy and remove pass-through abstractions with no independent responsibility."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain delivery speed and clearer code while accepting some local coupling and possible later refactoring."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "simplicity is not permission to move pricing or security policy into controllers."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    },
+    {
+      "key": "interview-http-and-job-shared-policy",
+      "theme": "A nightly job and HTTP endpoint implement different eligibility rules. How should they share a use case?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "technicalSources": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Tests A nightly job and HTTP endpoint implement different eligibility rules. How should they share a use case within Clean Architecture."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Compared the six decisions: interview-http-and-job-shared-policy keeps its own failure/constraint and changed-assumption trap."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Concrete constraint retained: Two doors into the same building should not lead to different admission rules."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Decision retained: Create one policy-bearing application use case with application-owned inputs and explicit outcomes."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "You gain consistent decisions and reusable tests, but require a clear result contract and careful batch retry handling."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "reusing an HTTP controller from the scheduler drags framework behavior inward."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "Mapped primary support S1, S2, S4 remains applicable to this unchanged engineering decision; original source/check dates and recurrence limits retained."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "All three complete answer parts, decision-path explanation and stable recall key retained in the learner card; delivery checks are tracked separately."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+    "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+    "https://learn.microsoft.com/en-us/ef/core/saving/transactions",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/d257fdd8-8532-4138-839b-7295ae2e2994/v3.0.0.json",
+    "findings": [
+      "Anchored the shared HTTP/job example in Offer template eligibility; clarified the optional mapping signpost while preserving source-versus-runtime and atomic-port semantics.",
+      "Research rationales summarize the reviewed answer instead of repeating complete decision paragraphs. Technical decisions and original searches/check dates are retained; no new frequency claim is introduced."
+    ]
+  }
+}

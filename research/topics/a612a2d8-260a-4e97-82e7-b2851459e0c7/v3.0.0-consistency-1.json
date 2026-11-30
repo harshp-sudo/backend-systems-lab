@@ -1,0 +1,423 @@
+{
+  "topicId": "a612a2d8-260a-4e97-82e7-b2851459e0c7",
+  "title": "Domain-Driven Design (DDD)",
+  "path": "topics/system-design/backend-architecture/code-and-domain-organization/domain-driven-design.html",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-28",
+  "state": "reviewed",
+  "searches": [
+    {
+      "query": "site.martinfowler.com bounded context domain driven design",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "\"domain driven design\" \"interview\" aggregates consistency",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "site.learn.microsoft.com domain driven design aggregates transaction bounded contexts",
+      "date": "2026-11-17",
+      "result": "success; concept-specific planning research found technical guidance; exact prompt recurrence unverified"
+    },
+    {
+      "query": "domain driven design aggregate invariants concurrency site:learn.microsoft.com",
+      "date": "2026-11-28",
+      "result": "Primary guidance located and compared with the conversion; Kept aggregate invariants separate from database concurrency, context boundaries separate from services and sagas separate from atomicity. Interview frequency was not established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Martin Fowler: Bounded Context",
+      "url": "https://martinfowler.com/bliki/BoundedContext.html",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-30",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S2",
+      "title": "Microsoft: Design a microservice domain model",
+      "url": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-28",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S3",
+      "title": "Microsoft: Domain analysis",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-30",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S4",
+      "title": "Microsoft: Anti-Corruption Layer",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-30",
+      "supportRationale": "Primary architectural or product guidance used for the specifically mapped decisions; not evidence of hiring frequency."
+    },
+    {
+      "id": "S5",
+      "title": "Microsoft: Handling optimistic concurrency conflicts",
+      "url": "https://learn.microsoft.com/en-us/ef/core/saving/concurrency",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "Version checks prevent stale updates only when enforced during persistence and conflicts are handled; domain methods alone do not serialize competing commits."
+    },
+    {
+      "id": "S6",
+      "title": "AWS: Saga orchestration pattern",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-17",
+      "supportRationale": "A durable multi-participant workflow has local commits and compensations, not automatic cross-service atomic rollback."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "interview-customer-bounded-context-language",
+      "theme": "Transaction and Quote need different Customer views. Should they share one entity?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S1",
+        "S3"
+      ],
+      "technicalSources": [
+        "S1",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "The Transaction participant and Quote input views are an illustrative context map; saved participant authority remains explicit and authorized identity is shared deliberately.",
+      "limitations": "Actual boundaries depend on domain discovery. A context does not automatically require a separate service or database.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Customer meanings differ across Transaction participant and Quote input views; shared identity does not imply one shared model."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Language/contract coupling differs from the later concurrency, workflow, translation and CRUD-cost decisions."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "A shared Customer class forces coordinated releases; the prompt asks for a model boundary while retaining identity and facts."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Keep participant authority explicit and exchange scoped, versioned inputs through mapped context contracts."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Translation and duplicated views buy independent evolution; a stable shared kernel is an alternative when meanings really align."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "Separate classes or services alone do not establish a bounded context; a genuinely shared invariant can justify a unified model."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "S1 and S3 support explicit context-local meanings and domain analysis. The Customer view mapping is an illustrative use of the anchor."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "The stable customer-context card retains a production constraint, explicit decision, a viable alternative and follow-up reasoning."
+        }
+      }
+    },
+    {
+      "key": "interview-aggregate-last-unit-concurrency",
+      "theme": "Two purchases read the final unit as available. How does an aggregate actually prevent overselling?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2",
+        "S5"
+      ],
+      "technicalSources": [
+        "S2",
+        "S5"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "An aggregate checks an invariant, but persistence must serialize or reject competing writes."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Last-unit allocation tests concurrent enforcement, rather than model naming or workflow coordination."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Two commands both see one available vehicle in an explicitly hypothetical allocation extension; overselling is forbidden."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Use a conditional update, version check or suitable transaction/lock at the authority; make conflict outcomes explicit."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Stricter coordination can reject contenders; preallocated disjoint rights exchange utilization for less centralized contention."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "An AggregateRoot class or eventual reconciliation cannot preserve the original strict no-overselling guarantee by itself."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "S2 and S5 support aggregate invariants plus persistence concurrency; no guarantee is attributed to in-memory checks alone."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "The allocation card keeps the no-overselling constraint, concrete concurrency choices, disjoint-rights alternative and changed-guarantee trap."
+        }
+      }
+    },
+    {
+      "key": "interview-oversized-aggregate-contention",
+      "theme": "One giant aggregate locks an entire customer account for unrelated edits. How do you shrink it safely?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2"
+      ],
+      "technicalSources": [
+        "S2"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "The aggregate should contain the state required for an immediate invariant, not the entire Customer history."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Unrelated write contention and oversized loading differ from two commands competing for the same last unit."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "A proposed Customer aggregate ties every Transaction, Quote and document job together; unrelated edits contend."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "List immediate invariants, separate independent histories/projections and verify preserved guarantees with concurrent examples."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Smaller boundaries reduce contention but introduce cross-boundary consistency work; retain a larger boundary when its invariant warrants it."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "One entity per aggregate can scatter one invariant across commits; choose guarantees rather than a fixed class-size rule."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "S2 and S5 ground consistency-boundary and concurrency reasoning; read projections do not become extra write authorities."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "The contention card retains diagnosis, measured redesign, a larger-boundary alternative and the regulation/atomicity counterexample."
+        }
+      }
+    },
+    {
+      "key": "interview-cross-context-order-workflow",
+      "theme": "Offer acceptance spans Vehicle Allocation and Deposit Provider contexts. Where does the workflow belong?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "technicalSources": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "Independent context-owned commits require an explicit business workflow rather than a distributed object aggregate."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Partial completion and durable recovery differ from local aggregate enforcement or foreign-schema translation."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Transaction, hypothetical Vehicle Allocation and hypothetical Deposit Provider commit independently; the user needs truthful progress and recovery."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Track stable operation identities and durable progress, reconcile unknown effects and define retries, expiry and compensation."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Autonomy adds intermediate states and recovery work; one local transaction is simpler when the real invariant and data share an owner."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "An in-memory domain event is not reliable transport, and compensation cannot provide an invisible atomic rewind."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "S2 and S6 support local aggregate boundaries and saga coordination; the additional owners are labeled hypothetical."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "The cross-context card retains pending state, recovery mechanics, local-transaction alternative and the stronger atomic-visibility trap."
+        }
+      }
+    },
+    {
+      "key": "interview-legacy-erp-anti-corruption",
+      "theme": "Legacy ERP codes are spreading into the new domain model. Where should translation happen?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S4"
+      ],
+      "technicalSources": [
+        "S4"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "An anti-corruption layer translates business meaning as well as protocol and field names."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "Foreign document-status semantics and vendor churn differ from internal context discovery or saga recovery."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "Partner status codes have leaked into the document-transfer model; domain experts need the vendor manual to interpret it."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Translate at the partner boundary, test ambiguous states and distinguish dispatch from confirmed delivery according to the actual contract."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "The layer isolates semantics but adds translation and a failure boundary; direct integration can fit a small disposable feature."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "Renaming fields without reconciling meaning leaves the coupling; external schema obligations belong at the edge."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "S4 was reread for semantic translation and layer costs; document status names are illustrative, not a vendor-specific guarantee."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "The adapter card retains its production problem, concrete mapping tests, direct-integration alternative and external-contract edge case."
+        }
+      }
+    },
+    {
+      "key": "interview-simple-crud-tactical-ddd-cost",
+      "theme": "A reference-data editor has no complex rules. Does it need rich aggregates and domain events?",
+      "basis": "adapted-production",
+      "selectionSources": [
+        "S2",
+        "S3"
+      ],
+      "technicalSources": [
+        "S2",
+        "S3"
+      ],
+      "supportedInterviewClaim": "none",
+      "assumptions": "Scenario organization, numbers, deadlines and proposed implementation details are author-created; sources support underlying mechanics, not an observed company incident or exact interview prompt.",
+      "limitations": "Exact recurrence/rank/company provenance unverified; vendor examples do not imply universal defaults.",
+      "editorial": {
+        "concept-specificity": {
+          "status": "pass",
+          "rationale": "DDD requires attention to language and invariants without mandating rich tactical machinery for every editor."
+        },
+        "distinctness": {
+          "status": "pass",
+          "rationale": "A simple reference-data editing capability tests proportionality rather than the previous concurrency or integration failure modes."
+        },
+        "production-prompt": {
+          "status": "pass",
+          "rationale": "The country-label editor has minimal behavior; elaborate aggregates and events are proposed without a demonstrated business rule."
+        },
+        "direct-answer": {
+          "status": "pass",
+          "rationale": "Confirm responsibility and real validation/authorization needs, use straightforward operations, and introduce richer behavior when rules justify it."
+        },
+        "decision-costs": {
+          "status": "pass",
+          "rationale": "Simplicity lowers ceremony but can require later refactoring; rich modeling is appropriate for existing approval or lifecycle rules."
+        },
+        "follow-up": {
+          "status": "pass",
+          "rationale": "Calling a capability CRUD must not hide consequential policy such as who may change official or historical values."
+        },
+        "evidence": {
+          "status": "pass",
+          "rationale": "S2 and S3 distinguish strategic domain analysis from tactical patterns; no universal rich-model recommendation is made."
+        },
+        "full-delivery": {
+          "status": "pass",
+          "rationale": "The CRUD card retains its concrete scope, proportional decision, rich-model alternative and hidden-policy follow-up."
+        }
+      }
+    }
+  ],
+  "sourceNoteUrls": [
+    "https://martinfowler.com/bliki/BoundedContext.html",
+    "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model",
+    "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis",
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer",
+    "https://learn.microsoft.com/en-us/ef/core/saving/concurrency",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html"
+  ],
+  "editorialReviewedOn": "2026-11-30",
+  "conversionReview": {
+    "reviewedOn": "2026-11-30",
+    "priorResearchRecord": "research/topics/a612a2d8-260a-4e97-82e7-b2851459e0c7/v3.0.0.json",
+    "findings": [
+      {
+        "criterion": "coherent-anchor",
+        "finding": "Aligned Customer context meaning through heading, scenario, answer and Mermaid; removed physical packing/shipping semantics from document transfer.",
+        "evidence": "Customer-context card, mechanics 3 and document-status pitfall/adapter card."
+      },
+      {
+        "criterion": "invariant-boundary",
+        "finding": "The worked aggregate and encapsulation explanation consistently protect Offer acceptance through the owning root; allocation/deposit owners remain explicitly hypothetical.",
+        "evidence": "Mechanics 5, foundational aggregate card, allocation and workflow scenarios."
+      },
+      {
+        "criterion": "concise-research",
+        "finding": "All eight criteria now retain actual short findings rather than copied decision/trade-off paragraphs; original searches and unaffected source dates remain.",
+        "evidence": "Six current scenario mappings; S1/S3/S4 primary-source rechecks on 2026-11-30."
+      }
+    ],
+    "frequencyLimit": "No recurrence/company/ranking claim is made; the scenario set remains adapted production reasoning."
+  }
+}
