@@ -1,0 +1,5 @@
+export const cases=[
+{name:'Reject private access and allow the published operation',config:{},initial:{completed:0,rejected:0,revision:1},steps:[{action:'read-private',expect:{completed:0,rejected:1},sceneIncludes:['Private read rejected']},{action:'call-public',expect:{completed:1,rejected:1},sceneIncludes:['Public result v1']}]},
+{name:'Private access stays forbidden after internal replacement',config:{},initial:{completed:0,rejected:0,revision:1},steps:[{action:'change-internals',expect:{revision:2,completed:0},sceneIncludes:['Internal schema v2']},{action:'read-private',expect:{rejected:1,completed:0},sceneIncludes:['Private read rejected']}]},
+{name:'Stable public contract survives internal revision; reset restores revision one',config:{},initial:{completed:0,rejected:0,revision:1},steps:[{action:'call-public',expect:{completed:1},sceneIncludes:['Public result v1']},{action:'change-internals',expect:{revision:2},sceneIncludes:['Internal schema v2']},{action:'call-public',expect:{completed:2,revision:2,rejected:0},sceneIncludes:['Public result v1']}]}
+];

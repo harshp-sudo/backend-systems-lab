@@ -2,14 +2,24 @@
   "topicId": "1d30f8cc-a5b4-4926-878a-544d77547108",
   "title": "Caching Fundamentals",
   "path": "topics/system-design/caching-architecture/caching-foundations-and-technologies/caching-fundamentals.html",
-  "constitutionVersion": "1.3.0",
-  "researchedOn": "2026-11-17",
+  "constitutionVersion": "3.0.0",
+  "researchedOn": "2026-11-25",
   "state": "reviewed",
   "searches": [
     {
-      "query": "\"Caching Fundamentals\" interview production hit ratio stale cache failures",
-      "date": "2026-11-17",
-      "result": "success; exact-concept search executed, but independent frequency/rank/company evidence was insufficient; prompts are original production adaptations and technical decisions use checked primary sources"
+      "query": "site:aws.amazon.com/builders-library caching challenges strategies cold cache errors",
+      "date": "2026-11-25",
+      "result": "Search followed by direct primary-source verification; adapted scenario constraints, exact interview frequency unverified."
+    },
+    {
+      "query": "site:learn.microsoft.com azure architecture cache aside consistency sensitive data",
+      "date": "2026-11-25",
+      "result": "Primary cache-aside considerations checked; no exact interview frequency claim."
+    },
+    {
+      "query": "site:aws.amazon.com/builders-library making retries safe idempotent APIs",
+      "date": "2026-11-25",
+      "result": "Primary retry/idempotency reasoning checked for the durable-operation scenario."
     }
   ],
   "sources": [
@@ -20,354 +30,370 @@
       "roles": [
         "technical-primary"
       ],
-      "checkedOn": "2026-11-17",
-      "supportRationale": "Measured cache value, modal failure behavior and origin protection."
+      "checkedOn": "2026-11-25",
+      "supportRationale": "Supports reuse, cold-cache recovery, error classification and workload trade-offs"
     },
     {
       "id": "aside",
-      "title": "Microsoft Azure Architecture: cache-aside pattern",
+      "title": "Microsoft Azure Architecture: cache-aside",
       "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
       "roles": [
         "technical-primary"
       ],
-      "checkedOn": "2026-11-17",
-      "supportRationale": "Application-owned loading and invalidation order; example ordering does not eliminate every concurrent stale fill."
+      "checkedOn": "2026-11-25",
+      "supportRationale": "Supports cache-aside ownership, local/shared copies and freshness limits"
     },
     {
-      "id": "single",
+      "id": "singleflight",
       "title": "Go x/sync: singleflight",
       "url": "https://pkg.go.dev/golang.org/x/sync/singleflight",
       "roles": [
         "technical-primary"
       ],
-      "checkedOn": "2026-11-17",
-      "supportRationale": "Per-Group duplicate in-flight function suppression; not a distributed ownership primitive."
+      "checkedOn": "2026-11-25",
+      "supportRationale": "Supports same-key duplicate work suppression; distinct keys remain separate"
     },
     {
-      "id": "http",
+      "id": "rfc",
       "title": "RFC 9111: HTTP Caching",
       "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
       "roles": [
         "technical-primary"
       ],
-      "checkedOn": "2026-11-17",
-      "supportRationale": "Shared/private storage, cache keys, validation and freshness semantics."
+      "checkedOn": "2026-11-25",
+      "supportRationale": "Supports HTTP representation scope; application authorization remains independent"
     },
     {
-      "id": "browser",
-      "title": "MDN: HTTP caching",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "id": "idempotency",
+      "title": "AWS Builders Library: making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
       "roles": [
         "technical-primary"
       ],
-      "checkedOn": "2026-11-17",
-      "supportRationale": "Browser/private versus shared HTTP caching and representation policy."
+      "checkedOn": "2026-11-25",
+      "supportRationale": "Supports durable operation identity and retries with unknown outcomes"
     },
     {
-      "id": "persist",
+      "id": "eviction",
+      "title": "Redis: key eviction",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "roles": [
+        "technical-primary"
+      ],
+      "checkedOn": "2026-11-25",
+      "supportRationale": "Supports memory pressure can discard keys regardless of a long intended lifetime"
+    },
+    {
+      "id": "persistence",
       "title": "Redis: persistence",
       "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
       "roles": [
         "technical-primary"
       ],
-      "checkedOn": "2026-11-17",
-      "supportRationale": "RDB/AOF durability and operational costs depend on configuration and failure model."
+      "checkedOn": "2026-11-25",
+      "supportRationale": "Supports storage recovery choices do not alone guarantee external business effects"
     }
   ],
   "scenarios": [
     {
       "key": "interview-unhelpful-hit-rate",
-      "theme": "Hit rate is 99%, but p99 is still bad. What do you inspect?",
+      "theme": "99% hits, but the quote screen still has a slow tail. What would you inspect?",
       "basis": "adapted-production",
       "selectionSources": [
-        "strategy"
+        "strategy",
+        "aside"
       ],
       "technicalSources": [
-        "strategy"
+        "strategy",
+        "aside"
       ],
       "supportedInterviewClaim": "none",
-      "assumptions": "A product endpoint reports excellent hits while a few requests take seconds. The team wants more cache memory. What will you do?",
-      "limitations": "Constructed production interview prompt; exact frequency, ranking and company attribution are unverified.",
+      "assumptions": "99% hits; two-second p99 budget; large option lists; proposed memory expansion.",
+      "limitations": "Domain-adapted production reasoning; exact interview frequency, ranking and company attribution unverified.",
       "editorial": {
         "concept-specificity": {
           "status": "pass",
-          "rationale": "Applies Caching Fundamentals to unhelpful hit rate."
+          "rationale": "Cache work and user-visible latency are evaluated separately."
         },
         "distinctness": {
           "status": "pass",
-          "rationale": "Separate constraint/decision: Hit rate is 99%, but p99 is still bad. What do you inspect?"
+          "rationale": "Diagnose the slow path before adding capacity."
         },
         "production-prompt": {
           "status": "pass",
-          "rationale": "Prompt states a production failure or workload bound and asks for a justified response."
+          "rationale": "Explicit budget and response-size constraints make the investigation concrete."
         },
         "direct-answer": {
           "status": "pass",
-          "rationale": "Reviewed action: Trace slow requests by key class, result size, cache lookup, origin wait and fill work"
+          "rationale": "Decision starts with stage-by-stage tracing and separates expensive misses from slow hits."
         },
         "decision-costs": {
           "status": "pass",
-          "rationale": "Reviewed cost/alternative: More memory may help capacity misses, but targeted access/query improvements can be better"
+          "rationale": "Memory cost is weighed against payload/query optimization."
         },
         "follow-up": {
           "status": "pass",
-          "rationale": "Reviewed trap: If slow requests are cache hits transferring giant values, changing TTL will not remove serialization/network cost."
+          "rationale": "Hit ratio cannot identify a latency quantile; distinct-key demand changes the remedy."
         },
         "evidence": {
           "status": "pass",
-          "rationale": "Primary support mapped to strategy; interview frequency is not claimed."
+          "rationale": "Checked primary references: strategy, aside; no frequency claim."
         },
         "full-delivery": {
           "status": "pass",
-          "rationale": "Three labeled parts are self-contained; native disclosure and host confidence integration use stable keys."
+          "rationale": "One independently collapsible card retains its stable key and all three complete answer parts."
         }
       }
     },
     {
       "key": "interview-cold-origin-capacity",
-      "theme": "The cache is empty and the origin cannot absorb full traffic. What is the recovery plan?",
+      "theme": "The cache is empty and the provider can serve only 150 reads/s. How do you recover?",
       "basis": "adapted-production",
       "selectionSources": [
         "strategy",
-        "single"
+        "singleflight"
       ],
       "technicalSources": [
         "strategy",
-        "single"
+        "singleflight"
       ],
       "supportedInterviewClaim": "none",
-      "assumptions": "Normal traffic is 1,000 RPS with 50 origin reads/second. A restart removes the cache and origin capacity is 150 reads/second. What will you do?",
-      "limitations": "Constructed production interview prompt; exact frequency, ranking and company attribution are unverified.",
+      "assumptions": "1,000 lookups/s; 95% warm hits; 150 origin reads/s budget; empty cache.",
+      "limitations": "Domain-adapted production reasoning; exact interview frequency, ranking and company attribution unverified.",
       "editorial": {
         "concept-specificity": {
           "status": "pass",
-          "rationale": "Applies Caching Fundamentals to cold origin capacity."
+          "rationale": "Miss amplification exposes the cache-to-origin capacity dependency."
         },
         "distinctness": {
           "status": "pass",
-          "rationale": "Separate constraint/decision: The cache is empty and the origin cannot absorb full traffic. What is the recovery plan?"
+          "rationale": "Recover within provider capacity rather than optimize steady-state latency."
         },
         "production-prompt": {
           "status": "pass",
-          "rationale": "Prompt states a production failure or workload bound and asks for a justified response."
+          "rationale": "Demand rises from 50 toward 1,000 origin reads/s against a 150/s budget."
         },
         "direct-answer": {
           "status": "pass",
-          "rationale": "Reviewed action: Admit bounded origin work, coalesce overlapping keys, prioritize useful warm-up and apply explicit degradation/refusal for excess demand"
+          "rationale": "Admission, bounded concurrency, deadlines, controlled degradation and gradual warming protect origin capacity."
         },
         "decision-costs": {
           "status": "pass",
-          "rationale": "Reviewed cost/alternative: Some users wait or receive reduced service; overprovisioning origin for full uncached load is another cost choice"
+          "rationale": "Explicit refusal/queueing is compared with higher standing origin capacity."
         },
         "follow-up": {
           "status": "pass",
-          "rationale": "Reviewed trap: Unbounded retries can prevent recovery altogether."
+          "rationale": "Single-flight merges duplicate keys only; unique cold keys still need work."
         },
         "evidence": {
           "status": "pass",
-          "rationale": "Primary support mapped to strategy, single; interview frequency is not claimed."
+          "rationale": "Checked primary references: strategy, singleflight; no frequency claim."
         },
         "full-delivery": {
           "status": "pass",
-          "rationale": "Three labeled parts are self-contained; native disclosure and host confidence integration use stable keys."
+          "rationale": "One independently collapsible card retains its stable key and all three complete answer parts."
         }
       }
     },
     {
       "key": "interview-negative-timeout",
-      "theme": "A product lookup times out. Should you cache “not found”?",
+      "theme": "A vehicle lookup times out. Is “not found” a safe thing to cache?",
       "basis": "adapted-production",
       "selectionSources": [
-        "aside",
-        "strategy"
+        "strategy",
+        "aside"
       ],
       "technicalSources": [
-        "aside",
-        "strategy"
+        "strategy",
+        "aside"
       ],
       "supportedInterviewClaim": "none",
-      "assumptions": "Repeated requests are expensive, but a transient origin failure cannot establish whether the item exists. What result do you store?",
-      "limitations": "Constructed production interview prompt; exact frequency, ranking and company attribution are unverified.",
+      "assumptions": "Provider timeouts; repeated costly lookups; absence must remain authoritative.",
+      "limitations": "Domain-adapted production reasoning; exact interview frequency, ranking and company attribution unverified.",
       "editorial": {
         "concept-specificity": {
           "status": "pass",
-          "rationale": "Applies Caching Fundamentals to negative timeout."
+          "rationale": "Negative entries and typed transient error entries have different meanings."
         },
         "distinctness": {
           "status": "pass",
-          "rationale": "Separate constraint/decision: A product lookup times out. Should you cache “not found”?"
+          "rationale": "Preserve failure semantics rather than treat every exception as absence."
         },
         "production-prompt": {
           "status": "pass",
-          "rationale": "Prompt states a production failure or workload bound and asks for a justified response."
+          "rationale": "A five-second false missing-vehicle entry creates a visible correctness failure."
         },
         "direct-answer": {
           "status": "pass",
-          "rationale": "Reviewed action: Keep failure distinct from authoritative absence, return an honest bounded error/degraded result and control repeated origin work separately"
+          "rationale": "Reject timeout-to-absence conversion; permit separately typed brief error suppression."
         },
         "decision-costs": {
           "status": "pass",
-          "rationale": "Reviewed cost/alternative: Negative caching can protect the origin but delays visibility of newly created data; direct authoritative checks may suit correctness-sensitive reads"
+          "rationale": "Reduced repeated reads are weighed against delayed discovery of newly created records."
         },
         "follow-up": {
           "status": "pass",
-          "rationale": "Reviewed trap: Treating every exception as absence converts an availability fault into incorrect product state."
+          "rationale": "An error-cache prohibition is too broad; preserving type and scope is essential."
         },
         "evidence": {
           "status": "pass",
-          "rationale": "Primary support mapped to aside, strategy; interview frequency is not claimed."
+          "rationale": "Checked primary references: strategy, aside; no frequency claim."
         },
         "full-delivery": {
           "status": "pass",
-          "rationale": "Three labeled parts are self-contained; native disclosure and host confidence integration use stable keys."
+          "rationale": "One independently collapsible card retains its stable key and all three complete answer parts."
         }
       }
     },
     {
       "key": "interview-personalized-copy",
-      "theme": "Two users ask for the same item ID but see different fields. Can the key be only the ID?",
+      "theme": "Two organizations request one vehicle but may see different fields. Can they share an entry?",
       "basis": "adapted-production",
       "selectionSources": [
-        "http",
-        "browser"
+        "rfc",
+        "aside"
       ],
       "technicalSources": [
-        "http",
-        "browser"
+        "rfc",
+        "aside"
       ],
       "supportedInterviewClaim": "none",
-      "assumptions": "A shared cache stores a representation with customer-specific prices and permissions. Isolation is mandatory. What will you choose?",
-      "limitations": "Constructed production interview prompt; exact frequency, ranking and company attribution are unverified.",
+      "assumptions": "Two organizations; same vehicle ID; different fields/program terms; no cross-organization disclosure.",
+      "limitations": "Domain-adapted production reasoning; exact interview frequency, ranking and company attribution unverified.",
       "editorial": {
         "concept-specificity": {
           "status": "pass",
-          "rationale": "Applies Caching Fundamentals to personalized copy."
+          "rationale": "Reusable result identity includes visibility and representation context."
         },
         "distinctness": {
           "status": "pass",
-          "rationale": "Separate constraint/decision: Two users ask for the same item ID but see different fields. Can the key be only the ID?"
+          "rationale": "Repair authorization-scoped reuse rather than tune freshness."
         },
         "production-prompt": {
           "status": "pass",
-          "rationale": "Prompt states a production failure or workload bound and asks for a justified response."
+          "rationale": "A shared whole-response key creates an explicit confidentiality constraint."
         },
         "direct-answer": {
           "status": "pass",
-          "rationale": "Reviewed action: Bypass unsafe shared reuse or define a reviewed identity/visibility-aware key and authorization policy"
+          "rationale": "Stop unsafe reuse and enforce independent authorization with correctly scoped representations."
         },
         "decision-costs": {
           "status": "pass",
-          "rationale": "Reviewed cost/alternative: More key variants reduce reuse and increase invalidation work; origin reads are simpler if affordable"
+          "rationale": "More key variants reduce reuse; sensitive-field bypass may simplify correctness."
         },
         "follow-up": {
           "status": "pass",
-          "rationale": "Reviewed trap: TTL only limits exposure duration and does not make an unauthorized representation acceptable."
+          "rationale": "An untrusted organization ID or identical-looking response is no access proof."
         },
         "evidence": {
           "status": "pass",
-          "rationale": "Primary support mapped to http, browser; interview frequency is not claimed."
+          "rationale": "Checked primary references: rfc, aside; no frequency claim."
         },
         "full-delivery": {
           "status": "pass",
-          "rationale": "Three labeled parts are self-contained; native disclosure and host confidence integration use stable keys."
+          "rationale": "One independently collapsible card retains its stable key and all three complete answer parts."
         }
       }
     },
     {
       "key": "interview-durable-dedup-state",
-      "theme": "The “disposable cache” stores the only payment deduplication record. What must change?",
+      "theme": "A retried document transfer depends on one disposable key. What must change?",
       "basis": "adapted-production",
       "selectionSources": [
-        "strategy",
-        "persist"
+        "idempotency",
+        "eviction",
+        "persistence"
       ],
       "technicalSources": [
-        "strategy",
-        "persist"
+        "idempotency",
+        "eviction",
+        "persistence"
       ],
       "supportedInterviewClaim": "none",
-      "assumptions": "Eviction permits an old payment request to execute again. The service had assumed every Redis key could be lost safely. What will you do?",
-      "limitations": "Constructed production interview prompt; exact frequency, ranking and company attribution are unverified.",
+      "assumptions": "Document transfer retried after timeout; completed-operation cache may be evicted; duplicates prohibited.",
+      "limitations": "Domain-adapted production reasoning; exact interview frequency, ranking and company attribution unverified.",
       "editorial": {
         "concept-specificity": {
           "status": "pass",
-          "rationale": "Applies Caching Fundamentals to durable dedup state."
+          "rationale": "Disposable cache state is separated from durable effect ownership."
         },
         "distinctness": {
           "status": "pass",
-          "rationale": "Separate constraint/decision: The “disposable cache” stores the only payment deduplication record. What must change?"
+          "rationale": "Keep retry identity/outcome durable rather than raise TTL."
         },
         "production-prompt": {
           "status": "pass",
-          "rationale": "Prompt states a production failure or workload bound and asks for a justified response."
+          "rationale": "Eviction can erase the only record of a completed external effect."
         },
         "direct-answer": {
           "status": "pass",
-          "rationale": "Reviewed action: Move the durable operation identity/outcome into an authoritative boundary or explicitly engineer storage/recovery to uphold the business promise"
+          "rationale": "Record identity/outcome safely with the effect or honor provider idempotency; reconcile unknown outcomes."
         },
         "decision-costs": {
           "status": "pass",
-          "rationale": "Reviewed cost/alternative: Durable state adds retention and coordination; a naturally idempotent domain operation may simplify some cases"
+          "rationale": "Durability/retention coordination costs are compared with naturally idempotent operations."
         },
         "follow-up": {
           "status": "pass",
-          "rationale": "Reviewed trap: Cache product choice alone cannot establish exactly-once effects."
+          "rationale": "Redis persistence alone does not establish exactly-once external effects; retry windows must fit."
         },
         "evidence": {
           "status": "pass",
-          "rationale": "Primary support mapped to strategy, persist; interview frequency is not claimed."
+          "rationale": "Checked primary references: idempotency, eviction, persistence; no frequency claim."
         },
         "full-delivery": {
           "status": "pass",
-          "rationale": "Three labeled parts are self-contained; native disclosure and host confidence integration use stable keys."
+          "rationale": "One independently collapsible card retains its stable key and all three complete answer parts."
         }
       }
     },
     {
       "key": "interview-no-reuse",
-      "theme": "Nearly every request has unique parameters. Is adding a cache still a win?",
+      "theme": "Personalized reports fill the cache but are never reused. Is caching helping?",
       "basis": "adapted-production",
       "selectionSources": [
-        "strategy"
+        "strategy",
+        "aside"
       ],
       "technicalSources": [
-        "strategy"
+        "strategy",
+        "aside"
       ],
       "supportedInterviewClaim": "none",
-      "assumptions": "A report endpoint generates one-off personalized queries. Cache lookup/serialization adds latency and memory fills with entries never read again. What will you do?",
-      "limitations": "Constructed production interview prompt; exact frequency, ranking and company attribution are unverified.",
+      "assumptions": "One-off personalized reports; near-zero reuse; memory competition with vehicle facts.",
+      "limitations": "Domain-adapted production reasoning; exact interview frequency, ranking and company attribution unverified.",
       "editorial": {
         "concept-specificity": {
           "status": "pass",
-          "rationale": "Applies Caching Fundamentals to no reuse."
+          "rationale": "Avoided repeated work determines cache value, not stored bytes."
         },
         "distinctness": {
           "status": "pass",
-          "rationale": "Separate constraint/decision: Nearly every request has unique parameters. Is adding a cache still a win?"
+          "rationale": "Bypass/selectively admit low-reuse reports rather than repair authorization or outage recovery."
         },
         "production-prompt": {
           "status": "pass",
-          "rationale": "Prompt states a production failure or workload bound and asks for a justified response."
+          "rationale": "Unique filter combinations, serialization cost and eviction pressure constrain the decision."
         },
         "direct-answer": {
           "status": "pass",
-          "rationale": "Reviewed action: Measure reuse and avoid or restrict caching for that workload"
+          "rationale": "Measure reuse, bypass low-value results, improve queries and consider stable sub-results/read views."
         },
         "decision-costs": {
           "status": "pass",
-          "rationale": "Reviewed cost/alternative: Selective admission costs policy and measurement; keeping the direct origin path is a valid simpler choice"
+          "rationale": "Admission/isolation and maintained-view costs are compared with direct queries."
         },
         "follow-up": {
           "status": "pass",
-          "rationale": "Reviewed trap: If the workload later develops hot repeated keys, reevaluate with real evidence."
+          "rationale": "More memory cannot create reuse; later popular filters warrant reevaluation."
         },
         "evidence": {
           "status": "pass",
-          "rationale": "Primary support mapped to strategy; interview frequency is not claimed."
+          "rationale": "Checked primary references: strategy, aside; no frequency claim."
         },
         "full-delivery": {
           "status": "pass",
-          "rationale": "Three labeled parts are self-contained; native disclosure and host confidence integration use stable keys."
+          "rationale": "One independently collapsible card retains its stable key and all three complete answer parts."
         }
       }
     }
@@ -378,7 +404,8 @@
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
     "https://pkg.go.dev/golang.org/x/sync/singleflight",
     "https://www.rfc-editor.org/rfc/rfc9111.html",
-    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "https://redis.io/docs/latest/develop/reference/eviction/",
     "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
   ]
 }

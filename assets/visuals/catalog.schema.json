@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "contractVersion", "families", "models"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1, "type": "integer"},
+    "contractVersion": {"const": 1, "type": "integer"},
+    "families": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/family"}},
+    "models": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/model"}}
+  },
+  "$defs": {
+    "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "family": {
+      "type": "object", "additionalProperties": false,
+      "required": ["module", "revision", "dependencies"],
+      "properties": {
+        "module": {"type": "string"}, "revision": {"type": "integer", "minimum": 1},
+        "dependencies": {"$ref": "#/$defs/dependencies"}, "defaultModel": {"type": "string"}
+      }
+    },
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family", "module", "revision", "dependencies", "configSchema", "acceptanceCase"],
+      "properties": {
+        "family": {"type": "string"}, "module": {"type": "string"},
+        "revision": {"type": "integer", "minimum": 1}, "dependencies": {"$ref": "#/$defs/dependencies"},
+        "configSchema": {"$ref": "#/$defs/configSchema"}, "acceptanceCase": {"type": "string"},
+        "variant": {"type": "string"}, "legacy": {"const": true, "type": "boolean"}
+      }
+    },
+    "configSchema": {
+      "type": "object", "additionalProperties": false, "required": ["type"],
+      "properties": {
+        "type": {"enum": ["object", "array", "string", "integer", "number", "boolean", "null"]},
+        "properties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/configSchema"}},
+        "required": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "additionalProperties": {"const": false},
+        "items": {"$ref": "#/$defs/configSchema"},
+        "minItems": {"type": "integer", "minimum": 0, "maximum": 64},
+        "maxItems": {"type": "integer", "minimum": 0, "maximum": 64},
+        "minLength": {"type": "integer", "minimum": 0, "maximum": 160},
+        "maxLength": {"type": "integer", "minimum": 0, "maximum": 160},
+        "minimum": {"type": "number"}, "maximum": {"type": "number"},
+        "enum": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": ["string", "number", "boolean", "null"]}}
+      }
+    }
+  }
+}

@@ -2,6 +2,10 @@
 .aws/
 .codex/
 .env*
+
+# Reference files (keep local)
+/docs/project/
+
 # Development artifacts
 __pycache__/
 *.pyc
@@ -22,3 +26,6 @@ Thumbs.db
 
 # Local verification reports and PDFs
 .cache/
+
+# Durable local rollout originals and accepted checkpoints (not disposable cache)
+/.specify/state/

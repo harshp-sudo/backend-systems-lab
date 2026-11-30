@@ -1,0 +1,1941 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": 1,
+  "families": {
+    "boundaries": {
+      "module": "assets/js/visuals/families/boundaries.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "request-flow": {
+      "module": "assets/js/visuals/families/request-flow.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "data-layout": {
+      "module": "assets/js/visuals/families/data-layout.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "cache-policy": {
+      "module": "assets/js/visuals/families/cache-policy.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "replica-state": {
+      "module": "assets/js/visuals/families/replica-state.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "commit-workflow": {
+      "module": "assets/js/visuals/families/commit-workflow.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "message-flow": {
+      "module": "assets/js/visuals/families/message-flow.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "identity-policy": {
+      "module": "assets/js/visuals/families/identity-policy.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "resource-scheduler": {
+      "module": "assets/js/visuals/families/resource-scheduler.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "resilience-control": {
+      "module": "assets/js/visuals/families/resilience-control.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "telemetry": {
+      "module": "assets/js/visuals/families/telemetry.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "release-lifecycle": {
+      "module": "assets/js/visuals/families/release-lifecycle.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/shared/family.js",
+        "assets/js/visuals/shared/controls.js",
+        "assets/js/visuals/shared/scene.js",
+        "assets/js/visuals/shared/config.js",
+        "assets/styles/visual-widgets.css"
+      ]
+    },
+    "cache-flow": {
+      "module": "assets/js/visuals/cache-flow.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/styles/visual-widgets.css"
+      ],
+      "defaultModel": "cache-flow"
+    }
+  },
+  "models": {
+    "shared-process": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/shared-process.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/shared-process.mjs"
+    },
+    "partial-failure": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/partial-failure.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/partial-failure.mjs"
+    },
+    "access-pattern-representations": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/access-pattern-representations.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/access-pattern-representations.mjs"
+    },
+    "cache-placement-scope": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/cache-placement-scope.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/cache-placement-scope.mjs"
+    },
+    "shard-routing-and-hot-key": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/shard-routing-and-hot-key.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/shard-routing-and-hot-key.mjs"
+    },
+    "acid-invariants": {
+      "family": "commit-workflow",
+      "module": "assets/js/visuals/models/acid-invariants.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/commit-workflow/acid-invariants.mjs"
+    },
+    "independent-event-consumers": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/independent-event-consumers.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/independent-event-consumers.mjs"
+    },
+    "identity-versus-action": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/identity-versus-action.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/identity-versus-action.mjs"
+    },
+    "database-session-reuse": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/database-session-reuse.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/database-session-reuse.mjs"
+    },
+    "tenant-token-bucket": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/tenant-token-bucket.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/tenant-token-bucket.mjs"
+    },
+    "sampled-cpu-attribution": {
+      "family": "telemetry",
+      "module": "assets/js/visuals/models/sampled-cpu-attribution.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/telemetry/sampled-cpu-attribution.mjs"
+    },
+    "expand-backfill-contract": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/expand-backfill-contract.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/expand-backfill-contract.mjs"
+    },
+    "cache-flow": {
+      "family": "cache-flow",
+      "module": "assets/js/visuals/cache-flow.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-flow/cache-flow.mjs",
+      "legacy": true
+    },
+    "module-contracts": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/module-contracts.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/module-contracts.mjs"
+    },
+    "service-contract-translation": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/service-contract-translation.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/service-contract-translation.mjs"
+    },
+    "independent-deployment": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/independent-deployment.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/independent-deployment.mjs"
+    },
+    "layered-call-dependencies": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/layered-call-dependencies.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/layered-call-dependencies.mjs"
+    },
+    "dependency-inversion": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/dependency-inversion.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/dependency-inversion.mjs"
+    },
+    "ports-and-adapters": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/ports-and-adapters.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/ports-and-adapters.mjs"
+    },
+    "aggregate-invariant": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/aggregate-invariant.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/aggregate-invariant.mjs"
+    },
+    "tenant-isolation": {
+      "family": "boundaries",
+      "module": "assets/js/visuals/models/tenant-isolation.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/boundaries/tenant-isolation.mjs"
+    },
+    "entry-routing-boundary": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/entry-routing-boundary.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/entry-routing-boundary.mjs"
+    },
+    "client-specific-composition": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/client-specific-composition.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/client-specific-composition.mjs"
+    },
+    "stale-endpoint-registry": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/stale-endpoint-registry.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/stale-endpoint-registry.mjs"
+    },
+    "sidecar-policy-boundary": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/sidecar-policy-boundary.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/sidecar-policy-boundary.mjs"
+    },
+    "resource-and-conditional-write": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/api-session-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/resource-and-conditional-write.mjs",
+      "variant": "resource-and-conditional-write"
+    },
+    "field-selection-resolvers": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/api-session-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/field-selection-resolvers.mjs",
+      "variant": "field-selection-resolvers"
+    },
+    "rpc-deadline-stream": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/api-session-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/rpc-deadline-stream.mjs",
+      "variant": "rpc-deadline-stream"
+    },
+    "soap-contract-fault": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/api-session-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/soap-contract-fault.mjs",
+      "variant": "soap-contract-fault"
+    },
+    "duplex-session-reconnect": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/api-session-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/duplex-session-reconnect.mjs",
+      "variant": "duplex-session-reconnect"
+    },
+    "event-stream-resume": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/api-session-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/event-stream-resume.mjs",
+      "variant": "event-stream-resume"
+    },
+    "held-request-turnover": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/api-session-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/held-request-turnover.mjs",
+      "variant": "held-request-turnover"
+    },
+    "gateway-policy-pipeline": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/b07-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/gateway-policy-pipeline.mjs",
+      "variant": "gateway-policy-pipeline"
+    },
+    "idempotent-operation-record": {
+      "family": "commit-workflow",
+      "module": "assets/js/visuals/models/b07-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/commit-workflow/idempotent-operation-record.mjs",
+      "variant": "idempotent-operation-record"
+    },
+    "boundary-validation": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/b07-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/boundary-validation.mjs",
+      "variant": "boundary-validation"
+    },
+    "client-contract-compatibility": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/b07-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/client-contract-compatibility.mjs",
+      "variant": "client-contract-compatibility"
+    },
+    "offset-cursor-mutation": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/b07-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/offset-cursor-mutation.mjs",
+      "variant": "offset-cursor-mutation"
+    },
+    "typed-outcome-retry": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/b07-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/typed-outcome-retry.mjs",
+      "variant": "typed-outcome-retry"
+    },
+    "contract-example-drift": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/b07-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/contract-example-drift.mjs",
+      "variant": "contract-example-drift"
+    },
+    "scale-capacity-shape": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/scale-capacity-shape.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/scale-capacity-shape.mjs"
+    },
+    "balancing-slow-instance": {
+      "family": "request-flow",
+      "module": "assets/js/visuals/models/balancing-slow-instance.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/request-flow/balancing-slow-instance.mjs"
+    },
+    "hash-ring-remapping": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/hash-ring-remapping.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/hash-ring-remapping.mjs"
+    },
+    "partition-operation-history": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/partition-operation-history.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/partition-operation-history.mjs"
+    },
+    "convergence-and-conflict": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/convergence-and-conflict.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/convergence-and-conflict.mjs"
+    },
+    "linearizable-read-write": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/linearizable-read-write.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/linearizable-read-write.mjs"
+    },
+    "independent-redundancy": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/independent-redundancy.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/independent-redundancy.mjs"
+    },
+    "cross-owner-atomicity-gap": {
+      "family": "commit-workflow",
+      "module": "assets/js/visuals/models/cross-owner-atomicity-gap.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/commit-workflow/cross-owner-atomicity-gap.mjs"
+    },
+    "prepare-commit-blocking": {
+      "family": "commit-workflow",
+      "module": "assets/js/visuals/models/prepare-commit-blocking.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/commit-workflow/prepare-commit-blocking.mjs"
+    },
+    "compensation-not-rollback": {
+      "family": "commit-workflow",
+      "module": "assets/js/visuals/models/compensation-not-rollback.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/commit-workflow/compensation-not-rollback.mjs"
+    },
+    "election-terms-quorum": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/election-terms-quorum.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/election-terms-quorum.mjs"
+    },
+    "lease-and-fencing": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/lease-and-fencing.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/lease-and-fencing.mjs"
+    },
+    "breaker-half-open-probe": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/breaker-half-open-probe.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/breaker-half-open-probe.mjs"
+    },
+    "isolated-concurrency-pools": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/isolated-concurrency-pools.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/isolated-concurrency-pools.mjs"
+    },
+    "retry-budget-jitter": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/retry-budget-jitter.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/retry-budget-jitter.mjs"
+    },
+    "relational-constraints": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/relational-constraints.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/relational-constraints.mjs"
+    },
+    "update-anomaly": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/update-anomaly.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/update-anomaly.mjs"
+    },
+    "projection-freshness": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/projection-freshness.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/projection-freshness.mjs"
+    },
+    "scan-and-index-maintenance": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/scan-and-index-maintenance.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/scan-and-index-maintenance.mjs"
+    },
+    "ordered-key-prefix": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/ordered-key-prefix.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/ordered-key-prefix.mjs"
+    },
+    "partition-pruning": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/partition-pruning.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/partition-pruning.mjs"
+    },
+    "replica-lag-read": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/replica-lag-read.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/replica-lag-read.mjs"
+    },
+    "primary-replica-failover": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/primary-replica-failover.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/primary-replica-failover.mjs"
+    },
+    "database-partition-policy": {
+      "family": "replica-state",
+      "module": "assets/js/visuals/models/database-partition-policy.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/replica-state/database-partition-policy.mjs"
+    },
+    "interleaved-transaction-schedule": {
+      "family": "commit-workflow",
+      "module": "assets/js/visuals/models/interleaved-transaction-schedule.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/commit-workflow/interleaved-transaction-schedule.mjs"
+    },
+    "process-local-lifetime": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/process-local-lifetime.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/process-local-lifetime.mjs"
+    },
+    "redis-expiry-atomic-operation": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/redis-expiry-atomic-operation.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/redis-expiry-atomic-operation.mjs"
+    },
+    "bounded-item-cas": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/bounded-item-cas.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/bounded-item-cas.mjs"
+    },
+    "application-owned-fill": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/application-owned-fill.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/application-owned-fill.mjs"
+    },
+    "cache-owned-loader": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/cache-owned-loader.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/cache-owned-loader.mjs"
+    },
+    "synchronous-write-ack": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/synchronous-write-ack.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/synchronous-write-ack.mjs"
+    },
+    "deferred-flush-loss": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/deferred-flush-loss.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/deferred-flush-loss.mjs"
+    },
+    "invalidate-refill-race": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/invalidate-refill-race.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/invalidate-refill-race.mjs"
+    },
+    "age-versus-capacity": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/age-versus-capacity.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/age-versus-capacity.mjs"
+    },
+    "read-your-writes-copy": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/read-your-writes-copy.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/read-your-writes-copy.mjs"
+    },
+    "cache-node-membership": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/cache-node-membership.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/cache-node-membership.mjs"
+    },
+    "edge-variant-revalidation": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/edge-variant-revalidation.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/edge-variant-revalidation.mjs"
+    },
+    "concurrent-miss-coalescing": {
+      "family": "cache-policy",
+      "module": "assets/js/visuals/models/concurrent-miss-coalescing.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/cache-policy/concurrent-miss-coalescing.mjs"
+    },
+    "work-queue-ack": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b12-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/work-queue-ack.mjs",
+      "variant": "work-queue-ack"
+    },
+    "retained-partition-offset": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b12-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/retained-partition-offset.mjs",
+      "variant": "retained-partition-offset"
+    },
+    "exchange-routing-prefetch": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b12-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/exchange-routing-prefetch.mjs",
+      "variant": "exchange-routing-prefetch"
+    },
+    "visibility-redrive": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b12-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/visibility-redrive.mjs",
+      "variant": "visibility-redrive"
+    },
+    "independent-subscriptions": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b12-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/independent-subscriptions.mjs",
+      "variant": "independent-subscriptions"
+    },
+    "replay-and-retention-window": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b12-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/replay-and-retention-window.mjs",
+      "variant": "replay-and-retention-window"
+    },
+    "event-history-rebuild": {
+      "family": "commit-workflow",
+      "module": "assets/js/visuals/models/b12-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/commit-workflow/event-history-rebuild.mjs",
+      "variant": "event-history-rebuild"
+    },
+    "separate-read-projection": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/b12-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/separate-read-projection.mjs",
+      "variant": "separate-read-projection"
+    },
+    "keyed-order-and-interleave": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b13-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/keyed-order-and-interleave.mjs",
+      "variant": "keyed-order-and-interleave"
+    },
+    "acknowledgement-loss-duplicate": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b13-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/acknowledgement-loss-duplicate.mjs",
+      "variant": "acknowledgement-loss-duplicate"
+    },
+    "acknowledge-before-effect": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b13-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/acknowledge-before-effect.mjs",
+      "variant": "acknowledge-before-effect"
+    },
+    "atomic-effect-progress": {
+      "family": "commit-workflow",
+      "module": "assets/js/visuals/models/b13-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/commit-workflow/atomic-effect-progress.mjs",
+      "variant": "atomic-effect-progress"
+    },
+    "partition-assignment-rebalance": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b13-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/partition-assignment-rebalance.mjs",
+      "variant": "partition-assignment-rebalance"
+    },
+    "poison-message-repair-replay": {
+      "family": "message-flow",
+      "module": "assets/js/visuals/models/b13-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/message-flow/poison-message-repair-replay.mjs",
+      "variant": "poison-message-repair-replay"
+    },
+    "producer-credit-buffer": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/b13-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/producer-credit-buffer.mjs",
+      "variant": "producer-credit-buffer"
+    },
+    "session-lookup-revocation": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b14-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/session-lookup-revocation.mjs",
+      "variant": "session-lookup-revocation"
+    },
+    "signed-claim-validation": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b14-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/signed-claim-validation.mjs",
+      "variant": "signed-claim-validation"
+    },
+    "token-family-reuse": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b14-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/token-family-reuse.mjs",
+      "variant": "token-family-reuse"
+    },
+    "delegated-code-pkce": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b14-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/delegated-code-pkce.mjs",
+      "variant": "delegated-code-pkce"
+    },
+    "identity-token-binding": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b14-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/identity-token-binding.mjs",
+      "variant": "identity-token-binding"
+    },
+    "scoped-key-lifecycle": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b14-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/scoped-key-lifecycle.mjs",
+      "variant": "scoped-key-lifecycle"
+    },
+    "role-permission-matrix": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b15-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/role-permission-matrix.mjs",
+      "variant": "role-permission-matrix"
+    },
+    "attribute-rule-evaluation": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b15-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/attribute-rule-evaluation.mjs",
+      "variant": "attribute-rule-evaluation"
+    },
+    "salt-work-factor": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b15-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/salt-work-factor.mjs",
+      "variant": "salt-work-factor"
+    },
+    "protection-boundaries": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b15-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/protection-boundaries.mjs",
+      "variant": "protection-boundaries"
+    },
+    "secret-reference-rotation": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b15-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/secret-reference-rotation.mjs",
+      "variant": "secret-reference-rotation"
+    },
+    "sql-data-code-boundary": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b15-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/sql-data-code-boundary.mjs",
+      "variant": "sql-data-code-boundary"
+    },
+    "browser-output-context": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b15-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/browser-output-context.mjs",
+      "variant": "browser-output-context"
+    },
+    "ambient-cookie-request": {
+      "family": "identity-policy",
+      "module": "assets/js/visuals/models/b15-models.js",
+      "revision": 1,
+      "dependencies": [
+        "assets/js/visuals/models/lane-b-native.js"
+      ],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/identity-policy/ambient-cookie-request.mjs",
+      "variant": "ambient-cookie-request"
+    },
+    "query-plan-work": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/query-plan-work.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/query-plan-work.mjs"
+    },
+    "batched-related-read": {
+      "family": "data-layout",
+      "module": "assets/js/visuals/models/batched-related-read.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/data-layout/batched-related-read.mjs"
+    },
+    "fleet-pool-budget": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/fleet-pool-budget.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/fleet-pool-budget.mjs"
+    },
+    "accepted-job-completion": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/accepted-job-completion.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/accepted-job-completion.mjs"
+    },
+    "bounded-worker-queue": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/bounded-worker-queue.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/bounded-worker-queue.mjs"
+    },
+    "event-loop-io-cpu": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/event-loop-io-cpu.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/event-loop-io-cpu.mjs"
+    },
+    "retained-object-graph": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/retained-object-graph.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/retained-object-graph.mjs"
+    },
+    "arrival-rate-latency": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/arrival-rate-latency.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/arrival-rate-latency.mjs"
+    },
+    "overload-recovery-envelope": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/overload-recovery-envelope.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/overload-recovery-envelope.mjs"
+    },
+    "rate-versus-concurrency": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/rate-versus-concurrency.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/rate-versus-concurrency.mjs"
+    },
+    "failure-domain-containment": {
+      "family": "resilience-control",
+      "module": "assets/js/visuals/models/failure-domain-containment.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resilience-control/failure-domain-containment.mjs"
+    },
+    "stop-admit-drain-deadline": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/stop-admit-drain-deadline.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/stop-admit-drain-deadline.mjs"
+    },
+    "startup-ready-live": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/startup-ready-live.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/startup-ready-live.mjs"
+    },
+    "red-use-bottleneck": {
+      "family": "telemetry",
+      "module": "assets/js/visuals/models/red-use-bottleneck.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/telemetry/red-use-bottleneck.mjs"
+    },
+    "artifact-promotion-gates": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/artifact-promotion-gates.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/artifact-promotion-gates.mjs"
+    },
+    "blue-green-cutover": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/blue-green-cutover.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/blue-green-cutover.mjs"
+    },
+    "canary-cohort-evidence": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/canary-cohort-evidence.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/canary-cohort-evidence.mjs"
+    },
+    "rolling-capacity-compatibility": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/rolling-capacity-compatibility.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/rolling-capacity-compatibility.mjs"
+    },
+    "image-instance-volume": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/image-instance-volume.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/image-instance-volume.mjs"
+    },
+    "desired-state-readiness": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/desired-state-readiness.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/desired-state-readiness.mjs"
+    },
+    "placement-reconciliation": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/placement-reconciliation.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/placement-reconciliation.mjs"
+    },
+    "desired-state-plan-apply": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/desired-state-plan-apply.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/desired-state-plan-apply.mjs"
+    },
+    "autoscale-feedback-delay": {
+      "family": "resource-scheduler",
+      "module": "assets/js/visuals/models/autoscale-feedback-delay.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/resource-scheduler/autoscale-feedback-delay.mjs"
+    },
+    "log-buffer-sink-outage": {
+      "family": "telemetry",
+      "module": "assets/js/visuals/models/log-buffer-sink-outage.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/telemetry/log-buffer-sink-outage.mjs"
+    },
+    "counter-reset-series-budget": {
+      "family": "telemetry",
+      "module": "assets/js/visuals/models/counter-reset-series-budget.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/telemetry/counter-reset-series-budget.mjs"
+    },
+    "trace-context-parallel-spans": {
+      "family": "telemetry",
+      "module": "assets/js/visuals/models/trace-context-parallel-spans.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/telemetry/trace-context-parallel-spans.mjs"
+    },
+    "instrumentation-export-pipeline": {
+      "family": "telemetry",
+      "module": "assets/js/visuals/models/instrumentation-export-pipeline.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/telemetry/instrumentation-export-pipeline.mjs"
+    },
+    "alert-state-routing": {
+      "family": "telemetry",
+      "module": "assets/js/visuals/models/alert-state-routing.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/telemetry/alert-state-routing.mjs"
+    },
+    "recovery-chain-rpo-rto": {
+      "family": "release-lifecycle",
+      "module": "assets/js/visuals/models/recovery-chain-rpo-rto.js",
+      "revision": 1,
+      "dependencies": [],
+      "configSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "acceptanceCase": "tests/dashboard/visual-cases/release-lifecycle/recovery-chain-rpo-rto.mjs"
+    }
+  }
+}

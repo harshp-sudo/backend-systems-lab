@@ -318,6 +318,42 @@ def check_interviews(article, mastery, source, topic_id, *, research_presentatio
     return errors
 
 
+SUPPORTED_VISUAL_WIDGETS = ('cache-flow',)
+
+
+def check_visual_widgets(article, standard=None, *, catalog=None):
+    errors=[]
+    widgets=[el for el in [article]+article.all() if 'data-visual-widget' in el.attrs]
+    for widget in widgets:
+        name=widget.attrs.get('data-visual-widget','')
+        if catalog is None:
+            if not SLUG.fullmatch(name) or name not in SUPPORTED_VISUAL_WIDGETS:
+                errors.append('Unknown or malformed visual widget: '+name)
+            if 'data-visual-model' in widget.attrs or 'data-visual-config' in widget.attrs:
+                errors.append('Visual model/configuration needs the shared catalog')
+        else:
+            from tools.visual_contract import resolve_visual
+            try:
+                resolve_visual(catalog,name,widget.attrs.get('data-visual-model'),
+                               widget.attrs.get('data-visual-config','{}'))
+            except ValueError as exc:
+                errors.append('Invalid visual declaration: '+str(exc))
+        fallback=[el for el in widget.all() if 'data-visual-fallback' in el.attrs]
+        if not fallback or not any(el.text().strip() for el in fallback):
+            errors.append('Visual widget needs meaningful authored fallback')
+    if standard == '3.0.0':
+        if not widgets: errors.append('Version 3 lesson needs a visual widget')
+        for section in [el for el in article.children if isinstance(el,Element) and el.tag=='section']:
+            children=[el for el in section.children if isinstance(el,Element)]
+            if len(children)<2 or children[1].tag!='p':
+                errors.append('Version 3 teaching module needs opening signpost prose')
+        hook=next((el for el in article.all('section') if el.attrs.get('data-section')=='hook-eli5'),None)
+        if hook:
+            first=next(iter(hook.all('p')),None)
+            if first and len(first.text().split())>90: errors.append('Opening explanation exceeds 90 words')
+    return errors
+
+
 def check_article(item, source, index, *, recall_profile=CURRENT_PROFILE, research_presentation='disclosure-v1'):
     parser = ArticleParser(); parser.feed(source); parser.finish()
     errors = list(parser.errors)
@@ -335,9 +371,10 @@ def check_article(item, source, index, *, recall_profile=CURRENT_PROFILE, resear
     elements = [article] + article.all()
     ids = set()
     for el in elements:
-        if el.tag in {'html','head','body','script','style','link','iframe','object','embed','base','meta','form'}:
+        if el.tag in {'html','head','body','script','style','link','iframe','object','embed','base','meta','form','svg','foreignobject','math'}:
             errors.append(f'Forbidden element: {el.tag}')
         if any(k.lower().startswith('on') or k in ('style','srcdoc') for k in el.attrs): errors.append(f'Executable/inline style attribute on {el.tag}')
+        if any(k in ('href','src','xlink:href') and re.match(r'\s*(javascript|data|vbscript):',v,re.I) for k,v in el.attrs.items()):errors.append('Executable resource URL')
         identity = el.attrs.get('id')
         if identity:
             if identity in ids: errors.append(f'Duplicate DOM id: {identity}')
@@ -681,6 +718,11 @@ def validate(root, expected, baseline=None, *, lesson=None):
             raise ValidationError('Production validation cannot waive the current recall profile')
         manifest = load_json(root / 'manifest.json')
         index = index_manifest(manifest, root, baseline)
+        standards=expected.get('lessonStandards',{})
+        if not isinstance(standards,dict): raise ValidationError('lessonStandards must be an object')
+        topics={i['node']['id'] for i in index.values() if i['node']['kind']=='topic'}
+        if any(k not in topics or v!='3.0.0' for k,v in standards.items()):
+            raise ValidationError('Invalid lessonStandards identity or version')
         counts = (validate_expectation(index, expected) if 'groups' in expected else
                   {kind+'s':sum(i['node']['kind']==kind for i in index.values()) for kind in ('topic','hub')})
         report['counts'] = dict(totalNodes=len(index), batch=counts)
@@ -702,6 +744,15 @@ def validate(root, expected, baseline=None, *, lesson=None):
                 raise ValidationError('Scoped target must be one exact in-scope baseline lesson path')
     except (ValidationError,OSError,KeyError,TypeError) as exc:
         check('migration-inputs','fail',lesson or 'evidence',str(exc)); return report
+    visual_catalog=None
+    visual_catalog_path=root/'assets/visuals/catalog.json'
+    if visual_catalog_path.exists():
+        try:
+            from tools.visual_contract import validate_catalog
+            visual_catalog=validate_catalog(load_json(visual_catalog_path),root)
+            check('visual-catalog','pass','assets/visuals/catalog.json','Closed catalog, schemas and local dependencies verified')
+        except (ValueError,OSError) as exc:
+            check('visual-catalog','fail','assets/visuals/catalog.json',str(exc));return report
     selected_items=[item for item in index.values() if not lesson or item['relative_path']==lesson]
     if lesson and len(selected_items)!=1:
         check('scope','fail',lesson,'Scoped lesson is not present in catalog'); return report
@@ -718,6 +769,9 @@ def validate(root, expected, baseline=None, *, lesson=None):
         except (OSError, UnicodeError) as exc:
             check('content', 'fail', relative, f'Unreadable partial: {exc}'); continue
         errors = checker(item, source, index, research_presentation=presentation)
+        standard=expected.get('lessonStandards',{}).get(item['node']['id'])
+        articles=parsed_article(source).root.all('article')
+        if articles:errors.extend(check_visual_widgets(articles[0],standard,catalog=visual_catalog))
         if item['node']['kind']=='topic':
             inventory=article_inventory(source)
             inventory.update(topicId=item['node']['id'],path=relative,sourceSha256=sha256(source.encode('utf-8')))
@@ -736,7 +790,7 @@ def validate(root, expected, baseline=None, *, lesson=None):
                     if record.get('topicId') != item['node']['id'] or record.get('path') != relative:
                         errors.append('Research identity/path differs from manifest')
                     if record.get('state') != 'reviewed': errors.append('Publishing requires reviewed research')
-                    errors.extend(check_research(record,source,item,constitution_versions=('1.2.0','1.3.0','2.0.0'),research_presentation=presentation))
+                    errors.extend(check_research(record,source,item,constitution_versions=('3.0.0',) if standard=='3.0.0' else ('1.2.0','1.3.0','2.0.0'),research_presentation=presentation))
                 except (OSError,ValidationError,TypeError,AttributeError) as exc:
                     errors.append(f'Invalid/missing research record {relative_record}: {exc}')
         report['counts'].setdefault('diagrams',0)

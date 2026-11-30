@@ -8,6 +8,29 @@ const main=$('#main-content'),status=$('#route-status');
 const labelStatus={'not-started':'Not Started','in-progress':'In Progress',mastered:'Mastered'};
 const symbolStatus={'not-started':'○','in-progress':'◔',mastered:'✓'};
 let catalog,current=null,routeSerial=0,controller,themeSerial=0,dueTimer;
+let visualOwner=null,visualModule=null,visualPromise=null;
+function detachVisuals(){
+  if(!visualOwner)return;
+  visualOwner.disposed=true;visualModule?.disposeVisuals(visualOwner.article);visualOwner=null;
+}
+async function attachVisuals(article){
+  if(!article.querySelector('[data-visual-widget]'))return;
+  const owner={article,disposed:false};visualOwner=owner;
+  const live=()=>visualOwner===owner&&!owner.disposed&&article.isConnected;
+  try{
+    if(!visualPromise)visualPromise=import('./assets/js/visual-widgets.js').catch(error=>{visualPromise=null;throw error;});
+    const module=await visualPromise;visualModule=module;if(!live())return;
+    await module.mountVisuals(article);
+    if(!live())module.disposeVisuals(article);
+  }catch{
+    if(!live())return;
+    for(const root of article.querySelectorAll('[data-visual-widget]')){
+      root.dataset.visualState='error';
+      const message=root.querySelector('[data-visual-status]');
+      if(message)message.textContent='The interactive view is unavailable. Follow the complete examples below.';
+    }
+  }
+}
 let searchResults=[],searchIndex=0,pendingImport=null;
 const dialogOpeners=new WeakMap();
 const expanded=new Set(),navLinks=new Map(),badges=new Map(),branches=new Map();
@@ -121,6 +144,7 @@ function breadcrumbs(entry=null,error=false){
 function pathLabel(entry){return entry.ancestry.slice(0,-1).map(n=>n.title).join(' / ');}
 function dateLabel(value){return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric'}).format(new Date(value));}
 function renderHome(){
+  detachVisuals();
   const p=progress(catalog,store.state),due=reviewQueue(catalog,store.state),next=continueLearning(catalog,store.state);
   const inProgress=catalog.topics.filter(e=>topicRecord(store.state,e.id).status==='in-progress').length;
   const ring=h('div',{class:'mastery-ring','aria-label':`${p.percent}% mastered`},h('div',{},h('strong',{id:'mastery-value'},p.percent+'%'),h('span',{},'MASTERED')));ring.style.setProperty('--mastery',p.percent+'%');
@@ -180,15 +204,19 @@ function refreshLearningControls(){
   }
   if(ownedFocus)(controls.querySelector('button')||select).focus({preventScroll:true});
 }
-async function enhanceCurrent(article,entry,serial=routeSerial){
+async function enhanceCurrent(article,entry){
+  visualModule?.updateVisuals(article);
   const generation=++themeSerial;
-  const errors=await enhanceArticle(article,{theme:document.documentElement.dataset.theme||'light',isCurrent:()=>serial===routeSerial&&generation===themeSerial&&article.isConnected});
-  if(serial!==routeSerial||generation!==themeSerial||!article.isConnected)return;
+  // Section links keep the article: only its replacement or a newer theme owns cancellation.
+  const live=()=>generation===themeSerial&&article.isConnected&&main.firstElementChild===article&&current?.entry.id===entry.id;
+  const errors=await enhanceArticle(article,{theme:document.documentElement.dataset.theme||'light',isCurrent:live});
+  if(!live())return;
   main.querySelector('[data-enhancement-notice]')?.remove();
   if(errors?.length){const notice=h('div',{class:'enhancement-notice','data-enhancement-notice':'',role:'status'},h('p',{},errors.join(' ')),action('Retry diagrams and code','retry-enhancements'));article.prepend(notice);status.textContent=entry.title+' is readable; some visual enhancements are unavailable.';}
   else status.textContent=entry.title+' · diagrams and content ready.';
 }
 function showError(error,catalogError=false){
+  detachVisuals();
   const view=h('section',{class:'error-view'},heading(catalogError?'Your library could not load':'This page could not load'),h('p',{},error.message),h('div',{class:'error-actions'},action('Try again',catalogError?'retry-catalog':'retry-route'),h('a',{href:'#/',class:'quiet-button'},'Go to dashboard')));
   main.replaceChildren(view);main.setAttribute('aria-busy','false');status.textContent=error.message;breadcrumbs(null,true);focusHeading();
 }
@@ -197,12 +225,12 @@ async function navigate(){
   try{
     const info=parseHash(location.hash,catalog);
     if(!info.home&&current?.entry.id===info.entry.id&&main.querySelector('article')){current=info;scrollSection(info.section);return;}
-    current=null;main.setAttribute('aria-busy','true');activeNavigation(info.entry);breadcrumbs(info.entry);status.textContent=info.home?'Opening your dashboard…':`Opening ${info.entry.title}…`;
+    detachVisuals();current=null;main.setAttribute('aria-busy','true');activeNavigation(info.entry);breadcrumbs(info.entry);status.textContent=info.home?'Opening your dashboard…':`Opening ${info.entry.title}…`;
     main.replaceChildren(h('section',{class:'loading-view'},heading(info.home?'Your learning library':info.entry.title),h('p',{class:'muted'},'Finding your place…')));
     if(info.home){renderHome();document.title='Learning Dashboard · Backend Lab';}
     else{
       const article=await loadArticle(info.entry,appBase,controller.signal);if(serial!==routeSerial)return;
-      main.replaceChildren(article);current=info;learningControls(article,info.entry);if(info.entry.kind==='topic')store.visit(info.entry.id);document.title=info.entry.title+' · Backend Lab';void enhanceCurrent(article,info.entry,serial);
+      main.replaceChildren(article);void attachVisuals(article);current=info;learningControls(article,info.entry);if(info.entry.kind==='topic')store.visit(info.entry.id);document.title=info.entry.title+' · Backend Lab';void enhanceCurrent(article,info.entry);
     }
     main.setAttribute('aria-busy','false');status.textContent=info.home?'Your dashboard is ready.':`${info.entry.title} is ready.`;
     scrollSection(info.section);
@@ -216,6 +244,7 @@ function scrollSection(section){
   else{focusHeading();window.scrollTo({top:0,behavior:'instant'});}
 }
 async function boot(){
+  detachVisuals();
   ++routeSerial;controller?.abort();current=null;catalog=null;clearTimeout(dueTimer);$('#library-nav').replaceChildren(h('p',{class:'muted'},'Opening your library…'));
   main.setAttribute('aria-busy','true');status.textContent='Opening your library…';
   try{const response=await fetch(new URL('./manifest.json',appBase));if(!response.ok)throw Error('Could not load the library manifest.');catalog=indexCatalog(await response.json());$('#library-count').textContent=catalog.topics.length;for(const entry of catalog.entries)if(entry.ancestry.length<=2)expanded.add(entry.id);renderSidebar();updateProgress();await navigate();}

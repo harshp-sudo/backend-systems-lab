@@ -21,6 +21,11 @@ from urllib.request import urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools import validate_content as vc
 
+ACCEPTANCE_INPUTS = ('tools/validate_content.py','tools/check_topics.py','tests/dashboard/check_dashboard.py',
+    'tests/dashboard/check_visual_widgets.py','tests/dashboard/test_visual_widgets.mjs',
+    'tests/dashboard/fixtures/visual-widgets.html','tests/dashboard/requirements.txt',
+    'tests/content/publishing.json','.specify/memory/constitution.md','.specify/memory/anchor-system.md')
+
 RUNTIME = ('index.html', 'app.js', 'styles.css', 'tailwind.config.cjs', '.nojekyll')
 
 
@@ -46,7 +51,7 @@ def changed_paths(root):
 def select_nodes(index, paths, *, all_nodes=False, research_records=None):
     """A topic selects itself and ancestor hubs; shared runtime selects the catalog."""
     runtime = any(p in RUNTIME or p.startswith('assets/') for p in paths)
-    standards = any(p == '.specify/memory/constitution.md' for p in paths)
+    standards = any(p in ACCEPTANCE_INPUTS for p in paths)
     selected = set(index) if all_nodes or runtime or standards else set()
     explicit = set(paths)
     for route, item in index.items():
@@ -105,9 +110,7 @@ def atomic_json(path, value):
 
 def fingerprint(root, item, browser):
     # No global manifest hash: an unrelated new topic does not invalidate this lesson.
-    files = runtime_files(root) + ['tools/validate_content.py','tools/check_topics.py',
-        'tests/dashboard/check_dashboard.py','tests/dashboard/requirements.txt','tests/content/publishing.json',
-        '.specify/memory/constitution.md']
+    files = runtime_files(root) + list(ACCEPTANCE_INPUTS)
     config = vc.load_json(root/'tests/content/publishing.json')
     record = config.get('researchRecords',{}).get(item['node']['id'],config['researchDirectory']+'/'+item['node']['id']+'.json')
     files += [item['relative_path']]
@@ -134,63 +137,9 @@ def load_browser_checks():
 
 
 async def render_node(browser, checks, item, bases, inventory):
-    """Exercise every authored card once; layout/theme checks avoid repeating state mutations."""
-    node = item['node'];own=inventory['nodes'][node['id']];cases=[]
-    for base,width,theme in [(bases[0],1440,'light'),(bases[1],360,'light'),(bases[1],360,'dark')]:
-        context = await browser.new_context(viewport={'width':width,'height':1000},reduced_motion='reduce',color_scheme=theme)
-        try:
-            await context.add_init_script('document.addEventListener("DOMContentLoaded",()=>{document.documentElement.style.scrollBehavior="auto";},{once:true})')
-            page=await context.new_page();errors=[];requests=[]
-            page.on('pageerror',lambda error:errors.append(str(error)))
-            page.on('console',lambda message:errors.append(message.text) if message.type=='error' else None)
-            page.on('request',lambda request:requests.append(request.url))
-            await page.goto(base+'#'+item['route']);await checks.ready(page,True)
-            await page.reload();await checks.ready(page,True)
-            assert await page.locator('article').get_attribute('data-node-id')==node['id']
-            assert await page.locator('article').get_attribute('data-enhancement')=='complete'
-            assert await page.locator('html').get_attribute('data-theme')==theme
-            assert await page.locator('pre.mermaid svg').count()==own['diagrams']
-            assert not await page.locator('svg.flowchart foreignObject').count()
-            assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-            cards=page.locator('details.kb-question')
-            assert await cards.count()==len(own['foundationalKeys'])+len(own['interviewKeys'])
-            if width==1440:
-                for card in await cards.all():
-                    assert not await card.evaluate('(e)=>e.open')
-                    before=await cards.evaluate_all('(els)=>els.map(e=>e.open)')
-                    await card.locator('summary').focus();await page.keyboard.press('Enter')
-                    assert await card.evaluate('(e)=>e.open')
-                    after=await cards.evaluate_all('(els)=>els.map(e=>e.open)')
-                    assert sum(a!=b for a,b in zip(before,after))==1
-                    assert await card.locator('[data-host-confidence]').count()==1
-                    await card.get_by_role('button',name='Good',exact=True).click()
-                    await card.locator('summary').focus();await page.keyboard.press('Space')
-                    assert not await card.evaluate('(e)=>e.open')
-                if node['kind']=='topic':
-                    assert await page.locator('#global-percent').inner_text()=='0%'
-                    await page.locator('#topic-status').select_option('mastered')
-                    await page.reload();await checks.ready(page,True)
-                    assert await page.locator('#topic-status').input_value()=='mastered'
-                    assert await page.locator('#global-percent').inner_text()==str(int(100/inventory['topicCount']+.5))+'%'
-                    assert await page.locator('[data-confidence=good][aria-pressed=true]').count()==await cards.count()
-            else:
-                await page.locator('article details').evaluate_all('(els)=>els.forEach((e,i)=>e.open=i%2===0)')
-                states=await page.locator('article details').evaluate_all('(els)=>els.map(e=>e.open)')
-                await page.locator('#theme-toggle').click();await checks.ready(page,True)
-                assert await page.locator('article details').evaluate_all('(els)=>els.map(e=>e.open)')==states
-                assert await page.locator('pre.mermaid svg').count()==own['diagrams']
-            if node['kind']=='hub':
-                for child in node['children']:
-                    await page.goto(base+'#'+item['route']);await checks.ready(page,True)
-                    await page.locator('[data-child-links] > li > a').filter(has_text=child['title']).click()
-                    await checks.ready(page,True)
-                    assert await page.locator('article').get_attribute('data-node-id')==child['id']
-            assert all(url.startswith(base+'topics/') for url in requests if '/topics/' in url),requests
-            assert not errors,errors
-            cases.append({'base':'project' if base==bases[1] else 'root','width':width,'theme':theme,'status':'pass'})
-        finally:
-            await context.close()
-    return cases
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tests/dashboard'))
+    from content_checks import render_node as scoped_render
+    return await scoped_render(browser, checks, item, bases, inventory)
 
 
 async def bounded_checks(items, worker, limit):
@@ -246,66 +195,151 @@ async def browser_run(args, root, selected, report, previous):
                 await browser.close()
 
 
-def main(argv=None):
+def parse_args(argv=None):
+    from urllib.parse import urlsplit
+    import ipaddress
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo-root',type=Path,default=Path('.'))
-    group=parser.add_mutually_exclusive_group(required=True)
-    group.add_argument('--paths',nargs='+',help='Changed repository-relative files, including new partials')
-    group.add_argument('--changed',action='store_true',help='Discover staged, unstaged and untracked files')
-    group.add_argument('--all',action='store_true')
-    parser.add_argument('--baseline',type=Path,help='Pre-edit manifest snapshot; enables ID/history and manifest-delta checks')
+    selection=parser.add_mutually_exclusive_group()
+    selection.add_argument('--paths',nargs='+')
+    selection.add_argument('--changed',action='store_true')
+    selection.add_argument('--all',action='store_true')
+    selection.add_argument('--batch')
+    parser.add_argument('--capture-baseline',type=Path)
+    parser.add_argument('--baseline-state',type=Path)
+    parser.add_argument('--baseline',type=Path)
+    parser.add_argument('--rollout',type=Path)
+    parser.add_argument('--profile',choices=['intrinsic','content','widgets','application','compatibility','release'])
+    parser.add_argument('--release-target',choices=['platform','batch','rollout'])
+    parser.add_argument('--impact-only',action='store_true')
+    parser.add_argument('--evidence-dir',type=Path)
     parser.add_argument('--report',type=Path,default=Path('.cache/topic-checks/report.json'))
-    parser.add_argument('--pdf-dir',type=Path,default=Path('.cache/topic-checks/pdfs'))
-    parser.add_argument('--static-only',action='store_true',help='Intrinsic validation only; never claims browser/print acceptance')
+    parser.add_argument('--pdf-dir',type=Path)
+    parser.add_argument('--jobs',type=int,choices=[1,2])
     parser.add_argument('--no-cache',action='store_true')
-    parser.add_argument('--jobs',type=int,choices=[1,2],default=2,help='Bound concurrent page checks (default 2)')
-    args=parser.parse_args(argv);root=args.repo_root.resolve()
-    args.report=args.report.resolve();args.pdf_dir=str(args.pdf_dir.resolve())
-    previous={}
-    if args.report.is_file():
-        try: previous=vc.load_json(args.report)
-        except (OSError,ValueError): pass
-    started=time.monotonic()
-    report={'executionStatus':'running','result':'pending','nodes':[]}
+    parser.add_argument('--preview-url')
+    parser.add_argument('--static-only',action='store_true')
+    args=parser.parse_args(argv)
+    if args.capture_baseline:
+        incompatible=(args.paths,args.changed,args.all,args.batch,args.baseline_state,args.baseline,args.rollout,args.profile,
+                      args.release_target,args.impact_only,args.static_only,args.preview_url,args.no_cache,args.pdf_dir,args.jobs,args.evidence_dir)
+        if any(incompatible):parser.error('--capture-baseline is standalone; only --repo-root and --report may accompany it')
+    elif not any((args.paths,args.changed,args.all,args.batch)):
+        parser.error('Choose --paths, --changed, --all or --batch')
+    if args.batch and not args.rollout:parser.error('--batch requires --rollout')
+    args.profile=args.profile or 'content'
+    if args.release_target and args.profile!='release':parser.error('--release-target requires --profile release')
+    if args.profile=='release':
+        args.release_target=args.release_target or ('batch' if args.batch else 'rollout')
+        if args.release_target=='batch' and not args.batch:parser.error('Batch release requires --batch')
+        if args.release_target=='rollout' and not args.all:parser.error('Rollout release requires --all')
+        if args.release_target=='platform' and not args.all:parser.error('Platform readiness requires --all')
+        if not args.rollout:parser.error('Release requires --rollout')
+    if args.preview_url:
+        parsed=urlsplit(args.preview_url)
+        try:loopback=parsed.hostname=='localhost' or ipaddress.ip_address(parsed.hostname or '').is_loopback
+        except ValueError:loopback=False
+        if parsed.scheme!='http' or not loopback or parsed.username or parsed.password:parser.error('--preview-url must be loopback HTTP without credentials')
+    args.jobs=args.jobs or 2
+    args.evidence_dir=args.evidence_dir or Path('.cache/topic-checks/v2')
+    args.pdf_dir=args.pdf_dir or Path('.cache/topic-checks/pdfs')
+    return args
+
+
+def result_exit(report):
+    if report.get('executionStatus')=='interrupted':return 130
+    if report.get('scopeResult')=='fail' or report.get('acceptanceResult')=='fail':return 1
+    if report.get('scopeResult')=='pass' and report.get('acceptanceResult')=='pass':return 0
+    return 2
+
+
+def execute_profile(profile,context,runners):
+    required=set(context['requiredProfiles'])-{'intrinsic'}
+    allowed=set(context.get('executionProfiles') or ()) if context.get('executionProfiles') is not None else (required if profile=='release' else ({profile} & required if profile!='intrinsic' else set()))
+    # Explicit focus also checks a requested capability even if the diff has no subjects;
+    # the runner must declare empty/pending coverage honestly rather than launch another suite.
+    if profile not in ('release','intrinsic'):allowed.add(profile)
+    outcomes={}
+    for name in ('content','widgets','application','compatibility'):
+        if name not in allowed:continue
+        if name not in runners:
+            outcomes[name]={'outcome':'pending','reason':'Capability is not implemented','jobs':[]}
+        else:outcomes[name]=runners[name](context)
+    pending=(required-set(outcomes)) | {k for k,v in outcomes.items() if v.get('outcome')=='pending'}
+    failed=any(v.get('outcome')=='fail' for v in outcomes.values())
+    return {'scopeResult':'fail' if failed else ('pending' if any(v.get('outcome')=='pending' for v in outcomes.values()) else 'pass'),
+            'acceptanceResult':'pending','pendingProfiles':sorted(pending),'profiles':outcomes}
+
+
+def main(argv=None, *, external_bases=None, execution_profiles=None, scenario_filters=None, content_checks=None):
+    from tools.verification import baseline as bs,impact
+    args=parse_args(argv);root=args.repo_root.resolve();args.report=args.report.resolve()
+    args.evidence_dir=args.evidence_dir.resolve();args.pdf_dir=args.pdf_dir.resolve()
+    started=time.monotonic();context=None
+    report={'executionStatus':'running','result':'pending','scopeResult':'pending','acceptanceResult':'pending','featureResult':'pending',
+            'profile':args.profile,'releaseTarget':args.release_target,'nodes':[],'selected':[],'required':[],'executed':[],'reused':[],'failed':[],'pending':[],'stale':[],'diagnostic':args.no_cache}
     atomic_json(args.report,report)
     try:
-        config=vc.load_json(root/'tests/content/publishing.json')
-        baseline=vc.load_json(args.baseline) if args.baseline else None
-        intrinsic=vc.validate(root,config,baseline);report['intrinsic']=intrinsic
-        if intrinsic['result']!='pass': raise vc.ValidationError('Whole-catalog intrinsic checks failed; see report')
-        index=vc.index_manifest(vc.load_json(root/'manifest.json'),root,baseline)
-        paths=changed_paths(root) if args.changed else (args.paths or [])
-        for path in paths:
-            if path.startswith('topics/') and path.endswith('.html') and path not in {i['relative_path'] for i in index.values()}:
-                raise vc.ValidationError('Changed HTML path is not in the current catalog: '+path)
-            if vc.repository_path(root,path)!=root/path: raise vc.ValidationError('Changed paths must be canonical repository-relative paths')
-        selected,runtime=select_nodes(index,paths,all_nodes=args.all,research_records=config.get('researchRecords'))
-        if baseline is not None: selected=apply_catalog_delta(index,selected,baseline,root)
-        elif 'manifest.json' in paths:
-            # Without a prior manifest there is no sound way to infer the affected entries.
-            selected=list(index.values())
-        report['selected']=[item['relative_path'] for item in selected]
-        report['broaderApplicationRegressionRequired']=runtime
-        report['historyStatus']='pass' if baseline else 'pending: no prior manifest supplied'
-        if args.static_only:
-            report.update(executionStatus='complete',result='pending',reason='Static checks passed; browser and print not executed')
-        elif not selected:
-            report.update(executionStatus='complete',result='pass',reason='No affected catalog entries; whole-catalog intrinsic checks passed')
+        if args.capture_baseline:
+            snapshot=bs.capture(root,args.capture_baseline.resolve())
+            report.update(executionStatus='complete',scopeResult='pass',result='captured',snapshotId=snapshot['id'],snapshot=str(args.capture_baseline.resolve()),capabilities=[])
+            report['captureOnly']=True
         else:
-            asyncio.run(browser_run(args,root,selected,report,previous))
-            report.update(executionStatus='complete',result='pass' if not runtime else 'pending')
-            if runtime: report['reason']='Catalog render/print checks passed; run full dashboard behavior regressions for shared runtime changes'
-    except Exception as exc:
-        report.update(executionStatus='complete',result='fail',reason=f'{type(exc).__name__}: {exc}')
-        report['traceback']=traceback.format_exc(limit=5)
-        for row in report['nodes']:
-            if row['status']=='pending': row.update(status='fail',reason=report['reason'])
+            config=vc.load_json(root/'tests/content/publishing.json')
+            old_manifest=vc.load_json(args.baseline.resolve()) if args.baseline else None
+            report['intrinsic']=vc.validate(root,config,old_manifest)
+            if report['intrinsic']['result']!='pass':raise vc.ValidationError('Whole-catalog intrinsic checks failed; see report')
+            rollout=None;preservation=None;accepted=None
+            if args.rollout:
+                rollout=vc.load_json(args.rollout.resolve())
+                if not args.baseline_state and not rollout.get('currentCheckpoint'):
+                    raise bs.BaselineError('No accepted checkpoint; supply --baseline-state to validate the captured starting context')
+                rollout,preservation,accepted=bs.load_rollout(root,args.rollout.resolve())
+            if args.baseline_state:
+                snapshot=bs.load_snapshot(root,args.baseline_state.resolve())
+            elif accepted:
+                snapshot=accepted
+            else:
+                # Compatibility mode has no accepted runtime starting point. Capture current
+                # relevant bytes honestly; Git changes/explicit paths still drive scope below.
+                snapshot=bs.build_snapshot(root)
+                report['baselineStatus']='capture-only current bytes; no validated runtime checkpoint'
+                if old_manifest:
+                    old_index=vc.index_manifest(old_manifest,root,old_manifest)
+                    snapshot['catalog']={i['node']['id']:{'id':i['node']['id'],'kind':i['node']['kind'],'title':i['node']['title'],'path':i['relative_path'],'route':i['route'],'context':[{'id':n['id'],'title':n['title'],'slug':n['slug']} for n in i['ancestors']]} for i in old_index.values()}
+            paths=changed_paths(root) if args.changed else (args.paths or [])
+            if not args.baseline_state and not accepted:
+                try:paths=sorted(set(paths)|set(changed_paths(root)))
+                except vc.ValidationError:
+                    if args.changed:raise
+            selected=impact.plan(root,snapshot,paths=paths,all_nodes=args.all,batch=args.batch,rollout=rollout)
+            report.update(impact=selected,selected=selected['paths'],broaderApplicationRegressionRequired=selected['broadRuntime'],historyStatus='pass' if old_manifest or preservation or args.baseline_state else 'pending: no original identity snapshot')
+            context={'root':root,'args':args,'report':report,'impact':selected,'requiredProfiles':selected['requiredProfiles'],
+                     'snapshot':snapshot,'preservation':preservation or snapshot,'rollout':rollout,'accepted':accepted,
+                     'rolloutDigest':bs.sha256(args.rollout.read_bytes()) if args.rollout else None,'externalBases':external_bases,'executionProfiles':execution_profiles,'scenarioFilters':scenario_filters,'contentChecks':content_checks}
+            if args.static_only or args.impact_only:
+                report.update(executionStatus='complete',scopeResult='pass',result='pending',reason='Intrinsic/impact scope passed; unexecuted acceptance remains pending')
+                report['pending']=selected['requiredProfiles']
+            else:
+                from tools.verification import runner
+                execution=execute_profile(args.profile,context,runner.make_runners(context))
+                report.update(execution);report['executionStatus']='complete'
+                if args.profile=='release':runner.finalize_release(context)
+                report['result']='fail' if report['scopeResult']=='fail' else ('pass' if report['acceptanceResult']=='pass' else 'pending')
+    except KeyboardInterrupt:
+        report.update(executionStatus='interrupted',scopeResult='pending',result='pending',reason='Interrupted; incomplete work remains pending')
+    except Exception as error:
+        report.update(executionStatus='complete',scopeResult='fail',result='fail',reason=f'{type(error).__name__}: {error}',traceback=traceback.format_exc(limit=5))
         print(report['reason'],file=sys.stderr)
     finally:
-        report['seconds']=round(time.monotonic()-started,2)
-        atomic_json(args.report,report)
+        if context and context.get('close'):
+            report['cleanup']=context['close']()
+            if report['cleanup'].get('outcome')!='pass':report.update(scopeResult='fail',result='fail')
+        report['seconds']=round(time.monotonic()-started,3);atomic_json(args.report,report)
     print(f"{report['result']}: {args.report}")
-    return 0 if report['result']=='pass' or (args.static_only and report.get('intrinsic',{}).get('result')=='pass' and report['result']=='pending') else 1
+    if report.get('captureOnly') and report['scopeResult']=='pass':return 0
+    if args.static_only and report.get('intrinsic',{}).get('result')=='pass' and report['scopeResult']=='pass':return 0
+    return result_exit(report)
 
 
-if __name__=='__main__': raise SystemExit(main())
+if __name__=='__main__':raise SystemExit(main())

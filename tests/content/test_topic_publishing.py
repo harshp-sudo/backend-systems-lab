@@ -36,7 +36,7 @@ def research(item):
         publicDisclosure=note.all('p')[0].text() if note.all('p') else 'Archived original evidence: adaptation frequency not independently verified.',sourceNoteUrls=['https://example.com/source'])
 
 
-class PublishingTests(FixtureBase):
+class PublishingFixture(FixtureBase):
     def setUp(self):
         super().setUp()
         self.expected=dict(profile='topic-publishing',recallProfile=vc.CURRENT_PROFILE,researchPresentation='sources-only-v1',researchDirectory='research/topics')
@@ -50,6 +50,8 @@ class PublishingTests(FixtureBase):
                 path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_text(json.dumps(research(item)))
 
+
+class PublishingTests(PublishingFixture):
     def test_current_requires_explicit_presentation(self):
         for value in [None,'unknown','disclosure-v1']:
             expected=copy.deepcopy(self.expected)
@@ -118,10 +120,10 @@ class PublishingTests(FixtureBase):
         self.assertEqual({i['route'] for i in selected},{'/domain','/domain/renamed'})
 
     def test_shared_runtime_and_standard_changes_broaden_scope(self):
-        for path in ['assets/js/content-renderer.js','styles.css','.specify/memory/constitution.md']:
+        for path in ['assets/js/content-renderer.js','styles.css',*publish.ACCEPTANCE_INPUTS]:
             selected,runtime=publish.select_nodes(self.index,[path])
             self.assertEqual(len(selected),len(self.index))
-            self.assertEqual(runtime,path!='.specify/memory/constitution.md')
+            self.assertEqual(runtime,path not in publish.ACCEPTANCE_INPUTS)
 
     def test_research_changes_select_lesson(self):
         item=self.index['/domain/example'];identity=item['node']['id']
@@ -164,8 +166,7 @@ class PublishingTests(FixtureBase):
         self.assertNotEqual(publish.signature(self.index['/domain/example']),old)
 
     def test_fingerprint_tracks_shared_inputs_without_global_manifest_invalidation(self):
-        files=[*publish.RUNTIME,'tools/validate_content.py','tools/check_topics.py',
-            'tests/dashboard/check_dashboard.py','tests/dashboard/requirements.txt','.specify/memory/constitution.md']
+        files=[*publish.RUNTIME,*publish.ACCEPTANCE_INPUTS]
         for relative in files:
             path=self.root/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('fixture dependency')
         config=self.root/'tests/content/publishing.json';config.parent.mkdir(parents=True,exist_ok=True);config.write_text(json.dumps(self.expected))
@@ -174,6 +175,13 @@ class PublishingTests(FixtureBase):
         self.index=write_catalog(self.root,self.data)
         self.assertEqual(publish.fingerprint(self.root,self.index['/domain/example'],'browser-one'),before)
         self.assertNotEqual(publish.fingerprint(self.root,item,'browser-two'),before)
+        for relative in ['.specify/memory/anchor-system.md','tests/dashboard/check_visual_widgets.py']:
+            target=self.root/relative;target.write_text('changed acceptance input')
+            self.assertNotEqual(publish.fingerprint(self.root,item,'browser-one'),before)
+            target.write_text('fixture dependency')
+        profile=json.loads(config.read_text());profile['lessonStandards']={item['node']['id']:'3.0.0'}
+        config.write_text(json.dumps(profile));self.assertNotEqual(publish.fingerprint(self.root,item,'browser-one'),before)
+        config.write_text(json.dumps(self.expected))
         (self.root/'styles.css').write_text('updated shared styles')
         self.assertNotEqual(publish.fingerprint(self.root,item,'browser-one'),before)
         (self.root/'styles.css').write_text('fixture dependency')

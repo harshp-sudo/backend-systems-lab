@@ -4,6 +4,10 @@ export async function loadArticle(entry,appBase,signal){
   if(!response.ok)throw Error(`Could not load ${entry.title} (${response.status}).`);
   const source=await response.text(),doc=new DOMParser().parseFromString(source,'text/html'),article=doc.body.firstElementChild;
   if(doc.body.children.length!==1||article?.tagName!=='ARTICLE'||article.dataset.nodeId!==entry.id||!article.classList.contains(entry.kind==='hub'?'kb-hub':'kb-topic')||article.querySelector('h1')?.textContent.trim()!==entry.title||doc.querySelector('script,style,link'))throw Error('The lesson file does not match its library entry.');
+  if(doc.querySelector('iframe,object,embed,base,meta,form,svg,foreignObject,math'))throw Error('Unsupported lesson content.');
+  for(const element of [article,...article.querySelectorAll('*')])for(const attribute of element.attributes){
+    if(/^on/i.test(attribute.name)||['style','srcdoc'].includes(attribute.name)||(['href','src','xlink:href'].includes(attribute.name)&&/^\s*(javascript|data|vbscript):/i.test(attribute.value)))throw Error('Executable lesson content is forbidden.');
+  }
   for(const question of article.querySelectorAll('details.kb-question'))question.open=false;
   return article;
 }

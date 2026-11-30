@@ -1,0 +1,7 @@
+<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visual contract fixtures</title><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../assets/styles/visual-widgets.css"><main><article id="fixture"><h1>Visual contract fixture</h1><div id="roots"></div></article></main>
+<script type="module">
+import * as visuals from '../../../assets/js/visual-widgets.js';
+window.visuals=visuals;
+window.makeRoot=(name='cache-flow')=>{const root=document.createElement('figure');root.dataset.visualWidget=name;root.innerHTML='<p data-visual-status role="status">Explore the vehicle-data cache.</p><div data-visual-controls hidden></div><div data-visual-graphic></div><div data-visual-fallback><p>A miss reads the origin. A fresh hit reuses the copy. Expiry refreshes the copy. Cache loss uses a bounded origin path.</p></div>';document.querySelector('#roots').append(root);return root;};
+window.fixtureReady=true;
+</script></html>

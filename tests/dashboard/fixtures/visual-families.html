@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family visual acceptance fixture</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../assets/styles/visual-widgets.css">
+<main><article id="family-fixture"><h1>Family visual acceptance fixture</h1><div id="roots"></div></article></main>
+<script type="module">
+import * as visuals from '../../../assets/js/visual-widgets.js';
+window.visuals=visuals;
+const frames=new Set(),requestFrame=requestAnimationFrame.bind(window),cancelFrame=cancelAnimationFrame.bind(window);
+window.requestAnimationFrame=callback=>{const id=requestFrame(time=>{frames.delete(id);callback(time)});frames.add(id);return id;};
+window.cancelAnimationFrame=id=>{frames.delete(id);cancelFrame(id);};
+window.fixtureFrames=()=>frames.size;
+window.makeVisualRoot=({family,model,config={}})=>{
+  const root=document.createElement('figure');
+  root.dataset.visualWidget=family;root.dataset.visualModel=model;root.dataset.visualConfig=JSON.stringify(config);
+  const title=document.createElement('h2');title.textContent='Explore '+model.replaceAll('-',' ');
+  const instruction=document.createElement('p');instruction.textContent='Choose an action or Step. Read the completed result, then Reset to compare.';
+  const status=document.createElement('p');status.dataset.visualStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  const controls=document.createElement('div');controls.dataset.visualControls='';controls.hidden=true;
+  const graphic=document.createElement('div');graphic.dataset.visualGraphic='';
+  const fallback=document.createElement('div');fallback.dataset.visualFallback='';
+  fallback.textContent='Manual teaching fallback: compare the initial state with the completed domain action. The bounded model states its assumptions and reports its counters as text.';
+  root.append(title,instruction,status,controls,graphic,fallback);document.querySelector('#roots').append(root);
+  return root;
+};
+window.fixtureReady=true;
+</script>
+</html>

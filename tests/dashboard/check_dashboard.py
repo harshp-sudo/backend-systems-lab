@@ -13,7 +13,8 @@ import unicodedata
 from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
-from playwright.async_api import async_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 SCENARIOS = {}
 
@@ -325,18 +326,7 @@ class Paragraphs(HTMLParser):
     def handle_endtag(self,tag):
         if tag=='p' and self.current is not None:self.values.append(''.join(self.current));self.current=None
 
-def normalized(text):return re.sub(r'\s+','',unicodedata.normalize('NFKC',text)).replace('\u00ad','')
-
-
-def source_print_texts(source):
-    """Protect full prose plus prompts, labels, headings, tables and source-link text."""
-    sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-    from tools import validate_content as vc
-    parser=vc.parsed_article(source)
-    tags={'p','summary','h1','h2','h3','h4','th','td','figcaption','li','code'}
-    # Decorative leading heading emoji are not reliably encoded by PDF fonts.
-    return [re.sub(r'^[^\w]+','',e.text()) if e.tag in {'h1','h2','h3','h4'} else e.text()
-            for e in parser.root.all() if e.tag in tags and e.text()]
+from print_checks import normalized, source_print_texts
 
 
 def learning_invariants(actual, original, inventories, *, rated=False):
@@ -517,56 +507,20 @@ async def reading_fixture(browser,args,root):
 
 @scenario('US6')
 async def print_articles(browser,args,root):
-    if not args.pdf_dir:raise AssertionError('Required actual-PDF gate not executed: supply --pdf-dir')
-    out=Path(args.pdf_dir);out.mkdir(parents=True,exist_ok=True);nodes=catalog(root);checks=[]
-    if getattr(args,'node_ids',None) is not None:
-        nodes=[n for n in nodes if n['id'] in args.node_ids]
-    inventory=getattr(args,'inventory',None) or current_inventory(root)
-    context=await browser.new_context(viewport={'width':1440,'height':1100});page=await context.new_page();await page.goto(args.base_url);await ready(page)
-    for theme in ['light','dark']:
-        if await page.locator('html').get_attribute('data-theme')!=theme:await page.locator('#theme-toggle').click()
-        for node in nodes:
-            await page.evaluate('(hash)=>location.hash=hash','#'+node['route'])
-            await page.wait_for_function('(id)=>document.querySelector("article")?.dataset.nodeId===id',arg=node['id']);await ready(page,True)
-            assert await page.locator('article').get_attribute('data-enhancement')=='complete'
-            assert await page.locator('pre.mermaid svg').count()==inventory['nodes'][node['id']]['diagrams']
-            await page.locator('article details').evaluate_all('(els)=>els.forEach((e,i)=>e.open=i%3===0)')
-            states=await page.locator('article details').evaluate_all('(els)=>els.map(e=>e.open)')
-            diagram_text=await page.locator('pre.mermaid svg text,pre.mermaid svg foreignObject').all_text_contents()
-            await page.emulate_media(media='print')
-            assert await page.locator('[data-host-confidence],[data-host-controls]').evaluate_all('(els)=>els.every(e=>getComputedStyle(e).display==="none")')
-            assert await page.locator('.kb-diagram svg').evaluate_all('(els)=>els.every(e=>e.getBoundingClientRect().height<=230*96/25.4+1)')
-            # Release the override: forcing screen here makes page.pdf print navigation.
-            await page.emulate_media(media='null')
-            filename=out/(theme+'-'+node['id']+'.pdf');await page.pdf(path=str(filename),format='A4',print_background=True)
-            assert await page.locator('article details').evaluate_all('(els)=>els.map(e=>e.open)')==states
-            source=root/('topics'+node['route']+('/_overview.html' if node['kind']=='hub' else '.html'))
-            expected=source_print_texts(source.read_text());text=subprocess.check_output(['pdftotext','-layout',str(filename),'-'],text=True)
-            raw_text=subprocess.check_output(['pdftotext','-raw',str(filename),'-'],text=True)
-            # Layout extraction interleaves wrapped table columns; raw order preserves cells.
-            streams=[normalized(text),normalized(raw_text)]
-            missing=[p for p in expected if normalized(p) and not any(normalized(p) in full for full in streams)]
-            assert not missing,(node['slug'],theme,missing[:2])
-            missing_labels=[label for label in diagram_text if normalized(label) and not any(normalized(label) in full for full in streams)]
-            assert not missing_labels,(node['slug'],theme,'missing diagram labels',missing_labels[:3])
-            if node['kind']=='topic':
-                from tools import validate_content as vc
-                for label in vc.ANSWER_PARTS.values():
-                    assert max(full.count(normalized(label)) for full in streams)>=len(inventory['nodes'][node['id']]['interviewKeys'])
-            assert not re.search(r'Researched\s+\d{4}-\d{2}-\d{2}',text)
-            assert 'How did that feel?' not in text
-            assert 'Mark as Mastered' not in text
-            assert not any(label in text for label in ['MAKE IT YOURS','Can you explain it in your own words?','A concept you can carry with you.','Start another review','Complete review'])
-            checks.append({'nodeId':node['id'],'topicId':node['id'],'sourceSha256':inventory['nodes'][node['id']]['sourceSha256'],'kind':node['kind'],'theme':theme,'pdf':str(filename),'completeTextBlocks':len(expected),'diagramLabels':len(diagram_text),'diagrams':inventory['nodes'][node['id']]['diagrams'],'disclosuresRestored':True,'mixedDisclosureStates':True,'controlsHidden':True,'status':'pass'})
-            print('PDF complete:',theme,node['slug'],flush=True)
-        print('PDF theme complete:',theme,flush=True)
-    await context.close();return {'pdfs':len(checks),'checks':checks}
+    from print_checks import print_articles as canonical_print
+    return await canonical_print(browser,args,root)
 
-async def run(args):
+async def run_historical(args):
+    from playwright.async_api import async_playwright
     root = Path(__file__).resolve().parents[2]
     report = {'result':'pass', 'platform':platform.platform(), 'referenceDevice':'WSL2 local headless Chromium, 1440px desktop / 360px mobile', 'dependencies':{'mermaid':'12.3.0','highlight':'11.11.1','tailwind':'3.4.17','playwright':'1.56.0'}, 'checks':[], 'bases':[args.base_url,args.project_url]}
-    protected=json.loads((root/'specs/003-backfill-interview-scenarios/contracts/preservation-baseline.json').read_text())
-    report['runtimeFileHashes']={path:hashlib.sha256((root/path).read_bytes()).hexdigest() for path in protected['runtimeFiles']}
+    if args.story == 'MIGRATION':
+        protected=json.loads((root/'specs/003-backfill-interview-scenarios/contracts/preservation-baseline.json').read_text())
+        runtime_paths=protected['runtimeFiles']
+    else:
+        from content_checks import host_inputs
+        runtime_paths=host_inputs(root)
+    report['runtimeFileHashes']={path:hashlib.sha256((root/path).read_bytes()).hexdigest() for path in runtime_paths if (root/path).is_file()}
     report['motionHandling']='Browser contexts request reduced motion and disable animated document scrolling only; DOM, controls, layout, diagrams and print use the real app.'
     inventory=current_inventory(root)
     report['inputFingerprint']=hashlib.sha256(json.dumps({'runtime':report['runtimeFileHashes'],'content':inventory['nodes'],'harness':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},sort_keys=True).encode()).hexdigest()
@@ -587,7 +541,7 @@ async def run(args):
             return context
         browser.new_context=test_context
         report['browser'] = browser.version
-        for story in ([args.story] if args.story else [*[f'US{i}' for i in range(1,7)],'MIGRATION','EXPANDED']):
+        for story in ([args.story] if args.story else [*[f'US{i}' for i in range(1,7)],'EXPANDED']):
             functions = SCENARIOS.get(story, [])
             if not functions:
                 report['checks'].append({'story':story,'result':'unexecuted','reason':'No executable scenarios registered'})
@@ -607,6 +561,26 @@ async def run(args):
     report['result']='pass' if report['checks'] and all(c['result']=='pass' for c in report['checks']) else 'fail'
     save_checkpoint()
     return 0 if report['result']=='pass' else 1
+
+
+async def run(args):
+    if args.story in ('MIGRATION','EXPANDED'):
+        # Explicit frozen-body audit / exhaustive diagnostic only, never default gates.
+        return await run_historical(args)
+    sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+    from tools.check_topics import main as publish
+    root=Path(__file__).resolve().parents[2]
+    profiles=['application'];filters=None;content_parts=None
+    mapping={'US1':{'application':['navigation','navigation-failures']},'US2':{'application':['progress']},
+             'US4':{'compatibility':['explicit-learning']},'US5':{'application':['search']},
+             'US6':{'application':['workspace','persistence-failures']}}
+    filters=mapping.get(args.story)
+    if args.story=='US3':profiles=['content'];content_parts=['integration','visual']
+    elif args.story=='US4':profiles=['compatibility']
+    elif args.story=='US6':profiles=['application','content'];content_parts=['print']
+    command=['--repo-root',str(root),'--all','--profile',profiles[0],'--report',args.report]
+    if args.pdf_dir:command+=['--pdf-dir',args.pdf_dir]
+    return publish(command,external_bases=(args.base_url,args.project_url),execution_profiles=profiles,scenario_filters=filters,content_checks=content_parts)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
