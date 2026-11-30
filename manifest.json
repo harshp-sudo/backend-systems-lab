@@ -1,0 +1,1183 @@
+{
+  "schemaVersion": 1,
+  "roots": [
+    {
+      "id": "d3825659-12c2-4fc8-b6fe-bdd050762da3",
+      "kind": "hub",
+      "title": "System Design",
+      "slug": "system-design",
+      "children": [
+        {
+          "id": "401502d7-77c1-438c-a663-053fc5d18ada",
+          "kind": "hub",
+          "title": "Backend Architecture",
+          "slug": "backend-architecture",
+          "children": [
+            {
+              "id": "782e772f-8c50-46aa-a26a-d37ff94599a2",
+              "kind": "hub",
+              "title": "Core System Topologies",
+              "slug": "core-system-topologies",
+              "children": [
+                {
+                  "id": "a1cef6f2-5f76-4376-980d-64af99310ec8",
+                  "kind": "topic",
+                  "title": "Distributed System Fundamentals",
+                  "slug": "distributed-system-fundamentals"
+                },
+                {
+                  "id": "1901acc7-9225-428a-9397-072cff3d36d0",
+                  "kind": "topic",
+                  "title": "Monolithic Architecture",
+                  "slug": "monolithic-architecture"
+                },
+                {
+                  "id": "ab88a9ad-48ea-4968-becb-b0641aa6321d",
+                  "kind": "topic",
+                  "title": "Modular Monolith",
+                  "slug": "modular-monolith"
+                },
+                {
+                  "id": "11d759b2-bda9-45ba-a34d-0a0326cabd56",
+                  "kind": "topic",
+                  "title": "Service-Oriented Architecture (SOA)",
+                  "slug": "service-oriented-architecture"
+                },
+                {
+                  "id": "04eae1bf-07bc-4646-8ce4-db2871fcfada",
+                  "kind": "topic",
+                  "title": "Microservices Architecture",
+                  "slug": "microservices-architecture"
+                }
+              ]
+            },
+            {
+              "id": "1dce8024-d12a-4295-ae55-afa135170fb5",
+              "kind": "hub",
+              "title": "Code & Domain Organization",
+              "slug": "code-and-domain-organization",
+              "children": [
+                {
+                  "id": "012a24bf-b2d7-4824-9a52-016ed4399c5e",
+                  "kind": "topic",
+                  "title": "Layered Architecture",
+                  "slug": "layered-architecture"
+                },
+                {
+                  "id": "d257fdd8-8532-4138-839b-7295ae2e2994",
+                  "kind": "topic",
+                  "title": "Clean Architecture",
+                  "slug": "clean-architecture"
+                },
+                {
+                  "id": "7db3e3c3-10aa-4709-bf33-63848952d81f",
+                  "kind": "topic",
+                  "title": "Hexagonal Architecture",
+                  "slug": "hexagonal-architecture"
+                },
+                {
+                  "id": "a612a2d8-260a-4e97-82e7-b2851459e0c7",
+                  "kind": "topic",
+                  "title": "Domain-Driven Design (DDD)",
+                  "slug": "domain-driven-design"
+                }
+              ]
+            },
+            {
+              "id": "a83461a8-4d18-4132-908e-dac2eab5638d",
+              "kind": "hub",
+              "title": "Communication & Routing",
+              "slug": "communication-and-routing",
+              "children": [
+                {
+                  "id": "0b36c2d3-9c94-47df-adce-d80bf6c3f720",
+                  "kind": "topic",
+                  "title": "Event-Driven Architecture",
+                  "slug": "event-driven-architecture"
+                },
+                {
+                  "id": "a5b7beee-bdbd-4987-9a41-8e16471b0a32",
+                  "kind": "topic",
+                  "title": "API Gateway Pattern",
+                  "slug": "api-gateway-pattern"
+                },
+                {
+                  "id": "1be329da-9367-4c1c-a4c8-0eff6ec862e1",
+                  "kind": "topic",
+                  "title": "Backend for Frontend (BFF)",
+                  "slug": "backend-for-frontend"
+                }
+              ]
+            },
+            {
+              "id": "e4b099e0-3f6c-480e-bb61-76e763a8e5e5",
+              "kind": "hub",
+              "title": "Infrastructure & Multi-Tenancy",
+              "slug": "infrastructure-and-multi-tenancy",
+              "children": [
+                {
+                  "id": "5522e024-f6dd-471e-a3e4-41d0a60a5d2f",
+                  "kind": "topic",
+                  "title": "Service Discovery",
+                  "slug": "service-discovery"
+                },
+                {
+                  "id": "84458963-012b-4a80-828a-2da27d8b509d",
+                  "kind": "topic",
+                  "title": "Service Mesh",
+                  "slug": "service-mesh"
+                },
+                {
+                  "id": "689dd587-de37-4e22-9412-bd42b118da79",
+                  "kind": "topic",
+                  "title": "Multi-Tenant Architecture",
+                  "slug": "multi-tenant-architecture"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fc2bf3d0-f309-4007-86e1-8540b6df0880",
+          "kind": "hub",
+          "title": "Database Design & Management",
+          "slug": "database-design-management",
+          "children": [
+            {
+              "id": "87997824-62a9-4d55-8fa9-8c0d0205f407",
+              "kind": "hub",
+              "title": "Data Modeling & Schema Design",
+              "slug": "data-modeling-and-schema-design",
+              "children": [
+                {
+                  "id": "651ff4c7-44ee-4cec-bc4d-895730ec3cb3",
+                  "kind": "topic",
+                  "title": "SQL vs NoSQL",
+                  "slug": "sql-vs-nosql"
+                },
+                {
+                  "id": "3c35bc85-2f09-4a65-91a5-94bda1301b68",
+                  "kind": "topic",
+                  "title": "Relational Database Design",
+                  "slug": "relational-database-design"
+                },
+                {
+                  "id": "eaee23bf-dd70-41e1-bc5b-4b8a1e07b62d",
+                  "kind": "topic",
+                  "title": "Database Normalization",
+                  "slug": "database-normalization"
+                },
+                {
+                  "id": "f26e98b3-db3a-47a1-9492-460e31758354",
+                  "kind": "topic",
+                  "title": "Database Denormalization",
+                  "slug": "database-denormalization"
+                }
+              ]
+            },
+            {
+              "id": "9eddf55b-35e6-46a5-b8c7-fb5a2341cd4a",
+              "kind": "hub",
+              "title": "Query Performance & Indexing",
+              "slug": "query-performance-and-indexing",
+              "children": [
+                {
+                  "id": "f6aa87b1-65e6-48d8-81f9-52363a5eaaf3",
+                  "kind": "topic",
+                  "title": "Indexing Strategies",
+                  "slug": "indexing-strategies"
+                },
+                {
+                  "id": "9a9e2e97-75ff-47e4-8f80-3fd408917cb6",
+                  "kind": "topic",
+                  "title": "Composite Indexes",
+                  "slug": "composite-indexes"
+                },
+                {
+                  "id": "3e0d9e12-176f-4271-8c7b-ee1b5c37d411",
+                  "kind": "topic",
+                  "title": "Connection Pooling",
+                  "slug": "connection-pooling"
+                }
+              ]
+            },
+            {
+              "id": "4dc17940-2d8f-4f00-a02b-71939b3e660c",
+              "kind": "hub",
+              "title": "Scaling & High Availability",
+              "slug": "scaling-and-high-availability",
+              "children": [
+                {
+                  "id": "5733db2c-4b92-4f6c-9a3f-b09321227cc0",
+                  "kind": "topic",
+                  "title": "Database Partitioning",
+                  "slug": "database-partitioning"
+                },
+                {
+                  "id": "f94feea8-8c7e-41b3-a110-39e69714b0d4",
+                  "kind": "topic",
+                  "title": "Sharding",
+                  "slug": "sharding"
+                },
+                {
+                  "id": "2d228451-de51-44a1-9b17-06942413e9f8",
+                  "kind": "topic",
+                  "title": "Replication",
+                  "slug": "replication"
+                },
+                {
+                  "id": "dd9a8690-fac2-458d-8e05-a5aa4ab19577",
+                  "kind": "topic",
+                  "title": "Master-Slave Architecture",
+                  "slug": "master-slave-architecture"
+                }
+              ]
+            },
+            {
+              "id": "177830da-5dc2-4217-999b-74293a6c8048",
+              "kind": "hub",
+              "title": "Consistency, Transactions & Operations",
+              "slug": "consistency-transactions-and-operations",
+              "children": [
+                {
+                  "id": "e240299e-afaa-4545-a556-094f3e0a95d3",
+                  "kind": "topic",
+                  "title": "ACID Properties",
+                  "slug": "acid-properties"
+                },
+                {
+                  "id": "8e929724-b8ec-4b58-81ea-af34e571d414",
+                  "kind": "topic",
+                  "title": "CAP Theorem",
+                  "slug": "cap-theorem"
+                },
+                {
+                  "id": "fbf4ecdd-1825-4cf8-aa36-005ffc30b159",
+                  "kind": "topic",
+                  "title": "Database Transactions",
+                  "slug": "database-transactions"
+                },
+                {
+                  "id": "069e1478-6ed8-4647-b3a0-5c13fb5fcdfa",
+                  "kind": "topic",
+                  "title": "Database Migration Strategies",
+                  "slug": "database-migration-strategies"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4cc92180-39d9-4181-8d8e-942be0958557",
+          "kind": "hub",
+          "title": "API Design & Communication",
+          "slug": "api-design-and-communication",
+          "children": [
+            {
+              "id": "2865f08f-8e33-480e-bcba-3a4a7a1b21f6",
+              "kind": "hub",
+              "title": "API Styles & Protocols",
+              "slug": "api-styles-and-protocols",
+              "children": [
+                {
+                  "id": "227c2d53-79a4-4aad-be44-3f66ff8f4a51",
+                  "kind": "topic",
+                  "title": "REST API Design",
+                  "slug": "rest-api-design"
+                },
+                {
+                  "id": "8000d56f-7190-4efa-a69d-8a20d46f458f",
+                  "kind": "topic",
+                  "title": "GraphQL",
+                  "slug": "graphql"
+                },
+                {
+                  "id": "d4401a5f-8f6f-4734-8476-396856cfd4c7",
+                  "kind": "topic",
+                  "title": "gRPC",
+                  "slug": "grpc"
+                },
+                {
+                  "id": "c4fb1005-27de-420c-a24f-cf090223fe1d",
+                  "kind": "topic",
+                  "title": "SOAP",
+                  "slug": "soap"
+                }
+              ]
+            },
+            {
+              "id": "757f0e44-c885-468f-b269-f3ef21170cd3",
+              "kind": "hub",
+              "title": "Real-Time & Async Communication",
+              "slug": "real-time-and-async-communication",
+              "children": [
+                {
+                  "id": "5065665a-6e3d-4fdd-a1ab-16c4b410685c",
+                  "kind": "topic",
+                  "title": "WebSockets",
+                  "slug": "websockets"
+                },
+                {
+                  "id": "a7cb0502-f4f4-4afd-9f24-369bcea1f618",
+                  "kind": "topic",
+                  "title": "Server-Sent Events (SSE)",
+                  "slug": "server-sent-events"
+                },
+                {
+                  "id": "5641f7bf-1b25-428e-a426-2589a624d0d9",
+                  "kind": "topic",
+                  "title": "Long Polling",
+                  "slug": "long-polling"
+                }
+              ]
+            },
+            {
+              "id": "6c6c54d7-f152-44cc-8415-346fedc13a6e",
+              "kind": "hub",
+              "title": "Reliability, Security & Traffic Control",
+              "slug": "reliability-security-and-traffic-control",
+              "children": [
+                {
+                  "id": "87a2e67c-dc5f-4a8e-944f-9bad681f9699",
+                  "kind": "topic",
+                  "title": "API Gateway",
+                  "slug": "api-gateway"
+                },
+                {
+                  "id": "374a5a99-6e3b-4f03-97ec-3f6853d5c14b",
+                  "kind": "topic",
+                  "title": "Rate Limiting",
+                  "slug": "rate-limiting"
+                },
+                {
+                  "id": "1c67ad11-919b-4fe7-980b-b82699e7b549",
+                  "kind": "topic",
+                  "title": "Idempotency",
+                  "slug": "idempotency"
+                },
+                {
+                  "id": "e0906628-551b-45db-8816-a6575c1604e9",
+                  "kind": "topic",
+                  "title": "Request Validation",
+                  "slug": "request-validation"
+                }
+              ]
+            },
+            {
+              "id": "55359b7c-f18c-4e09-8c7d-ce5712da5e00",
+              "kind": "hub",
+              "title": "API Lifecycle, Data & Developer Experience",
+              "slug": "api-lifecycle-data-and-developer-experience",
+              "children": [
+                {
+                  "id": "0352ff64-d857-454c-9bbe-55c27a9dab92",
+                  "kind": "topic",
+                  "title": "API Versioning",
+                  "slug": "api-versioning"
+                },
+                {
+                  "id": "149f04a9-cdda-494f-851c-e267fc118f03",
+                  "kind": "topic",
+                  "title": "Pagination Strategies",
+                  "slug": "pagination-strategies"
+                },
+                {
+                  "id": "b1e035b0-a98f-4b6f-b5e3-052286dded23",
+                  "kind": "topic",
+                  "title": "Error Handling & Status Codes",
+                  "slug": "error-handling-and-status-codes"
+                },
+                {
+                  "id": "ca2f9d41-dd62-4b59-89b2-bb8f946fb697",
+                  "kind": "topic",
+                  "title": "API Documentation (OpenAPI/Swagger)",
+                  "slug": "api-documentation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "72989d8a-ae02-49d1-ad51-be4faab32028",
+          "kind": "hub",
+          "title": "Caching Architecture",
+          "slug": "caching-architecture",
+          "children": [
+            {
+              "id": "6f16ecff-efd6-4151-9d1a-9dec744489b7",
+              "kind": "hub",
+              "title": "Caching Foundations & Technologies",
+              "slug": "caching-foundations-and-technologies",
+              "children": [
+                {
+                  "id": "1d30f8cc-a5b4-4926-878a-544d77547108",
+                  "kind": "topic",
+                  "title": "Caching Fundamentals",
+                  "slug": "caching-fundamentals"
+                },
+                {
+                  "id": "c4c3eb6a-629a-495a-a619-77856040cb9a",
+                  "kind": "topic",
+                  "title": "Client-Side vs Server-Side Caching",
+                  "slug": "client-side-vs-server-side-caching"
+                },
+                {
+                  "id": "201c66d6-03d3-43dc-97e5-feae00f82029",
+                  "kind": "topic",
+                  "title": "In-Memory Caching",
+                  "slug": "in-memory-caching"
+                },
+                {
+                  "id": "c47ba2d8-cfc4-456f-ad35-ac623df43ab4",
+                  "kind": "topic",
+                  "title": "Redis",
+                  "slug": "redis"
+                },
+                {
+                  "id": "a8fba99e-22a9-4926-8e3e-7aec33d2d602",
+                  "kind": "topic",
+                  "title": "Memcached",
+                  "slug": "memcached"
+                }
+              ]
+            },
+            {
+              "id": "efab7047-c925-4c80-86a6-75ade575c743",
+              "kind": "hub",
+              "title": "Read & Write Caching Patterns",
+              "slug": "read-and-write-caching-patterns",
+              "children": [
+                {
+                  "id": "6dc74c43-8a26-4102-85ad-57cd75f22882",
+                  "kind": "topic",
+                  "title": "Cache-Aside Pattern",
+                  "slug": "cache-aside-pattern"
+                },
+                {
+                  "id": "4dfb44bc-6877-45a2-9d6c-3efadfd3e83d",
+                  "kind": "topic",
+                  "title": "Read-Through Cache",
+                  "slug": "read-through-cache"
+                },
+                {
+                  "id": "7b524700-f769-4cae-abba-35320830caa2",
+                  "kind": "topic",
+                  "title": "Write-Through Cache",
+                  "slug": "write-through-cache"
+                },
+                {
+                  "id": "061611a4-5cb5-424c-8f12-c712e942fe36",
+                  "kind": "topic",
+                  "title": "Write-Behind Cache",
+                  "slug": "write-behind-cache"
+                }
+              ]
+            },
+            {
+              "id": "60ab852a-4343-4a57-89cf-55a9031bc56d",
+              "kind": "hub",
+              "title": "Lifecycle, Eviction & Consistency",
+              "slug": "lifecycle-eviction-and-consistency",
+              "children": [
+                {
+                  "id": "919d1138-71dd-4c5e-a406-c42534617c8d",
+                  "kind": "topic",
+                  "title": "Cache Invalidation",
+                  "slug": "cache-invalidation"
+                },
+                {
+                  "id": "ef286990-a311-4249-947a-7af1a4238abc",
+                  "kind": "topic",
+                  "title": "TTL & Eviction Policies",
+                  "slug": "ttl-and-eviction-policies"
+                },
+                {
+                  "id": "3699cb2c-4cb0-41cd-9d7e-3665d2c39b3d",
+                  "kind": "topic",
+                  "title": "Cache Consistency",
+                  "slug": "cache-consistency"
+                }
+              ]
+            },
+            {
+              "id": "7e6c8966-aff2-4f74-88b8-0f59287b895a",
+              "kind": "hub",
+              "title": "Distributed Caching & Edge Scaling",
+              "slug": "distributed-caching-and-edge-scaling",
+              "children": [
+                {
+                  "id": "65e04270-0521-48e9-a9ac-163519e7ec1a",
+                  "kind": "topic",
+                  "title": "Distributed Caching",
+                  "slug": "distributed-caching"
+                },
+                {
+                  "id": "10d50ab8-3b59-4f67-ac05-f0c9d388dfca",
+                  "kind": "topic",
+                  "title": "CDN Caching",
+                  "slug": "cdn-caching"
+                },
+                {
+                  "id": "064e6c3c-d9a7-449c-ac5e-4c8afeffcf54",
+                  "kind": "topic",
+                  "title": "Cache Stampede",
+                  "slug": "cache-stampede"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3afa2785-7567-44a0-9706-7a1af581b1ec",
+          "kind": "hub",
+          "title": "Distributed Systems & Scalability",
+          "slug": "distributed-systems-scalability",
+          "children": [
+            {
+              "id": "3f0d443b-8e2a-4571-a490-115156934900",
+              "kind": "hub",
+              "title": "Scaling & Traffic Distribution",
+              "slug": "scaling-and-traffic-distribution",
+              "children": [
+                {
+                  "id": "7018d866-3bba-4b0d-9eda-b2f9dccee551",
+                  "kind": "topic",
+                  "title": "Horizontal vs Vertical Scaling",
+                  "slug": "horizontal-vs-vertical-scaling"
+                },
+                {
+                  "id": "ccdbf5c1-599c-4b49-992e-1d0c0a3773fb",
+                  "kind": "topic",
+                  "title": "Load Balancing",
+                  "slug": "load-balancing"
+                },
+                {
+                  "id": "7696fe07-3043-4f12-b9fb-e0fba472934d",
+                  "kind": "topic",
+                  "title": "Consistent Hashing",
+                  "slug": "consistent-hashing"
+                }
+              ]
+            },
+            {
+              "id": "ab9354bd-774e-4cbf-9775-88e22c1613c3",
+              "kind": "hub",
+              "title": "Consistency Models & Trade-Offs",
+              "slug": "consistency-models-and-trade-offs",
+              "children": [
+                {
+                  "id": "5e383f18-b808-4a06-a6bc-172086450a64",
+                  "kind": "topic",
+                  "title": "CAP Theorem",
+                  "slug": "cap-theorem"
+                },
+                {
+                  "id": "d3264675-ea60-4faa-822e-9113345836ae",
+                  "kind": "topic",
+                  "title": "Eventual Consistency",
+                  "slug": "eventual-consistency"
+                },
+                {
+                  "id": "a8e8f310-fc69-46f5-84d0-3bea09b266c8",
+                  "kind": "topic",
+                  "title": "Strong Consistency",
+                  "slug": "strong-consistency"
+                }
+              ]
+            },
+            {
+              "id": "62405529-8062-455c-8881-1cb865815bbe",
+              "kind": "hub",
+              "title": "Distributed Transactions & Coordination",
+              "slug": "distributed-transactions-and-coordination",
+              "children": [
+                {
+                  "id": "e771361a-494b-4381-9f03-f9b768f81a5f",
+                  "kind": "topic",
+                  "title": "Distributed Transactions",
+                  "slug": "distributed-transactions"
+                },
+                {
+                  "id": "263bac5a-9c8e-4ae4-a620-f53d2aec914b",
+                  "kind": "topic",
+                  "title": "Two-Phase Commit (2PC)",
+                  "slug": "two-phase-commit"
+                },
+                {
+                  "id": "78a62b42-80f8-4480-a5e3-f3759a802e15",
+                  "kind": "topic",
+                  "title": "Saga Pattern",
+                  "slug": "saga-pattern"
+                },
+                {
+                  "id": "c31b35c2-6b12-47eb-ba67-e941c79131dd",
+                  "kind": "topic",
+                  "title": "Leader Election",
+                  "slug": "leader-election"
+                },
+                {
+                  "id": "bc144bae-d486-4b91-8331-faf24bd1e12b",
+                  "kind": "topic",
+                  "title": "Distributed Locking",
+                  "slug": "distributed-locking"
+                }
+              ]
+            },
+            {
+              "id": "72a2ef2c-047d-4e61-aeb0-76db61089cca",
+              "kind": "hub",
+              "title": "Resilience & Fault-Tolerance Patterns",
+              "slug": "resilience-and-fault-tolerance-patterns",
+              "children": [
+                {
+                  "id": "72a46518-8b6b-4359-80ff-ed946697b6ff",
+                  "kind": "topic",
+                  "title": "Fault Tolerance",
+                  "slug": "fault-tolerance"
+                },
+                {
+                  "id": "140db8b9-35a6-4fe6-b2b8-cd27cf62428c",
+                  "kind": "topic",
+                  "title": "Circuit Breaker Pattern",
+                  "slug": "circuit-breaker-pattern"
+                },
+                {
+                  "id": "0e405867-9057-4501-a031-82a7294baf04",
+                  "kind": "topic",
+                  "title": "Bulkhead Pattern",
+                  "slug": "bulkhead-pattern"
+                },
+                {
+                  "id": "0812c6c5-e954-4362-b97a-d6e818aa0237",
+                  "kind": "topic",
+                  "title": "Retry & Backoff Strategies",
+                  "slug": "retry-and-backoff-strategies"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "04b991bc-f6aa-4d9d-abda-ff9a6901963c",
+          "kind": "hub",
+          "title": "Message Queues & Event-Driven Systems",
+          "slug": "message-queues-event-driven",
+          "children": [
+            {
+              "id": "916b8e5f-16d7-4416-9738-430f4d1c17b6",
+              "kind": "hub",
+              "title": "Queue Foundations & Brokers",
+              "slug": "queue-foundations-and-brokers",
+              "children": [
+                {
+                  "id": "fa0ad0e8-a1ff-43f2-85e2-0542706bc220",
+                  "kind": "topic",
+                  "title": "Message Queue Fundamentals",
+                  "slug": "message-queue-fundamentals"
+                },
+                {
+                  "id": "bec9d26a-d810-410d-8bb2-4090f3095d3e",
+                  "kind": "topic",
+                  "title": "Apache Kafka",
+                  "slug": "apache-kafka"
+                },
+                {
+                  "id": "8ccf62a5-0515-4aa7-9019-6d1a90d0b5e9",
+                  "kind": "topic",
+                  "title": "RabbitMQ",
+                  "slug": "rabbitmq"
+                },
+                {
+                  "id": "7161059c-e0a9-45e7-8811-b554905227ba",
+                  "kind": "topic",
+                  "title": "AWS SQS",
+                  "slug": "aws-sqs"
+                }
+              ]
+            },
+            {
+              "id": "215b8192-4d05-4b2d-b464-d9535ad3ff66",
+              "kind": "hub",
+              "title": "Messaging & Event Patterns",
+              "slug": "messaging-and-event-patterns",
+              "children": [
+                {
+                  "id": "b4d6818a-21d1-45e0-b320-f033cc38d793",
+                  "kind": "topic",
+                  "title": "Publish-Subscribe Pattern",
+                  "slug": "publish-subscribe-pattern"
+                },
+                {
+                  "id": "d93cf373-8d7f-4066-a04d-02be7c79c039",
+                  "kind": "topic",
+                  "title": "Event Streaming",
+                  "slug": "event-streaming"
+                },
+                {
+                  "id": "a03c2009-7241-4c3b-beab-af8b7155e6cb",
+                  "kind": "topic",
+                  "title": "Event Sourcing",
+                  "slug": "event-sourcing"
+                },
+                {
+                  "id": "aa059746-e25e-409e-b671-337b7c7b58a0",
+                  "kind": "topic",
+                  "title": "CQRS",
+                  "slug": "cqrs"
+                }
+              ]
+            },
+            {
+              "id": "336ef7a1-adf0-4054-a4f5-0657a605ea5a",
+              "kind": "hub",
+              "title": "Delivery Guarantees & Ordering",
+              "slug": "delivery-guarantees-and-ordering",
+              "children": [
+                {
+                  "id": "9df63d61-0e6a-41e9-812d-779f46876ba0",
+                  "kind": "topic",
+                  "title": "Message Ordering",
+                  "slug": "message-ordering"
+                },
+                {
+                  "id": "b07e19c5-67dd-4128-9ead-388c633b1756",
+                  "kind": "topic",
+                  "title": "At-Least-Once Delivery",
+                  "slug": "at-least-once-delivery"
+                },
+                {
+                  "id": "a422b8b5-7b25-4493-90d3-986355f394ff",
+                  "kind": "topic",
+                  "title": "At-Most-Once Delivery",
+                  "slug": "at-most-once-delivery"
+                },
+                {
+                  "id": "9feb17c6-53b8-40b8-a2e9-3c7aac7d8a7e",
+                  "kind": "topic",
+                  "title": "Exactly-Once Processing",
+                  "slug": "exactly-once-processing"
+                }
+              ]
+            },
+            {
+              "id": "bd9347b5-a360-499c-8d94-799322981ac3",
+              "kind": "hub",
+              "title": "Scaling, Reliability & Flow Control",
+              "slug": "scaling-reliability-and-flow-control",
+              "children": [
+                {
+                  "id": "f2b1bc96-5928-436a-8963-0767481f952f",
+                  "kind": "topic",
+                  "title": "Consumer Groups",
+                  "slug": "consumer-groups"
+                },
+                {
+                  "id": "628fa4bf-df33-4a5a-b519-8eb68787a6c8",
+                  "kind": "topic",
+                  "title": "Dead Letter Queues (DLQ)",
+                  "slug": "dead-letter-queues"
+                },
+                {
+                  "id": "e9cbfe7e-a1f9-443f-bc12-172c034825f2",
+                  "kind": "topic",
+                  "title": "Backpressure Handling",
+                  "slug": "backpressure-handling"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cf051d84-5b8d-4a05-b401-fc70af07653f",
+          "kind": "hub",
+          "title": "Authentication & Backend Security",
+          "slug": "authentication-backend-security",
+          "children": [
+            {
+              "id": "2a7e347e-150a-4ba5-b0d2-cd618ec4d79e",
+              "kind": "hub",
+              "title": "Identity & Token Authentication",
+              "slug": "identity-and-token-authentication",
+              "children": [
+                {
+                  "id": "d76f36d2-5f16-4ee8-b1ce-85e91c3c8290",
+                  "kind": "topic",
+                  "title": "Authentication vs Authorization",
+                  "slug": "authentication-vs-authorization"
+                },
+                {
+                  "id": "e549d388-02ef-40ac-b5ae-be62477f52bb",
+                  "kind": "topic",
+                  "title": "Session-Based Authentication",
+                  "slug": "session-based-authentication"
+                },
+                {
+                  "id": "5cd89282-500f-4b6c-b55a-1e4bb3d2d12f",
+                  "kind": "topic",
+                  "title": "JWT Authentication",
+                  "slug": "jwt-authentication"
+                },
+                {
+                  "id": "d9cf9dbc-14b5-4040-bc94-bc5101ff1bff",
+                  "kind": "topic",
+                  "title": "Refresh Token Rotation",
+                  "slug": "refresh-token-rotation"
+                }
+              ]
+            },
+            {
+              "id": "95bc8c10-8edb-4b9a-b39d-610add8dcb6b",
+              "kind": "hub",
+              "title": "Federated Identity & Access Control",
+              "slug": "federated-identity-and-access-control",
+              "children": [
+                {
+                  "id": "1b420c09-ea67-433f-a9ac-d98f510a9fdc",
+                  "kind": "topic",
+                  "title": "OAuth 2.0",
+                  "slug": "oauth-2-0"
+                },
+                {
+                  "id": "edf712a1-aa89-4636-89a5-1196650896f2",
+                  "kind": "topic",
+                  "title": "OpenID Connect",
+                  "slug": "openid-connect"
+                },
+                {
+                  "id": "e6576320-0358-4d26-9a83-be3045125360",
+                  "kind": "topic",
+                  "title": "Role-Based Access Control (RBAC)",
+                  "slug": "role-based-access-control"
+                },
+                {
+                  "id": "2e5da957-9623-4478-8a9c-388ac35e7d8c",
+                  "kind": "topic",
+                  "title": "Attribute-Based Access Control (ABAC)",
+                  "slug": "attribute-based-access-control"
+                }
+              ]
+            },
+            {
+              "id": "8fa60396-8123-4474-9628-2b945aa03b27",
+              "kind": "hub",
+              "title": "Cryptography & Secrets Management",
+              "slug": "cryptography-and-secrets-management",
+              "children": [
+                {
+                  "id": "9aebfca9-2a3e-4b50-a18f-e22e91685bb6",
+                  "kind": "topic",
+                  "title": "Password Hashing (bcrypt / Argon2)",
+                  "slug": "password-hashing"
+                },
+                {
+                  "id": "b9057d85-f10b-497f-9469-9f45417f3a6a",
+                  "kind": "topic",
+                  "title": "API Key Management",
+                  "slug": "api-key-management"
+                },
+                {
+                  "id": "cb035cf6-271e-48b6-8561-86d42b1ae621",
+                  "kind": "topic",
+                  "title": "Encryption at Rest & In Transit",
+                  "slug": "encryption-at-rest-and-in-transit"
+                },
+                {
+                  "id": "21ac5532-632d-4c85-ad75-8dd2e116b347",
+                  "kind": "topic",
+                  "title": "Secrets Management",
+                  "slug": "secrets-management"
+                }
+              ]
+            },
+            {
+              "id": "158a06bf-62ed-47ec-b844-44d3f8cff783",
+              "kind": "hub",
+              "title": "Common Web & API Vulnerabilities",
+              "slug": "common-web-and-api-vulnerabilities",
+              "children": [
+                {
+                  "id": "e3175c62-8182-4d2f-a5f5-71d76556d102",
+                  "kind": "topic",
+                  "title": "SQL Injection",
+                  "slug": "sql-injection"
+                },
+                {
+                  "id": "b4e2e63a-4696-4da7-b71d-d701aeb62924",
+                  "kind": "topic",
+                  "title": "Cross-Site Scripting (XSS)",
+                  "slug": "cross-site-scripting"
+                },
+                {
+                  "id": "70048dd8-c45b-454b-b17f-0554073d531e",
+                  "kind": "topic",
+                  "title": "CSRF Protection",
+                  "slug": "csrf-protection"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e269fe27-71ce-413b-9885-35e3acdb4770",
+          "kind": "hub",
+          "title": "Performance & Reliability",
+          "slug": "performance-reliability",
+          "children": [
+            {
+              "id": "345871dd-ccec-4fcb-84b8-64b84fb0bd4a",
+              "kind": "hub",
+              "title": "Database & Data Access Efficiency",
+              "slug": "database-and-data-access-efficiency",
+              "children": [
+                {
+                  "id": "4085d706-c197-4fc6-a038-a7926f37e749",
+                  "kind": "topic",
+                  "title": "Database Query Optimization",
+                  "slug": "database-query-optimization"
+                },
+                {
+                  "id": "614b7b22-8689-4fd6-aff8-925163133b2d",
+                  "kind": "topic",
+                  "title": "N+1 Query Problem",
+                  "slug": "n-plus-one-query-problem"
+                },
+                {
+                  "id": "95487716-369f-4937-a500-beaffce378a8",
+                  "kind": "topic",
+                  "title": "Connection Pooling",
+                  "slug": "connection-pooling"
+                }
+              ]
+            },
+            {
+              "id": "2967c544-d1a2-4f1e-a7f7-3b7c53c9432a",
+              "kind": "hub",
+              "title": "Concurrency & Runtime Resource Management",
+              "slug": "concurrency-and-runtime-resource-management",
+              "children": [
+                {
+                  "id": "5a5d865f-bdfd-4a7a-ab55-0fe7e73fc4ea",
+                  "kind": "topic",
+                  "title": "Asynchronous Processing",
+                  "slug": "asynchronous-processing"
+                },
+                {
+                  "id": "ab52ba74-c3fa-4c2d-b7d6-bd2e0a84c143",
+                  "kind": "topic",
+                  "title": "Thread Pools",
+                  "slug": "thread-pools"
+                },
+                {
+                  "id": "c632e6a8-808a-4b73-8d01-eb74675c01c1",
+                  "kind": "topic",
+                  "title": "Non-Blocking I/O",
+                  "slug": "non-blocking-io"
+                },
+                {
+                  "id": "e1101fed-51d0-420f-888e-848d4affffd5",
+                  "kind": "topic",
+                  "title": "Memory Management",
+                  "slug": "memory-management"
+                },
+                {
+                  "id": "139fa1f6-f123-47ae-83e5-677ec708867c",
+                  "kind": "topic",
+                  "title": "CPU Profiling",
+                  "slug": "cpu-profiling"
+                }
+              ]
+            },
+            {
+              "id": "daed7373-ba18-4aa1-8f4d-9d048a365eba",
+              "kind": "hub",
+              "title": "Testing, Traffic Shaping & Resilience",
+              "slug": "testing-traffic-shaping-and-resilience",
+              "children": [
+                {
+                  "id": "db141fa7-63f6-4756-85a7-5ed1f5c8bc17",
+                  "kind": "topic",
+                  "title": "Load Testing",
+                  "slug": "load-testing"
+                },
+                {
+                  "id": "30d3ebe2-f42f-41f4-a4fb-dfa1fe77f02b",
+                  "kind": "topic",
+                  "title": "Stress Testing",
+                  "slug": "stress-testing"
+                },
+                {
+                  "id": "517f2384-e081-44f8-9644-9d306b13d80c",
+                  "kind": "topic",
+                  "title": "Rate Limiting & Throttling",
+                  "slug": "rate-limiting-and-throttling"
+                },
+                {
+                  "id": "5eddde3b-fd4a-4443-8cbe-9e8e512fe426",
+                  "kind": "topic",
+                  "title": "Fault Isolation",
+                  "slug": "fault-isolation"
+                }
+              ]
+            },
+            {
+              "id": "994c553e-ed89-4d59-9df5-3375778546eb",
+              "kind": "hub",
+              "title": "Lifecycle & Production Observability",
+              "slug": "lifecycle-and-production-observability",
+              "children": [
+                {
+                  "id": "fb4f6ee5-00a3-4c38-9c74-1805e220912e",
+                  "kind": "topic",
+                  "title": "Graceful Shutdown",
+                  "slug": "graceful-shutdown"
+                },
+                {
+                  "id": "e66bf481-00b7-4273-8c00-81575ca0cf27",
+                  "kind": "topic",
+                  "title": "Health Checks",
+                  "slug": "health-checks"
+                },
+                {
+                  "id": "20994b9a-22ea-4b17-8b3b-ca71c6238497",
+                  "kind": "topic",
+                  "title": "Performance Monitoring",
+                  "slug": "performance-monitoring"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3e6ae2aa-f9f9-415a-a5a3-a6dcbd21b190",
+          "kind": "hub",
+          "title": "DevOps, Deployment & Observability",
+          "slug": "devops-deployment-observability",
+          "children": [
+            {
+              "id": "9411ce7b-d75b-47b2-aece-94cbae5c6364",
+              "kind": "hub",
+              "title": "CI/CD & Release Strategies",
+              "slug": "ci-cd-and-release-strategies",
+              "children": [
+                {
+                  "id": "f5c730b3-fe65-46d1-b191-cd7192cb61c5",
+                  "kind": "topic",
+                  "title": "CI/CD Pipelines",
+                  "slug": "ci-cd-pipelines"
+                },
+                {
+                  "id": "33a50887-bb06-4085-814a-dde4a2b61a53",
+                  "kind": "topic",
+                  "title": "Blue-Green Deployment",
+                  "slug": "blue-green-deployment"
+                },
+                {
+                  "id": "c6704130-66bf-4232-a331-1695631889dd",
+                  "kind": "topic",
+                  "title": "Canary Deployment",
+                  "slug": "canary-deployment"
+                },
+                {
+                  "id": "d32e3029-f5ad-4d25-b091-4c40ea027263",
+                  "kind": "topic",
+                  "title": "Rolling Deployments",
+                  "slug": "rolling-deployments"
+                }
+              ]
+            },
+            {
+              "id": "0a008229-ea81-4d37-aba5-63046dbb0a49",
+              "kind": "hub",
+              "title": "Containers, Orchestration & Infrastructure",
+              "slug": "containers-orchestration-and-infrastructure",
+              "children": [
+                {
+                  "id": "676c2386-d2c6-4cd3-bae0-6a800bd84725",
+                  "kind": "topic",
+                  "title": "Docker & Containerization",
+                  "slug": "docker-and-containerization"
+                },
+                {
+                  "id": "a5bf7a71-cd5f-4c06-a3f4-3a5e0d95989d",
+                  "kind": "topic",
+                  "title": "Kubernetes",
+                  "slug": "kubernetes"
+                },
+                {
+                  "id": "c300697e-b064-4e73-b675-160cb8cc5e39",
+                  "kind": "topic",
+                  "title": "Container Orchestration",
+                  "slug": "container-orchestration"
+                },
+                {
+                  "id": "41822f50-775b-4a8f-8130-ab816c42f7fc",
+                  "kind": "topic",
+                  "title": "Infrastructure as Code",
+                  "slug": "infrastructure-as-code"
+                },
+                {
+                  "id": "f1de0b67-a92d-4d2f-88cd-596e51cef369",
+                  "kind": "topic",
+                  "title": "Horizontal Pod Autoscaling",
+                  "slug": "horizontal-pod-autoscaling"
+                }
+              ]
+            },
+            {
+              "id": "6ec86081-a518-4a78-8999-0331ec921600",
+              "kind": "hub",
+              "title": "Observability & Telemetry Pillars",
+              "slug": "observability-and-telemetry-pillars",
+              "children": [
+                {
+                  "id": "408c31b5-a1af-4709-9973-b785fa261bcb",
+                  "kind": "topic",
+                  "title": "Centralized Logging",
+                  "slug": "centralized-logging"
+                },
+                {
+                  "id": "b96d23dc-db15-49b7-a1e0-773b3b72f7e9",
+                  "kind": "topic",
+                  "title": "Metrics & Monitoring",
+                  "slug": "metrics-and-monitoring"
+                },
+                {
+                  "id": "48743329-a4b3-47ec-b769-26ca72c5d055",
+                  "kind": "topic",
+                  "title": "Distributed Tracing",
+                  "slug": "distributed-tracing"
+                },
+                {
+                  "id": "e1eabb1f-2f49-4678-a5e6-be63753d763e",
+                  "kind": "topic",
+                  "title": "OpenTelemetry",
+                  "slug": "opentelemetry"
+                }
+              ]
+            },
+            {
+              "id": "72689760-abd1-4397-9a57-f84d94689ee5",
+              "kind": "hub",
+              "title": "Incident Response & Business Continuity",
+              "slug": "incident-response-and-business-continuity",
+              "children": [
+                {
+                  "id": "63fcfe67-764e-4f4f-a62c-97a566c16206",
+                  "kind": "topic",
+                  "title": "Alerting & Incident Management",
+                  "slug": "alerting-and-incident-management"
+                },
+                {
+                  "id": "afec6446-5ca6-43e1-8932-ca38c72a4028",
+                  "kind": "topic",
+                  "title": "Disaster Recovery & Backup Strategies",
+                  "slug": "disaster-recovery-and-backup-strategies"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
